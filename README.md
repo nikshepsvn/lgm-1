@@ -27,30 +27,37 @@ verified people are paid to answer and their answers train the next release.
 
 ## Results
 
-How far each model's predicted answer spread lands from the real room, on questions none of them trained on.
-Miss is 100 × Jensen–Shannon divergence; **lower is better**. Frontier models were asked for percentages
-through their APIs.
+Each model predicts how a real group answered, on questions none of them trained on. Three scores:
 
-| Judgment | Rooms | LGM-1 | GPT-6.1 Terra | Claude Haiku 5.5 | LGM-1 vs best |
-|---|---|---:|---:|---:|---|
-| Norms: is this chatbot reply unsafe? (US race, gender, age) | 600 | **2.8** | 6.9 | 9.0 | 2.5× closer |
-| Reply preference: which of 4 AI replies (5 countries) | 500 | **8.4** | 20.3 | 13.7 | 1.6× closer |
-| Hate speech (US race, politics, religion) | 308 | **1.7** | 5.6 | 9.8 | 3.3× closer |
-| Offensiveness (21 countries) | 500 | **4.5** | 5.5 | 6.9 | 1.2× closer |
-| Taste: which of two films a group rates higher | 600 | **0.6** | 3.0 | 5.1 | 4.6× closer |
-| Decisions: buying and money choices (US) | 168 | **1.0** | 3.7 | – | 3.8× closer |
-| World opinion: Pew and World Values, by country | 586 | **3.6** | 4.8 | 6.4 | 1.3× closer |
-| **US polls: OpinionQA (Pew ATP, by party, age, race…)** | 11,090 | 2.3 | **1.3** | 2.0 | 1.8× further |
+- **Points off**: mean gap between predicted and real share per option, in percentage points. Lower is better.
+- **Top answer right**: how often the model picks the option most of the group chose, on rooms where one option
+  led by 5+ points. Higher is better.
+- **Miss**: 100 × Jensen–Shannon divergence. Lower is better.
 
-**Who disagrees.** On norms questions, the correlation between predicted and real splits across US groups:
-LGM-1 **0.30**, Terra 0.01, Haiku −0.04.
+Best of the three models in bold. Frontier models were asked for percentages through their APIs; an answer in no
+usable form counts as an even split (Terra 0, Haiku 60 of 14,852).
 
-**Reading it.** LGM-1 wins every judgment that isn't published. It loses on US polls: Pew prints those
-breakdowns by party, age and race, and frontier models have read them. Use LGM-1 for what isn't on the
-internet; use a frontier model for what is.
+| Judgment | Rooms | Points off: LGM-1 · Terra · Haiku | Top answer right: LGM-1 · Terra · Haiku | Miss: LGM-1 · Terra · Haiku |
+|---|---:|---|---|---|
+| Safety norms | 600 | **8.8** · 14.2 · 16.1 | **80%** · 77% · 78% | **2.8** · 7.0 · 9.0 |
+| Reply preference | 500 | **10.8** · 19.5 · 15.2 | **81%** · 56% · 65% | **8.3** · 20.4 · 13.6 |
+| Hate speech | 308 | **5.5** · 10.8 · 16.3 | **99%** · 95% · 87% | **1.7** · 5.6 · 9.7 |
+| Offensiveness | 500 | **11.3** · 13.0 · 14.5 | **71%** · 64% · 61% | **4.5** · 5.5 · 6.7 |
+| Film taste | 600 | **6.5** · 15.1 · 20.4 | **92%** · 75% · 57% | **0.7** · 2.9 · 5.0 |
+| Decisions | 168 | **5.1** · 15.6 · 20.0 | **79%** · 36% · 26% | **1.0** · 3.6 · 6.9 |
+| World opinion | 586 | **7.9** · 8.0 · 10.1 | 73% · **74%** · 67% | **3.6** · 4.8 · 6.3 |
+| Reply quality | 500 | **19.6** · 26.1 · 27.5 | **67%** · 48% · 38% | **15.1** · 22.2 · 24.5 |
+| US polls (OpinionQA) | 11,090 | 13.2 · **9.4** · 12.1 | 76% · **85%** · 80% | 2.3 · **1.3** · 2.0 |
 
-Full results are in [`results/`](results/): `t21_mix-b-9b.json` (own benchmark), `t22_opinionqa*.json`
-(OpinionQA), `t23_private_frontier.json` and `t13_openrouter_frontier.json` (frontier models).
+**Reading it.** On judgments nobody publishes LGM-1 is 9.4 points off per option on average against 14.8 for the
+best frontier model on each, and picks the group's top answer 80% of the time against 67%. World opinion is a near
+tie. On US polls, which Pew publishes by party, age and race, GPT-6.1 Terra is more accurate.
+
+**Who disagrees.** On safety-norm questions, the correlation between predicted and real splits across US groups:
+LGM-1 **0.30**, Terra 0.01, Haiku −0.04. On US polls Terra ranks groups better (0.45 vs 0.31).
+
+Every number is in [`results/`](results/): `t25_accuracy.json` (the table above, from saved predictions),
+`t21_mix-b-9b.json`, `t22_opinionqa*.json`, `t23_private_frontier.json`, `t13_openrouter_frontier.json`.
 
 ## Use
 
@@ -73,7 +80,7 @@ ask(model, tok,
   "US moviegoers: women aged 25-34". Wordings close to the training data work best.
 
 `scripts/verify_modal.py` reproduces the benchmark with this exact code (norms 2.75, opinions 3.63, taste 0.65).
-`site/index.html` is the release page.
+`site/index.html` is the release page, generated from `site/template.html` by `scripts/fill_site.py`.
 
 ## Training
 
