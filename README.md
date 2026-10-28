@@ -37,7 +37,7 @@ through their APIs.
 | Reply preference: which of 4 AI replies (5 countries) | 500 | **8.4** | 20.3 | 13.7 | 1.6× closer |
 | Hate speech (US race, politics, religion) | 308 | **1.7** | 5.6 | 9.8 | 3.3× closer |
 | Offensiveness (21 countries) | 500 | **4.5** | 5.5 | 6.9 | 1.2× closer |
-| Taste: which of two films a group rates higher | 600 | **0.6** | 3.0 | 5.1 | 4.7× closer |
+| Taste: which of two films a group rates higher | 600 | **0.6** | 3.0 | 5.1 | 4.6× closer |
 | Decisions: buying and money choices (US) | 168 | **1.0** | 3.7 | – | 3.8× closer |
 | World opinion: Pew and World Values, by country | 586 | **3.6** | 4.8 | 6.4 | 1.3× closer |
 | **US polls: OpinionQA (Pew ATP, by party, age, race…)** | 11,090 | 2.3 | **1.3** | 2.0 | 1.8× further |
@@ -73,6 +73,7 @@ ask(model, tok,
   "US moviegoers: women aged 25-34". Wordings close to the training data work best.
 
 `scripts/verify_modal.py` reproduces the benchmark with this exact code (norms 2.75, opinions 3.63, taste 0.65).
+`site/index.html` is the release page.
 
 ## Training
 
@@ -104,6 +105,11 @@ The full experiment log (24 tests, including what didn't work) is in the
 
 ## Limits
 
+- **It compresses group differences.** It gets a room's overall level right and the direction of most
+  splits, but places groups closer together than they really are (who-disagrees correlation 0.30).
+- **It hasn't learned how people judge AI agents acting for them.** On agent-action questions ("an assistant
+  emailed my landlord without asking") its answers are close to even and barely vary by group. None of the
+  training data covers this; it has to be collected.
 - Answers for groups, not individuals. Report rooms of 50 or more.
 - Trained mostly on US and English data. Its world coverage comes from country-level surveys and
   five-to-21-country datasets.
