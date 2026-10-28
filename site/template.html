@@ -138,7 +138,7 @@ section { padding-block: clamp(96px, 11vw, 168px) 0; scroll-margin-top: 72px; }
 .brow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 9rem; gap: 32px; padding-block: 22px; align-items: center; border-bottom: 1px solid var(--line); }
 .brow .what p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
 .bars { display: grid; gap: 6px; }
-.bars div { display: grid; grid-template-columns: minmax(0, 1fr) 3.4em; gap: 12px; align-items: center; font: 13px var(--mono); color: var(--muted); }
+.bars div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 3.4em; gap: 12px; align-items: center; font: 13px var(--mono); color: var(--muted); }
 .bars span.t { height: 11px; border-radius: 6px; display: block; transition: width 600ms var(--ease); }
 .bars div.me { color: var(--ink); font-weight: 500; }
 .verdict { font: 800 26px/1 var(--display); letter-spacing: -0.03em; color: var(--lgm); text-align: right; }
@@ -557,6 +557,7 @@ ask(model, tok,
     'US polls (OpinionQA)': 'Pew questions by party, age, race, income and religion',
   };
   const MODELS = ['LGM-1', 'GPT-6.1 Terra', 'Claude Haiku 5.5', 'Even split'];
+  const SHORT = ['LGM-1', 'Terra', 'Haiku', 'Even'];
   const COLORS = ['var(--lgm)', 'var(--rival)', 'var(--rival-2)', 'var(--base)'];
   const board = document.getElementById('board');
   const higher = (m) => m === 'top_answer';
@@ -586,7 +587,7 @@ ask(model, tok,
     el.className = 'brow' + (v.win ? '' : ' lost');
     el.innerHTML = `<div class="what"><h3>${d}</h3><p>${BLURB[d]}</p></div>` +
       `<div class="bars" aria-label="${MODELS.map((k, i) => `${k} ${fmt(m, vals[i])}`).join(', ')}">` +
-      vals.map((x, i) => `<div class="${i === 0 ? 'me' : ''}" title="${MODELS[i]}"><span class="t" style="width:${(x / max) * 100}%;background:${COLORS[i]}"></span><span>${fmt(m, x)}</span></div>`).join('') +
+      vals.map((x, i) => `<div class="${i === 0 ? 'me' : ''}" title="${MODELS[i]}"><span>${SHORT[i]}</span><span class="t" style="width:${(x / max) * 100}%;background:${COLORS[i]}"></span><span>${fmt(m, x)}</span></div>`).join('') +
       `</div><div class="verdict num">${v.text}<small>${v.sub}</small></div>`;
     return el;
   }
