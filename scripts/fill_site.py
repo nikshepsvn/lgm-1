@@ -13,7 +13,7 @@ SITE = TEMPLATE.with_name("lgm-1.html")
 HOME = TEMPLATE.with_name("home.html")
 HEAD = '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<style>[hidden] { display: none !important; }</style>\n'
 WINS = ["Safety norms", "Reply preference", "Hate speech", "Offensiveness", "Film taste", "Decisions", "World opinion", "Reply quality"]
-RIVALS = ["GPT-6.1 Terra", "Claude Haiku 5.5"]
+RIVALS = ["GPT-6.1 Terra", "Claude Haiku 5.5", "Claude Opus 5.5", "GPT-6.1 Sol", "Gemini 4 Argon"]
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
 
     wins = [d for d in WINS if d in scores]
     lgm = lambda d, k: scores[d]["LGM-1"][k]
-    best = lambda d, k, hi=False: (max if hi else min)(scores[d][m][k] for m in RIVALS)
+    best = lambda d, k, hi=False: (max if hi else min)(scores[d][m][k] for m in RIVALS if m in scores[d])
     won = sum(lgm(d, "points_off") <= best(d, "points_off") for d in wins)
     avg_off = sum(lgm(d, "points_off") for d in wins) / len(wins)
     avg_off_rival = sum(best(d, "points_off") for d in wins) / len(wins)
@@ -39,7 +39,7 @@ def main() -> None:
     avg_top_rival = sum(best(d, "top_answer", True) for d in wins) / len(wins)
     polls = scores["US polls (OpinionQA)"]
     rooms_n = sum(scores[d]["LGM-1"]["rooms"] for d in scores)
-    unparsed = {m: sum(scores[d][m]["unparsed"] for d in scores) for m in RIVALS}
+    unparsed = {m: sum(scores[d][m]["unparsed"] for d in scores if m in scores[d]) for m in RIVALS}
 
     text = f"""
   document.getElementById('stats').innerHTML = `

@@ -49,9 +49,25 @@ usable form counts as an even split (Terra 0, Haiku 60 of 14,852).
 | Reply quality | 500 | **19.6** · 26.1 · 27.5 | **67%** · 48% · 38% | **15.1** · 22.2 · 24.5 |
 | US polls (OpinionQA) | 11,090 | 13.2 · **9.4** · 12.1 | 76% · **85%** · 80% | 2.3 · **1.3** · 2.0 |
 
-**Reading it.** On judgments nobody publishes LGM-1 is 9.4 points off per option on average against 14.8 for the
-best frontier model on each, and picks the group's top answer 80% of the time against 67%. World opinion is a near
-tie. On US polls, which Pew publishes by party, age and race, GPT-6.1 Terra is more accurate.
+**Flagship models.** Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Argon ran on the 3,762 unpublished rooms at minimal
+reasoning (none of them can turn it off). Points off per option:
+
+| Judgment | LGM-1 | Claude Opus 5.5 | GPT-6.1 Sol | Gemini 4 Argon | GPT-6.1 Terra | Claude Haiku 5.5 | Jev 1.14 |
+|---|---|---|---|---|---|---|---|
+| Safety norms | **8.8** | 12.2 | 13.3 | 15.8 | 14.2 | 16.1 | 18.2 |
+| Reply preference | **10.8** | 14.8 | 18.6 | 17.6 | 19.5 | 15.2 | 19.8 |
+| Hate speech | **5.5** | 10.9 | 10.1 | 10.0 | 10.8 | 16.3 | 9.7 |
+| Offensiveness | **11.3** | 13.5 | 13.8 | 16.1 | 13.0 | 14.5 | 18.9 |
+| Film taste | **6.5** | 11.3 | 13.9 | 11.4 | 15.1 | 20.4 | 30.6 |
+| Decisions | **5.1** | 9.3 | 11.5 | 14.4 | 15.6 | 20.0 | 23.2 |
+| World opinion | 7.9 | **6.9** | 7.3 | 7.3 | 8.0 | 10.1 | 14.7 |
+| Reply quality | **19.6** | 22.3 | 25.2 | 25.7 | 26.1 | 27.5 | 23.8 |
+| **Average** | 9.4 | 12.6 | 14.2 | 14.8 | 15.3 | 17.5 | 19.9 |
+
+**Reading it.** On judgments nobody publishes LGM-1 is 9.4 points off per option on average against 12.5 for the
+best of the five frontier models on each, and picks the group's top answer 80% of the time against 73%. It is closest on
+seven of eight; on world opinion the flagships are closer (Opus 6.9 vs 7.9). On US polls, which Pew publishes by party,
+age and race, GPT-6.1 Terra is more accurate.
 
 **Who disagrees.** On safety-norm questions, the correlation between predicted and real splits across US groups:
 LGM-1 **0.30**, Terra 0.01, Haiku −0.04. On US polls Terra ranks groups better (0.45 vs 0.31).

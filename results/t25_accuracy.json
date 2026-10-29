@@ -39,6 +39,30 @@
    "rooms": 600,
    "clear_rooms": 568,
    "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 12.16,
+   "top_answer": 79.0,
+   "miss": 5.16,
+   "rooms": 600,
+   "clear_rooms": 568,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 13.27,
+   "top_answer": 78.3,
+   "miss": 6.15,
+   "rooms": 600,
+   "clear_rooms": 568,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 15.76,
+   "top_answer": 77.3,
+   "miss": 8.58,
+   "rooms": 600,
+   "clear_rooms": 568,
+   "unparsed": 0
   }
  },
  "Reply preference": {
@@ -78,6 +102,30 @@
    "points_off": 19.75,
    "top_answer": 58.7,
    "miss": 21.19,
+   "rooms": 500,
+   "clear_rooms": 465,
+   "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 14.85,
+   "top_answer": 65.4,
+   "miss": 13.16,
+   "rooms": 500,
+   "clear_rooms": 465,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 18.56,
+   "top_answer": 54.8,
+   "miss": 18.39,
+   "rooms": 500,
+   "clear_rooms": 465,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 17.58,
+   "top_answer": 58.9,
+   "miss": 16.82,
    "rooms": 500,
    "clear_rooms": 465,
    "unparsed": 0
@@ -123,6 +171,30 @@
    "rooms": 308,
    "clear_rooms": 304,
    "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 10.9,
+   "top_answer": 90.5,
+   "miss": 5.82,
+   "rooms": 308,
+   "clear_rooms": 304,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 10.11,
+   "top_answer": 93.8,
+   "miss": 5.45,
+   "rooms": 308,
+   "clear_rooms": 304,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 9.99,
+   "top_answer": 95.4,
+   "miss": 5.01,
+   "rooms": 308,
+   "clear_rooms": 304,
+   "unparsed": 0
   }
  },
  "Offensiveness": {
@@ -162,6 +234,30 @@
    "points_off": 18.93,
    "top_answer": 55.5,
    "miss": 11.15,
+   "rooms": 500,
+   "clear_rooms": 438,
+   "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 13.51,
+   "top_answer": 64.8,
+   "miss": 5.94,
+   "rooms": 500,
+   "clear_rooms": 438,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 13.8,
+   "top_answer": 63.5,
+   "miss": 6.1,
+   "rooms": 500,
+   "clear_rooms": 438,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 16.13,
+   "top_answer": 64.4,
+   "miss": 7.9,
    "rooms": 500,
    "clear_rooms": 438,
    "unparsed": 0
@@ -207,6 +303,30 @@
    "rooms": 600,
    "clear_rooms": 564,
    "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 11.32,
+   "top_answer": 87.2,
+   "miss": 1.77,
+   "rooms": 600,
+   "clear_rooms": 564,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 13.95,
+   "top_answer": 79.3,
+   "miss": 2.55,
+   "rooms": 600,
+   "clear_rooms": 564,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 11.42,
+   "top_answer": 82.4,
+   "miss": 1.8,
+   "rooms": 600,
+   "clear_rooms": 564,
+   "unparsed": 0
   }
  },
  "Decisions": {
@@ -246,6 +366,30 @@
    "points_off": 23.25,
    "top_answer": 29.5,
    "miss": 8.8,
+   "rooms": 168,
+   "clear_rooms": 149,
+   "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 9.29,
+   "top_answer": 61.1,
+   "miss": 1.9,
+   "rooms": 168,
+   "clear_rooms": 149,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 11.46,
+   "top_answer": 62.4,
+   "miss": 2.64,
+   "rooms": 168,
+   "clear_rooms": 149,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 14.39,
+   "top_answer": 55.7,
+   "miss": 3.46,
    "rooms": 168,
    "clear_rooms": 149,
    "unparsed": 0
@@ -291,6 +435,30 @@
    "rooms": 586,
    "clear_rooms": 497,
    "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 6.86,
+   "top_answer": 79.7,
+   "miss": 4.07,
+   "rooms": 586,
+   "clear_rooms": 497,
+   "unparsed": 0
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 7.29,
+   "top_answer": 78.3,
+   "miss": 4.31,
+   "rooms": 586,
+   "clear_rooms": 497,
+   "unparsed": 0
+  },
+  "Gemini 4 Argon": {
+   "points_off": 7.31,
+   "top_answer": 79.9,
+   "miss": 4.17,
+   "rooms": 586,
+   "clear_rooms": 497,
+   "unparsed": 0
   }
  },
  "Reply quality": {
@@ -330,6 +498,30 @@
    "points_off": 23.8,
    "top_answer": 53.6,
    "miss": 19.26,
+   "rooms": 500,
+   "clear_rooms": 405,
+   "unparsed": 0
+  },
+  "Claude Opus 5.5": {
+   "points_off": 22.29,
+   "top_answer": 50.6,
+   "miss": 17.61,
+   "rooms": 500,
+   "clear_rooms": 405,
+   "unparsed": 1
+  },
+  "GPT-6.1 Sol": {
+   "points_off": 25.18,
+   "top_answer": 48.6,
+   "miss": 21.32,
+   "rooms": 500,
+   "clear_rooms": 405,
+   "unparsed": 1
+  },
+  "Gemini 4 Argon": {
+   "points_off": 25.71,
+   "top_answer": 46.9,
+   "miss": 22.24,
    "rooms": 500,
    "clear_rooms": 405,
    "unparsed": 0
