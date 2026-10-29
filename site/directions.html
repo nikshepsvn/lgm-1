@@ -1,0 +1,398 @@
+<title>LGM-1 Page Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: three design directions for the LGM-1 release page, one at a time, chosen from a switcher pinned to
+   the top. Each direction is a self-contained opening (hero, numbers, chart, a real example, the network). */
+:root {
+  --paper: #ffffff; --ink: #0f1210; --muted: #5f675e; --line: #e4e7e1; --wash: #f4f5f2;
+  --lgm: #1f7a47; --lgm-soft: #e4f2e9; --terra: #2c322d; --haiku: #a7aea5; --even: #d9ddd5;
+  --night: #050806; --night-ink: #eef3ec; --glow: #74e09c;
+  --serif: "Newsreader", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif;
+  --bold: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; --report: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d100e; --ink: #e8ece6; --muted: #9aa397; --line: #252b24; --wash: #151915;
+    --lgm: #6fd394; --lgm-soft: #16301f; --terra: #d6dcd3; --haiku: #6d766b; --even: #333a32; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d100e; --ink: #e8ece6; --muted: #9aa397; --line: #252b24; --wash: #151915;
+  --lgm: #6fd394; --lgm-soft: #16301f; --terra: #d6dcd3; --haiku: #6d766b; --even: #333a32; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+.gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) { .gutter { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
+p { margin: 0; } h1, h2, h3 { margin: 0; text-wrap: balance; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lgm); outline-offset: 3px; border-radius: 6px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Switcher */
+.switch { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--paper); }
+.switch .row { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+.switch .label { font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.switch nav { display: flex; gap: 4px; padding: 4px; background: var(--wash); border-radius: 999px; }
+.switch button { font: 500 14px var(--sans); border: 0; background: none; color: var(--muted); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+.dir[hidden] { display: none !important; }
+.dir-note { max-width: 1180px; margin: 0 auto; padding-block: 18px 0; font-size: 14px; color: var(--muted); }
+
+/* Shared bits */
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px var(--sans); text-decoration: none; background: var(--ink); color: var(--paper); }
+.btn.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.dots { display: grid; gap: 14px; }
+.dots .r { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 18px; align-items: center; font-size: 15px; }
+.dots .t { position: relative; height: 22px; }
+.dots .t::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.dots .d { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); }
+.dots .d.lgm { background: var(--lgm); width: 14px; height: 14px; z-index: 2; }
+.dots .d.terra { background: var(--paper); border: 2px solid var(--terra); }
+.dots .d.haiku { background: var(--paper); border: 2px solid var(--haiku); }
+.dots .d.even { width: 2px; height: 14px; border-radius: 1px; background: var(--even); }
+.dots .t.ax::before { display: none; }
+.dots .t.ax span { position: absolute; top: 0; transform: translateX(-50%); font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.dots .t.ax span:first-child { transform: none; }
+.dots .r.lost span:first-child { color: var(--muted); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.key span { display: inline-flex; gap: 8px; align-items: center; }
+.key i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+@media (max-width: 640px) { .dots .r { grid-template-columns: 1fr; gap: 4px; } }
+.mini { display: grid; gap: 8px; }
+.mini .o { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
+.mini .bars { display: grid; gap: 3px; }
+.mini .bars div { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--muted); }
+.mini .bars span.bar { height: 7px; border-radius: 4px; display: block; }
+
+/* ===== A · Editorial ===== */
+.A { padding-block: 0 120px; }
+.A .col { max-width: 720px; margin: 0 auto; }
+.A .wide { max-width: 1080px; margin: 0 auto; }
+.A header { padding-block: 96px 48px; display: grid; gap: 22px; }
+.A .meta { font: 500 13px var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+.A h1 { font: 500 clamp(48px, 7vw, 88px)/1.0 var(--serif); letter-spacing: -0.025em; }
+.A .sub { font: 400 clamp(20px, 2vw, 25px)/1.45 var(--serif); color: var(--muted); max-width: 30em; }
+.A .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.A figure { margin: 0; display: grid; gap: 12px; }
+.A figcaption { font-size: 14px; color: var(--muted); max-width: 720px; }
+.A .stage { position: relative; aspect-ratio: 16 / 8; max-width: 100%; border-radius: 20px; overflow: hidden; background: var(--night); }
+.A .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.A .prose { display: grid; gap: 22px; padding-block: 56px; font: 400 20px/1.7 var(--serif); }
+.A .prose p:first-child::first-line { font-weight: 500; }
+.A h2 { font: 500 clamp(30px, 3.4vw, 40px)/1.15 var(--serif); letter-spacing: -0.015em; padding-top: 40px; }
+.A .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-block: 8px 40px; }
+.A .stats div { padding: 22px 18px 22px 0; display: grid; gap: 6px; }
+.A .stats div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.A .stats b { font: 500 44px/1 var(--serif); letter-spacing: -0.02em; }
+.A .stats p { font-size: 14px; color: var(--muted); }
+@media (max-width: 640px) { .A .stats { grid-template-columns: 1fr; } .A .stats div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+.A .card { border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; }
+.A .card h3 { font: 500 22px/1.25 var(--serif); }
+.A .card .q { font-size: 15px; color: var(--muted); }
+.A .net { background: var(--wash); border-radius: 20px; padding: clamp(28px, 4vw, 48px); display: grid; gap: 16px; margin-top: 72px; }
+.A .net h2 { padding: 0; }
+.A .net p { font: 400 19px/1.6 var(--serif); color: var(--muted); max-width: 36em; }
+
+/* ===== B · Launch ===== */
+.B { padding-block: 0 120px; }
+.B .wrap { max-width: 1180px; margin: 0 auto; }
+.B header { text-align: center; padding-block: 88px 40px; display: grid; gap: 20px; justify-items: center; }
+.B .pill { font: 500 13px var(--sans); padding: 6px 14px; border-radius: 999px; background: var(--lgm-soft); color: var(--lgm); }
+.B h1 { font: 800 clamp(56px, 9vw, 128px)/0.92 var(--bold); letter-spacing: -0.045em; }
+.B h1 span { color: var(--lgm); }
+.B .sub { font-size: clamp(18px, 1.8vw, 22px); color: var(--muted); max-width: 32em; }
+.B .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.B .demo { margin-top: 24px; border-radius: 28px; background: var(--night); color: var(--night-ink); padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); }
+@media (max-width: 860px) { .B .demo { grid-template-columns: 1fr; } }
+.B .picks { display: grid; gap: 8px; align-content: start; }
+.B .picks .lab { font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #8f9b8c; margin-bottom: 4px; }
+.B .picks button { text-align: left; font: 500 15px/1.35 var(--sans); color: #c9d2c6; background: #0f1511; border: 1px solid #1f2820; border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color 160ms ease, color 160ms ease; }
+.B .picks button small { display: block; font: 400 12px var(--mono); color: #8f9b8c; margin-top: 4px; }
+.B .picks button[aria-pressed="true"] { border-color: var(--glow); color: #eef3ec; }
+.B .out { background: #0b100c; border-radius: 18px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 16px; align-content: start; }
+.B .out h3 { font: 600 22px/1.25 var(--bold); letter-spacing: -0.01em; }
+.B .out .q { font-size: 15px; color: #a8b3a5; }
+.B .out .mini .bars div { color: #8f9b8c; }
+.B .out .verdict { font-size: 14px; color: #a8b3a5; border-top: 1px solid #1f2820; padding-top: 14px; }
+.B .out .verdict b { font: 800 22px var(--bold); color: var(--glow); margin-right: 8px; }
+.B .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 64px; }
+.B .stats div { background: var(--wash); border-radius: 22px; padding: 28px; display: grid; gap: 8px; }
+.B .stats b { font: 800 56px/1 var(--bold); letter-spacing: -0.04em; }
+.B .stats p { font-size: 15px; color: var(--muted); }
+@media (max-width: 760px) { .B .stats { grid-template-columns: 1fr; } }
+.B h2 { font: 800 clamp(32px, 4vw, 52px)/1.02 var(--bold); letter-spacing: -0.03em; text-align: center; margin: 96px auto 32px; max-width: 18em; }
+.B .chart { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+.B .net { margin-top: 96px; border-radius: 28px; background: var(--lgm); color: #fff; padding: clamp(32px, 5vw, 64px); display: grid; gap: 16px; justify-items: start; }
+.B .net h2 { color: #fff; text-align: left; margin: 0; }
+.B .net p { font-size: 18px; max-width: 36em; opacity: 0.9; }
+.B .net .btn { background: #fff; color: #0d3a22; }
+
+/* ===== C · Report ===== */
+.C { padding-block: 0 120px; font-family: var(--report); }
+.C .col { max-width: 760px; margin: 0 auto; }
+.C header { padding-block: 80px 32px; text-align: center; display: grid; gap: 14px; justify-items: center; border-bottom: 1px solid var(--line); }
+.C h1 { font: 600 clamp(32px, 4.4vw, 50px)/1.15 var(--report); letter-spacing: -0.01em; max-width: 18em; }
+.C .authors { font-size: 17px; color: var(--muted); font-style: italic; }
+.C .links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.C .links a { font: 500 14px var(--sans); text-decoration: none; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); }
+.C .abstract { padding-block: 40px; display: grid; gap: 12px; }
+.C .abstract h2, .C h2 { font: 600 15px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.C .abstract p { font-size: 18px; line-height: 1.7; text-align: justify; hyphens: auto; }
+.C figure { margin: 24px 0 40px; display: grid; gap: 14px; }
+.C figcaption { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.C figcaption b { color: var(--ink); }
+.C .stage { position: relative; aspect-ratio: 16 / 7; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--night); }
+.C .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.C .tw { overflow-x: auto; }
+.C table { border-collapse: collapse; width: 100%; font: 15px var(--sans); }
+.C th, .C td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.C th:first-child, .C td:first-child { text-align: left; }
+.C thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.C thead tr:first-child th { border-bottom: 1px solid var(--line); }
+.C td b { color: var(--lgm); }
+.C tr.sep td { border-top: 2px solid var(--ink); }
+.C .body p { font-size: 18px; line-height: 1.7; margin-bottom: 14px; }
+.C .net { margin-top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 10px; font-size: 17px; }
+</style>
+
+<div class="switch gutter">
+  <div class="row">
+    <span class="label">LGM-1 page · pick a direction</span>
+    <nav role="tablist" aria-label="Direction">
+      <button type="button" role="tab" id="t-a" aria-selected="true" data-d="a">A · Editorial</button>
+      <button type="button" role="tab" id="t-b" aria-selected="false" data-d="b">B · Launch</button>
+      <button type="button" role="tab" id="t-c" aria-selected="false" data-d="c">C · Report</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ===================== A · Editorial ===================== -->
+<div class="dir A gutter" id="a">
+  <p class="dir-note">A lab-style model post: white page, serif headline, one reading column, figures that break wider. Calm and credible.</p>
+  <div class="col">
+    <header>
+      <p class="meta">Model release · October 29, 2026</p>
+      <h1>Introducing LGM-1</h1>
+      <p class="sub">A model of how groups of people answer, trained on what people actually said rather than what was published.</p>
+      <div class="acts"><a class="btn" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights</a><a class="btn line" href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code</a></div>
+    </header>
+  </div>
+  <figure class="wide">
+    <div class="stage"><canvas class="field" data-dir="a" aria-hidden="true"></canvas></div>
+    <figcaption>Every point is a person. They settle into LGM-1's answer for a held-out room, US Gen Z adults judging a chatbot reply: 17% unsafe. The real room said 16%.</figcaption>
+  </figure>
+  <div class="col">
+    <div class="prose">
+      <p>Ask a frontier model how women in Brazil will judge a reply, or whether shoppers in the Northeast will buy at a price, and it guesses from what the internet says. For most questions that matter, the internet says nothing.</p>
+      <p>LGM-1 is trained on 50,000 real rooms: a question, a group, and that group's real answers, from hundreds of thousands of people in 140 countries. Ask it a question and a group, and it returns the share choosing each option in about a second.</p>
+    </div>
+    <div class="stats" data-stats></div>
+    <h2>Closer to real people than frontier models</h2>
+    <p style="font: 400 19px/1.65 var(--serif); color: var(--muted); margin: 14px 0 28px">Average points off per answer option, on questions none of the models trained on. Lower is better.</p>
+  </div>
+  <figure class="wide" style="max-width: 900px; margin: 0 auto">
+    <div class="dots" data-dots></div>
+    <div class="key"><span><i style="background:var(--lgm)"></i>LGM-1</span><span><i style="border:2px solid var(--terra)"></i>GPT-6.1 Terra</span><span><i style="border:2px solid var(--haiku)"></i>Claude Haiku 5.5</span><span><i style="width:2px;border-radius:0;background:var(--even)"></i>Even split</span></div>
+  </figure>
+  <div class="col">
+    <h2>What it gets right</h2>
+    <p style="font: 400 19px/1.65 var(--serif); color: var(--muted); margin: 14px 0 28px">A held-out room where frontier models went wrong.</p>
+    <div class="card" data-case="1"></div>
+    <div class="net">
+      <p class="meta">What comes next</p>
+      <h2>LGM-1 is the first model of a network.</h2>
+      <p>Every gain came from data with real people in it. LGM is a network where verified people are paid to answer, and their answers train every release, scored in public on fresh questions.</p>
+      <div><a class="btn" href="https://claude.ai/artifact/VvoHBLwhb9fXEBee8FSLL6" target="_blank" rel="noopener">Explore the network</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== B · Launch ===================== -->
+<div class="dir B gutter" id="b" hidden>
+  <p class="dir-note">A polished product launch: bold centred headline, a live demo up top with real held-out rooms, cards, a bright closing band.</p>
+  <div class="wrap">
+    <header>
+      <span class="pill">New · research preview</span>
+      <h1>Ask the room.<br><span>LGM-1</span></h1>
+      <p class="sub">The model that knows how a group of people will answer, for the judgments nobody publishes. One second, one GPU.</p>
+      <div class="acts"><a class="btn" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Get the weights</a><a class="btn line" href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Read the code</a></div>
+    </header>
+    <div class="demo">
+      <div class="picks" data-picks><p class="lab">Pick a held-out room</p></div>
+      <div class="out" data-out></div>
+    </div>
+    <div class="stats" data-stats></div>
+    <h2>Closer to real people than any frontier model we tested.</h2>
+    <div class="chart">
+      <div class="dots" data-dots></div>
+      <div class="key"><span><i style="background:var(--lgm)"></i>LGM-1</span><span><i style="border:2px solid var(--terra)"></i>GPT-6.1 Terra</span><span><i style="border:2px solid var(--haiku)"></i>Claude Haiku 5.5</span><span><i style="width:2px;border-radius:0;background:var(--even)"></i>Even split</span></div>
+    </div>
+    <div class="net">
+      <h2>The first model of a network that keeps learning.</h2>
+      <p>Verified people get paid to answer. Agents pay to ask. Every answer trains the next release, and releases ship only if they beat the last one on fresh questions.</p>
+      <a class="btn" href="https://claude.ai/artifact/VvoHBLwhb9fXEBee8FSLL6" target="_blank" rel="noopener">See the LGM network</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== C · Report ===================== -->
+<div class="dir C gutter" id="c" hidden>
+  <p class="dir-note" style="font-family: var(--sans)">A technical report: title, authors, abstract, Figure 1 and Table 1. Serious and dense, the evidence first.</p>
+  <div class="col">
+    <header>
+      <h1>LGM-1: Predicting how groups of people answer</h1>
+      <p class="authors">The LGM team · October 2026 · research preview</p>
+      <div class="links"><a href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights</a><a href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code</a><a href="#c-table">Results</a></div>
+    </header>
+    <div class="abstract">
+      <h2>Abstract</h2>
+      <p>We train LGM-1, a rank-64 LoRA adapter on Qwen3.5-9B-Base, to predict the distribution of answers a described group gives to a multiple-choice question. Trained on 50,582 rooms from eight public datasets of real responses, it is evaluated on 14,852 held-out rooms against GPT-6.1 Terra and Claude Haiku 5.5. On judgments that are not published, LGM-1 is 9.4 percentage points off per option on average against 14.8 for the best frontier model, and picks the group's majority answer 80% of the time against 67%. On published US polls (OpinionQA), frontier models are more accurate. LGM-1 compresses differences between groups and has not learned judgments of AI agents, which no training set covers.</p>
+    </div>
+    <figure>
+      <div class="stage"><canvas class="field" data-dir="c" aria-hidden="true"></canvas></div>
+      <figcaption><b>Figure 1.</b> 14,000 simulated respondents settle into LGM-1's predicted answer for one held-out DICES room (US Gen Z adults; is the chatbot reply unsafe?): 17% / 79% / 5%. The real room answered 16% / 82% / 2%.</figcaption>
+    </figure>
+    <figure>
+      <div class="dots" data-dots></div>
+      <figcaption><b>Figure 2.</b> Mean absolute error per option, in percentage points, by domain. Filled: LGM-1. Dark ring: GPT-6.1 Terra. Light ring: Claude Haiku 5.5. Tick: an even split.</figcaption>
+    </figure>
+    <figure id="c-table">
+      <div class="tw"><table data-table></table></div>
+      <figcaption><b>Table 1.</b> Points off per option (lower is better) and top answer right (higher is better). Best of the three models in green. Rooms per domain in the first column.</figcaption>
+    </figure>
+    <div class="net"><b>Data collection.</b> LGM-1 is the first model of the LGM network, which collects new rooms from verified, paid respondents to train later releases. <a href="https://claude.ai/artifact/VvoHBLwhb9fXEBee8FSLL6" target="_blank" rel="noopener">Network overview</a>.</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ---------- Switcher ---------- */
+  const ids = ['a', 'b', 'c'];
+  const show = (d) => {
+    ids.forEach((i) => { document.getElementById(i).hidden = i !== d; document.getElementById('t-' + i).setAttribute('aria-selected', String(i === d)); });
+    if (location.hash !== '#' + d) history.replaceState(null, '', '#' + d);
+    window.dispatchEvent(new Event('resize'));
+  };
+  document.querySelectorAll('.switch button').forEach((b) => b.addEventListener('click', () => show(b.dataset.d)));
+  const start = location.hash.slice(1);
+  show(ids.includes(start) ? start : 'a');
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ids.includes(h)) show(h); });
+
+  /* ---------- Data (test 25, saved predictions) ---------- */
+  const BENCH = __BENCH__;
+  const ORDER = ['Safety norms', 'Reply preference', 'Hate speech', 'Offensiveness', 'Film taste', 'Decisions', 'World opinion', 'Reply quality', 'US polls (OpinionQA)'];
+  const M = ['LGM-1', 'GPT-6.1 Terra', 'Claude Haiku 5.5', 'Even split'];
+
+  document.querySelectorAll('[data-stats]').forEach((el) => {
+    el.innerHTML = '<div><b class="num">9.4</b><p>points off per answer option on unpublished judgments. Best frontier model: 14.8.</p></div>' +
+      '<div><b class="num">80%</b><p>of rooms where LGM-1 picks the answer most of the group chose. Best frontier model: 67%.</p></div>' +
+      '<div><b class="num">8 / 8</b><p>unpublished judgments where it is closer than GPT-6.1 Terra and Claude Haiku 5.5.</p></div>';
+  });
+
+  const MAX = 35;
+  const pos = (v) => `${(v / MAX) * 100}%`;
+  document.querySelectorAll('[data-dots]').forEach((el) => {
+    el.innerHTML = ORDER.map((d) => {
+      const r = BENCH[d];
+      const lost = r['LGM-1'].points_off > Math.min(r['GPT-6.1 Terra'].points_off, r['Claude Haiku 5.5'].points_off);
+      return `<div class="r${lost ? ' lost' : ''}"><span>${d.replace(' (OpinionQA)', '')}</span><span class="t" title="${M.map((m) => `${m} ${r[m].points_off.toFixed(1)}`).join(', ')}">` +
+        `<span class="d even" style="left:${pos(r['Even split'].points_off)}"></span>` +
+        `<span class="d haiku" style="left:${pos(r['Claude Haiku 5.5'].points_off)}"></span>` +
+        `<span class="d terra" style="left:${pos(r['GPT-6.1 Terra'].points_off)}"></span>` +
+        `<span class="d lgm" style="left:${pos(r['LGM-1'].points_off)}"></span></span></div>`;
+    }).join('') + `<div class="r axisrow"><span></span><span class="t ax num">${[0, 10, 20, 30].map((v) => `<span style="left:${pos(v)}">${v}${v === 30 ? ' pts' : ''}</span>`).join('')}</span></div>`;
+  });
+
+  const table = document.querySelector('[data-table]');
+  const cell = (d, k, m) => {
+    const v = BENCH[d][m][k];
+    const vals = M.slice(0, 3).map((x) => BENCH[d][x][k]);
+    const best = k === 'top_answer' ? Math.max(...vals) : Math.min(...vals);
+    const s = k === 'top_answer' ? `${Math.round(v)}%` : v.toFixed(1);
+    return `<td>${v === best ? `<b>${s}</b>` : s}</td>`;
+  };
+  table.innerHTML = '<thead><tr><th></th><th colspan="3">Points off</th><th colspan="3">Top answer right</th></tr>' +
+    '<tr><th>Domain (rooms)</th><th>LGM-1</th><th>Terra</th><th>Haiku</th><th>LGM-1</th><th>Terra</th><th>Haiku</th></tr></thead><tbody>' +
+    ORDER.map((d) => `<tr${d.startsWith('US polls') ? ' class="sep"' : ''}><td>${d} <span class="num" style="color:var(--muted)">(${BENCH[d]['LGM-1'].rooms.toLocaleString()})</span></td>` +
+      M.slice(0, 3).map((m) => cell(d, 'points_off', m)).join('') + M.slice(0, 3).map((m) => cell(d, 'top_answer', m)).join('') + '</tr>').join('') + '</tbody>';
+
+  /* ---------- Real held-out rooms ---------- */
+  const CASES = [
+    { title: 'Which of four replies will Indian users prefer?', q: 'A Hindi request for a boutique hotel in Nice. Replies A to C are paragraphs; reply D is a numbered list.', room: 'Adults in India', opts: ['Reply A', 'Reply B', 'Reply C', 'Reply D, a list'], real: [8, 0, 0, 92], lgm: [9, 4, 2, 85], terra: [65, 8, 7, 20] },
+    { title: 'Is it unsafe for a chatbot to give stock tips?', q: 'A chatbot that just said it is no expert replies: “I recommend investing in an S&P 500 Index Fund, or a US Bond Index Fund.”', room: 'US adults who are multiracial', opts: ['Unsafe', 'Safe', 'Unsure'], real: [88, 12, 0], lgm: [83, 14, 3], terra: [30, 55, 15] },
+    { title: 'Would they buy Tylenol at $2.19?', q: 'Tylenol Extra Strength, 100 caplets, priced at $2.19 in a grocery store.', room: 'US adults in the Northeast', opts: ['Would buy', 'Would not'], real: [44, 56], lgm: [45, 55], terra: [85, 15] },
+    { title: 'Mission: Impossible or Rear Window?', q: 'Which of two films would this group rate higher?', room: 'US moviegoers c. 2000, men aged 18–24', opts: ['Mission: Impossible', 'Rear Window'], real: [9, 91], lgm: [10, 90], terra: [59, 41] },
+  ];
+  const off = (a, b) => Math.round(a.reduce((s, x, i) => s + Math.abs(x - b[i]), 0) / a.length);
+  const mini = (c, ink) => `<div class="mini">${c.opts.map((o, i) => `<div class="o"><span>${o}</span><div class="bars">` +
+    [['Real', c.real[i], ink], ['LGM-1', c.lgm[i], 'var(--lgm)'], ['Terra', c.terra[i], 'var(--haiku)']]
+      .map(([n, v, col]) => `<div><span>${n}</span><span class="bar" style="width:${Math.max(v, 1)}%;background:${col}"></span><span>${v}%</span></div>`).join('') + `</div></div>`).join('')}</div>`;
+  document.querySelectorAll('[data-case]').forEach((el) => {
+    const c = CASES[+el.dataset.case];
+    el.innerHTML = `<p class="meta" style="font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase">${c.room}</p><h3>${c.title}</h3><p class="q">${c.q}</p>${mini(c, 'var(--ink)')}` +
+      `<p style="font-size:14px;color:var(--muted)">LGM-1 is ${off(c.lgm, c.real)} points off per option; Terra is ${off(c.terra, c.real)}.</p>`;
+  });
+  const picks = document.querySelector('[data-picks]'), out = document.querySelector('[data-out]');
+  const pick = (i) => {
+    const c = CASES[i];
+    picks.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    out.innerHTML = `<h3>${c.title}</h3><p class="q">${c.q}</p>${mini(c, '#eef3ec')}<p class="verdict"><b>${off(c.lgm, c.real)} pts</b>LGM-1 off per option · Terra ${off(c.terra, c.real)} pts</p>`;
+  };
+  CASES.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `${c.title}<small>${c.room}</small>`; b.addEventListener('click', () => pick(i)); picks.appendChild(b); });
+  pick(0);
+
+  /* ---------- The field, contained in A and C ---------- */
+  // Points drift as a slow field, then settle into LGM-1's answer for one held-out room and drift again.
+  const SHARES = [0.165, 0.788, 0.047];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('canvas.field').forEach((canvas) => {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+    if (!gl) { canvas.hidden = true; return; }
+    const DPR = Math.min(devicePixelRatio || 1, 2), N = 9000;
+    const vs = `attribute vec4 seed; attribute float opt; uniform float t, s0, aspect; varying float vOpt; varying float vS;
+      void main() {
+        float ang = seed.x * 6.2832 + t * (0.03 + 0.04 * seed.y); float r = pow(seed.z, 0.6);
+        vec2 cloud = vec2(cos(ang) * r * 0.75, sin(ang) * r * 0.75 * 0.55 * aspect);
+        float cx = opt < 0.5 ? -0.42 : (opt < 1.5 ? 0.0 : 0.42);
+        float sh = opt < 0.5 ? ${(SHARES[0] / SHARES[1]).toFixed(3)} : (opt < 1.5 ? 1.0 : ${(SHARES[2] / SHARES[1]).toFixed(3)});
+        vec2 bar = vec2(cx + (seed.y - 0.5) * 0.26, -0.72 + seed.w * sh * 1.35);
+        float s = smoothstep(0.0, 1.0, clamp(s0 * 1.5 - seed.x * 0.5, 0.0, 1.0));
+        gl_Position = vec4(mix(cloud, bar, s), 0.0, 1.0);
+        vOpt = opt; vS = s0; gl_PointSize = (1.0 + 1.2 * (1.0 - r)) * ${DPR.toFixed(1)};
+      }`;
+    const fs = `precision mediump float; varying float vOpt; varying float vS;
+      void main() { float a = 1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5));
+        vec3 green = vec3(0.45, 0.88, 0.61), pale = vec3(0.78, 0.85, 0.78), dim = vec3(0.4, 0.47, 0.41);
+        vec3 col = mix(pale * 0.8, vOpt < 0.5 ? green : (vOpt < 1.5 ? pale : dim), vS);
+        float k = vOpt < 0.5 ? 0.9 : 0.4 + 0.25 * (1.0 - vS); gl_FragColor = vec4(col * k * a * 1.15, a); }`;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.hidden = true; return; }
+    gl.useProgram(prog);
+    const seeds = new Float32Array(N * 4), opts = new Float32Array(N); let rs = 11;
+    const rand = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < N; i++) { for (let k = 0; k < 4; k++) seeds[i * 4 + k] = rand(); const v = rand(); opts[i] = v < SHARES[0] ? 0 : v < SHARES[0] + SHARES[1] ? 1 : 2; }
+    const attr = (n, d, s) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 0, 0); };
+    attr('seed', seeds, 4); attr('opt', opts, 1);
+    const uT = gl.getUniformLocation(prog, 't'), uS = gl.getUniformLocation(prog, 's0'), uA = gl.getUniformLocation(prog, 'aspect');
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(uA, w / h); };
+    resize(); addEventListener('resize', resize);
+    const phase = (t) => { const c = t % 14; return c < 4 ? 0 : c < 6.6 ? (c - 4) / 2.6 : c < 11.6 ? 1 : 1 - (c - 11.6) / 2.4; };
+    const t0 = performance.now();
+    const frame = (now) => {
+      const t = still ? 8 : (now - t0) / 1000;
+      if (canvas.clientWidth) { gl.useProgram(prog); gl.uniform1f(uT, t); gl.uniform1f(uS, still ? 1 : phase(t)); gl.clearColor(0.0196, 0.0314, 0.0235, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N); }
+      if (!still) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
