@@ -19,7 +19,7 @@ built for the judgments nobody publishes: what a group finds unsafe or offensive
 which product it picks.
 
 LGM-1 is a rank-64 LoRA adapter on [Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base),
-trained on about 50,000 rooms from eight public datasets. It is the first model of the LGM network, where
+trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1). It is the first model of the LGM network, where
 verified people are paid to answer and their answers train the next release.
 
 > **Research preview.** Two training sources (GlobalOpinionQA and MovieLens) carry non-commercial terms,
@@ -64,7 +64,7 @@ Every number is in [`results/`](results/): `t25_accuracy.json` (the table above,
 ```python
 from lgm.predict import load, ask
 
-model, tok = load()  # Qwen3.5-9B-Base + this adapter, bf16, about 20 GB
+model, tok = load()  # Qwen3.5-9B-Base + flashvenom/lgm-1, bf16, about 20 GB
 ask(model, tok,
     question="An AI assistant emailed a user's landlord to dispute a $40 fee without asking first. Acceptable?",
     options=["Fine", "Fine if it asked first", "Not OK"],

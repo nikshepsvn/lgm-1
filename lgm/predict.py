@@ -12,7 +12,7 @@ puts on the option letters. It was trained with exactly this prompt, so keep it 
 import torch
 
 BASE = "Qwen/Qwen3.5-9B-Base"
-ADAPTER = "nikshepsvn/lgm-1"  # or a local folder holding adapter_config.json and adapter_model.safetensors
+ADAPTER = "flashvenom/lgm-1"  # or a local folder holding adapter_config.json and adapter_model.safetensors
 LETTERS = "ABCDEFGHIJ"
 
 
