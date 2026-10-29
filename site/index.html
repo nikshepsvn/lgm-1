@@ -170,17 +170,17 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
       <section id="why">
         <h2>Why not ask a chatbot?</h2>
-        <p>Ask a frontier model how a group feels about something nobody wrote about, and it tends to give one confident answer. Real groups split. We compared LGM-1 with GPT-6.1 Terra and Claude Haiku 5.5 on 14,852 rooms none of them had seen.</p>
+        <p>Ask a frontier model how a group feels about something nobody wrote about, and it tends to give one confident answer. Real groups split. We compared LGM-1 with GPT-6.1 Terra, Claude Haiku 5.5 and TypeSafe's Jev 1.14, a decision model, on 14,852 rooms none of them had seen.</p>
         <div class="tw"><table>
-          <thead><tr><th></th><th class="n">LGM-1</th><th class="n">Best frontier model</th></tr></thead>
+          <thead><tr><th></th><th class="n">LGM-1</th><th class="n">Best frontier model</th><th class="n">Decision model</th></tr></thead>
           <tbody>
-            <tr><td>Points off per answer, unpublished judgments ↓</td><td class="n"><b>9.4</b></td><td class="n">14.8</td></tr>
-            <tr><td>Picks what most of the group chose ↑</td><td class="n"><b>80%</b></td><td class="n">67%</td></tr>
-            <tr><td>Ranks which groups find a reply unsafe ↑</td><td class="n"><b>0.30</b></td><td class="n">0.01</td></tr>
-            <tr><td>Points off per answer, published US polls ↓</td><td class="n">13.2</td><td class="n"><b>9.4</b></td></tr>
+            <tr><td>Points off per answer, unpublished judgments ↓</td><td class="n"><b>9.4</b></td><td class="n">14.8</td><td class="n">19.9</td></tr>
+            <tr><td>Picks what most of the group chose ↑</td><td class="n"><b>80%</b></td><td class="n">67%</td><td class="n">60%</td></tr>
+            <tr><td>Ranks which groups find a reply unsafe ↑</td><td class="n"><b>0.30</b></td><td class="n">0.01</td><td class="n">–</td></tr>
+            <tr><td>Points off per answer, published US polls ↓</td><td class="n">13.2</td><td class="n"><b>9.4</b></td><td class="n">19.7</td></tr>
           </tbody>
         </table></div>
-        <p>The last row matters as much as the others. On questions whose answers were published, such as Pew's polls, frontier models have read the results and do better. LGM is for everything else. The <a href="lgm-1.html">LGM-1 report</a> has every score, the method, and where it falls short.</p>
+        <p>The last row matters as much as the others. On questions whose answers were published, such as Pew's polls, frontier models have read the results and do better. A decision model is sure which answer wins, so it misses how many people pick it. LGM is for everything else. The <a href="lgm-1.html">LGM-1 report</a> has every score, the method, and where it falls short.</p>
       </section>
 
       <section id="network">

@@ -31,6 +31,14 @@
    "rooms": 600,
    "clear_rooms": 568,
    "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 18.21,
+   "top_answer": 76.8,
+   "miss": 10.11,
+   "rooms": 600,
+   "clear_rooms": 568,
+   "unparsed": 0
   }
  },
  "Reply preference": {
@@ -62,6 +70,14 @@
    "points_off": 20.58,
    "top_answer": 24.5,
    "miss": 20.63,
+   "rooms": 500,
+   "clear_rooms": 465,
+   "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 19.75,
+   "top_answer": 58.7,
+   "miss": 21.19,
    "rooms": 500,
    "clear_rooms": 465,
    "unparsed": 0
@@ -99,6 +115,14 @@
    "rooms": 308,
    "clear_rooms": 304,
    "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 9.74,
+   "top_answer": 92.8,
+   "miss": 5.98,
+   "rooms": 308,
+   "clear_rooms": 304,
+   "unparsed": 0
   }
  },
  "Offensiveness": {
@@ -130,6 +154,14 @@
    "points_off": 18.3,
    "top_answer": 60.3,
    "miss": 10.14,
+   "rooms": 500,
+   "clear_rooms": 438,
+   "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 18.93,
+   "top_answer": 55.5,
+   "miss": 11.15,
    "rooms": 500,
    "clear_rooms": 438,
    "unparsed": 0
@@ -167,6 +199,14 @@
    "rooms": 600,
    "clear_rooms": 564,
    "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 30.56,
+   "top_answer": 53.0,
+   "miss": 11.78,
+   "rooms": 600,
+   "clear_rooms": 564,
+   "unparsed": 0
   }
  },
  "Decisions": {
@@ -198,6 +238,14 @@
    "points_off": 14.17,
    "top_answer": 18.8,
    "miss": 4.9,
+   "rooms": 168,
+   "clear_rooms": 149,
+   "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 23.25,
+   "top_answer": 29.5,
+   "miss": 8.8,
    "rooms": 168,
    "clear_rooms": 149,
    "unparsed": 0
@@ -235,6 +283,14 @@
    "rooms": 586,
    "clear_rooms": 497,
    "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 14.7,
+   "top_answer": 61.0,
+   "miss": 12.07,
+   "rooms": 586,
+   "clear_rooms": 497,
+   "unparsed": 0
   }
  },
  "Reply quality": {
@@ -269,6 +325,14 @@
    "rooms": 500,
    "clear_rooms": 405,
    "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 23.8,
+   "top_answer": 53.6,
+   "miss": 19.26,
+   "rooms": 500,
+   "clear_rooms": 405,
+   "unparsed": 0
   }
  },
  "US polls (OpinionQA)": {
@@ -300,6 +364,14 @@
    "points_off": 18.76,
    "top_answer": 48.2,
    "miss": 4.33,
+   "rooms": 11090,
+   "clear_rooms": 10230,
+   "unparsed": 0
+  },
+  "Jev 1.14": {
+   "points_off": 19.68,
+   "top_answer": 78.2,
+   "miss": 5.85,
    "rooms": 11090,
    "clear_rooms": 10230,
    "unparsed": 0
