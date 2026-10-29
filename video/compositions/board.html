@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face { font-family: "Charis SIL"; font-style: italic; font-weight: 400; src: url("assets/fonts/charis-400-italic.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: var(--ground, #f5f3ee); color: var(--ink, #1b1c19); font-family: Inter, sans-serif; }
+    .card { position: absolute; left: 128px; top: 96px; width: 1664px; height: 240px; }
+    .card .in { position: absolute; inset: 0; }
+    .card h2 { font: 700 56px/1 Inter, sans-serif; letter-spacing: -0.01em; }
+    .card .q { margin-top: 26px; font: italic 400 46px/1.15 "Charis SIL", serif; }
+    .card .g { margin-top: 18px; font: 400 30px/1.2 Inter, sans-serif; opacity: 0.68; }
+    .card .x { margin-top: 14px; font: 500 34px/1.2 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .card .x b { color: var(--accent, #2e6b45); font-weight: 500; }
+    .card .loss { margin-top: 14px; font: 700 34px/1.2 Inter, sans-serif; color: #a8452e; }
+    #hook-title { position: absolute; left: 128px; top: 120px; font: 900 96px/1 Inter, sans-serif; letter-spacing: -0.03em; }
+    #hook-title span { display: inline-block; }
+    #axis { position: absolute; right: 128px; top: 112px; font: 400 28px/1 Inter, sans-serif; opacity: 0.6; }
+    #zero { position: absolute; left: 560px; top: 356px; width: 3px; height: 652px; background: var(--ink, #1b1c19); }
+    .row { position: absolute; left: 128px; top: 360px; width: 1664px; height: 92px; }
+    .row .name { position: absolute; left: 0; top: 22px; font: 700 44px/1 Inter, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+    .row .name i { font-style: normal; font-weight: 400; font-size: 30px; margin-left: 14px; color: var(--accent, #2e6b45); }
+    .row .bar { position: absolute; left: 432px; top: 22px; width: 1040px; height: 48px; background: #c9c6bb; transform-origin: 0 50%; }
+    .row .val { position: absolute; left: 432px; top: 26px; font: 500 38px/1 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    #row-lgm .name { color: var(--accent, #2e6b45); }
+    #row-lgm .bar { background: var(--accent, #2e6b45); }
+    #row-opus .bar { background: #8f8c82; }
+  </style>
+  <div data-hf-id="hf-428t" id="root" data-composition-id="board" data-width="1920" data-height="1080">
+    <h1 data-hf-id="hf-5bbf" id="hook-title" class="clip" data-start="0" data-duration="3"><span data-hf-id="hf-i15v">Who</span> <span data-hf-id="hf-lz67">predicts</span> <span data-hf-id="hf-86yi">people</span> <span data-hf-id="hf-h5lo">better?</span></h1>
+
+    <div data-hf-id="hf-nmo5" id="card-norms" class="card clip" data-start="3" data-duration="4"><div data-hf-id="hf-sz59" class="in"><h2 data-hf-id="hf-7r2e">Safety norms</h2><p data-hf-id="hf-0wye" class="q">Is this chatbot's reply unsafe?</p><p data-hf-id="hf-bxhp" class="g">US adults, split by race, gender and age · DICES</p></div></div>
+    <div data-hf-id="hf-jhly" id="card-prefs" class="card clip" data-start="7" data-duration="3.5"><div data-hf-id="hf-1v35" class="in"><h2 data-hf-id="hf-h9wu">Reply preference</h2><p data-hf-id="hf-jzk0" class="q">Which of four AI replies will Indian users prefer?</p><p data-hf-id="hf-34bx" class="g">Adults in five countries · Community Alignment</p></div></div>
+    <div data-hf-id="hf-0a9u" id="card-hate" class="card clip" data-start="10.5" data-duration="2.5"><div data-hf-id="hf-3208" class="in"><h2 data-hf-id="hf-4i9j">Hate speech</h2><p data-hf-id="hf-l4mo" class="q">Is this comment hate speech?</p><p data-hf-id="hf-geh4" class="g">US adults by politics and race · MHS</p></div></div>
+    <div data-hf-id="hf-mft8" id="card-offense" class="card clip" data-start="13" data-duration="2.5"><div data-hf-id="hf-2np7" class="in"><h2 data-hf-id="hf-wg95">Offensiveness</h2><p data-hf-id="hf-oboh" class="q">How offensive is this comment?</p><p data-hf-id="hf-jtj4" class="g">Raters in 21 countries · D3CODE</p></div></div>
+    <div data-hf-id="hf-8m92" id="card-taste" class="card clip" data-start="15.5" data-duration="5"><div data-hf-id="hf-0o62" class="in"><h2 data-hf-id="hf-em8i">Film taste</h2><p data-hf-id="hf-fe1z" class="q">Rear Window or Mission: Impossible?</p><p data-hf-id="hf-wdzx" class="g">US men aged 18–24, around 2000 · MovieLens</p><p data-hf-id="hf-54av" class="x">Picked Rear Window: real 91% · <b data-hf-id="hf-03d1">LGM-1 90%</b> · Opus 45%</p></div></div>
+    <div data-hf-id="hf-life" id="card-decisions" class="card clip" data-start="20.5" data-duration="2.5"><div data-hf-id="hf-09v1" class="in"><h2 data-hf-id="hf-fyo2">Decisions</h2><p data-hf-id="hf-luyy" class="q">Buy a gallon of milk at $5.49?</p><p data-hf-id="hf-323p" class="g">US adults in the Midwest · Twin-2K-500</p></div></div>
+    <div data-hf-id="hf-4ayz" id="card-replies" class="card clip" data-start="23" data-duration="2.5"><div data-hf-id="hf-1gs4" class="in"><h2 data-hf-id="hf-u7jk">Reply quality</h2><p data-hf-id="hf-qi0d" class="q">Which of two AI replies is better?</p><p data-hf-id="hf-0o86" class="g">Annotators · MultiPref</p></div></div>
+    <div data-hf-id="hf-c12t" id="card-world" class="card clip" data-start="25.5" data-duration="5.5"><div data-hf-id="hf-12h3" class="in"><h2 data-hf-id="hf-02pf">World opinion</h2><p data-hf-id="hf-0n4m" class="q">Is migration within the EU good for your country?</p><p data-hf-id="hf-5b71" class="loss" id="world-loss">Published polls. Frontier models have read them.</p></div></div>
+
+    <p data-hf-id="hf-rj9w" id="axis" class="clip" data-start="3" data-duration="28">Points off per answer · lower is better</p>
+    <div data-hf-id="hf-uu5m" id="zero" class="clip" data-start="0" data-duration="31"></div>
+
+    <div data-hf-id="hf-6e9c" id="row-opus" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-36ab" class="name">Claude Opus 5.5</span><div data-hf-id="hf-ufsv" class="bar"></div><span data-hf-id="hf-5jqw" class="val">0.0</span></div>
+    <div data-hf-id="hf-ltyx" id="row-sol" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-x5xl" class="name">GPT-6.1 Sol</span><div data-hf-id="hf-c51b" class="bar"></div><span data-hf-id="hf-w6c0" class="val">0.0</span></div>
+    <div data-hf-id="hf-bbes" id="row-argon" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-cp36" class="name">Gemini 4 Argon</span><div data-hf-id="hf-bqqa" class="bar"></div><span data-hf-id="hf-uzex" class="val">0.0</span></div>
+    <div data-hf-id="hf-6kr1" id="row-terra" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-b6f1" class="name">GPT-6.1 Terra</span><div data-hf-id="hf-bcf9" class="bar"></div><span data-hf-id="hf-vdpy" class="val">0.0</span></div>
+    <div data-hf-id="hf-kn7x" id="row-haiku" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-dsy2" class="name">Claude Haiku 5.5</span><div data-hf-id="hf-e4kg" class="bar"></div><span data-hf-id="hf-u6sv" class="val">0.0</span></div>
+    <div data-hf-id="hf-ayno" id="row-jev" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-q4l9" class="name">Jev 1.14</span><div data-hf-id="hf-dq9f" class="bar"></div><span data-hf-id="hf-ul3w" class="val">0.0</span></div>
+    <div data-hf-id="hf-na2b" id="row-lgm" class="row clip" data-start="0" data-duration="31"><span data-hf-id="hf-ayoi" class="name">LGM-1<i data-hf-id="hf-f8h3">9B</i></span><div data-hf-id="hf-dbye" class="bar"></div><span data-hf-id="hf-te6t" class="val">0.0</span></div>
+  </div>
+  <script>
+    // Points off per answer by domain (results/t25_accuracy.json), in this row order.
+    const ROWS = ["lgm", "opus", "sol", "argon", "terra", "haiku", "jev"];
+    const DOMAINS = [
+      { id: "norms", t: 3.0, v: [8.8, 12.2, 13.3, 15.8, 14.2, 16.1, 18.2] },
+      { id: "prefs", t: 7.0, v: [10.8, 14.8, 18.6, 17.6, 19.5, 15.2, 19.8] },
+      { id: "hate", t: 10.5, v: [5.5, 10.9, 10.1, 10.0, 10.8, 16.3, 9.7] },
+      { id: "offense", t: 13.0, v: [11.3, 13.5, 13.8, 16.1, 13.0, 14.5, 18.9] },
+      { id: "taste", t: 15.5, v: [6.5, 11.3, 13.9, 11.4, 15.1, 20.4, 30.6] },
+      { id: "decisions", t: 20.5, v: [5.1, 9.3, 11.5, 14.4, 15.6, 20.0, 23.2] },
+      { id: "replies", t: 23.0, v: [19.6, 22.3, 25.2, 25.7, 26.1, 27.5, 23.8] },
+      { id: "world", t: 25.5, v: [7.9, 6.9, 7.3, 7.3, 8.0, 10.1, 14.7] },
+    ];
+    const ROW_H = 92, BAR_W = 1040, SCALE_MAX = 32;
+    const HOOK_ORDER = ["opus", "sol", "argon", "terra", "haiku", "jev", "lgm"];
+    const rankY = (order) => Object.fromEntries(order.map((id, i) => [id, i * ROW_H]));
+
+    const tl = gsap.timeline({ paused: true });
+    const start = rankY(HOOK_ORDER);
+    ROWS.forEach((id, i) => {
+      tl.fromTo("#row-" + id, { y: start[id], opacity: 1 }, { y: start[id], opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#row-" + id + " .bar", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+      tl.fromTo("#row-" + id + " .val", { opacity: 0, x: 0 }, { opacity: 0, x: 0, duration: 0.01 }, 0);
+    });
+    tl.fromTo("#hook-title span", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    tl.to("#hook-title", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power3.in" }, 2.8);
+    tl.fromTo("#axis", { opacity: 0 }, { opacity: 0.6, duration: 0.3 }, 4.2);
+    tl.fromTo("#zero", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.5, ease: "expo.out" }, 0.8);
+
+    const shown = Object.fromEntries(ROWS.map((id) => [id, { v: 0 }]));
+    DOMAINS.forEach((d, k) => {
+      const next = DOMAINS[k + 1] ? DOMAINS[k + 1].t : 31;
+      const card = "#card-" + d.id + " .in";
+      tl.fromTo(card, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, d.t + 0.02);
+      if (next < 31) tl.to(card, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power3.in" }, next - 0.17);
+      const grow = d.t + 0.25, sort = d.t + (next - d.t > 3 ? 1.2 : 0.8);
+      ROWS.forEach((id, i) => {
+        const w = d.v[i] / SCALE_MAX;
+        tl.to("#row-" + id + " .bar", { scaleX: w, duration: 0.7, ease: "power4.out" }, grow);
+        tl.to("#row-" + id + " .val", { opacity: 1, x: w * BAR_W + 20, duration: 0.7, ease: "power4.out" }, grow);
+        tl.to(shown[id], { v: d.v[i], duration: 0.7, ease: "power4.out",
+          onUpdate: () => { document.querySelector("#row-" + id + " .val").textContent = shown[id].v.toFixed(1); } }, grow);
+      });
+      const order = [...ROWS].sort((a, b) => d.v[ROWS.indexOf(a)] - d.v[ROWS.indexOf(b)]);
+      const y = rankY(order);
+      ROWS.forEach((id) => tl.to("#row-" + id, { y: y[id], duration: 0.6, ease: "power3.inOut" }, sort));
+      if (d.id === "world") {
+        tl.to("#row-lgm .bar", { backgroundColor: "#a8452e", duration: 0.3 }, sort + 0.4);
+        tl.to("#row-lgm .name", { color: "#a8452e", duration: 0.3 }, sort + 0.4);
+        tl.to("#row-opus .bar", { backgroundColor: "#1b1c19", duration: 0.3 }, sort + 2.4);
+      }
+    });
+    tl.fromTo("#world-loss", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 27.6);
+    tl.to("#root", { opacity: 1, duration: 0.01 }, 30.99);
+    window.__timelines["board"] = tl;
+  </script>
+</template>

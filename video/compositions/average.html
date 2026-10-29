@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground, #f5f3ee); color: var(--ink, #1b1c19); font-family: Inter, sans-serif; }
+    #avg-head { position: absolute; left: 128px; top: 120px; font: 700 56px/1 Inter, sans-serif; letter-spacing: -0.01em; }
+    .big { position: absolute; top: 230px; font: 900 340px/1 Inter, sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    #avg-lgm { left: 116px; color: var(--accent, #2e6b45); }
+    #avg-opus { left: 1000px; color: #8f8c82; }
+    .who { position: absolute; top: 600px; font: 700 44px/1.15 Inter, sans-serif; }
+    .who i { display: block; font-style: normal; font-weight: 400; font-size: 30px; opacity: 0.68; margin-top: 8px; }
+    #who-lgm { left: 128px; color: var(--accent, #2e6b45); }
+    #who-opus { left: 1012px; }
+    .sub { position: absolute; left: 128px; font: 400 40px/1.2 Inter, sans-serif; }
+    .sub b { font-weight: 700; }
+    #avg-sub1 { top: 812px; }
+    #avg-sub2 { top: 880px; }
+  </style>
+  <div data-hf-id="hf-b8ua" id="root" data-composition-id="average" data-width="1920" data-height="1080">
+    <p data-hf-id="hf-gyw2" id="avg-head" class="clip" data-start="0" data-duration="6">Average points off per answer</p>
+    <p data-hf-id="hf-ldvx" id="avg-lgm" class="big clip" data-start="0" data-duration="6">9.4</p>
+    <p data-hf-id="hf-ecva" id="avg-opus" class="big clip" data-start="0" data-duration="6">12.6</p>
+    <p data-hf-id="hf-kd2s" id="who-lgm" class="who clip" data-start="0" data-duration="6">LGM-1<i data-hf-id="hf-p2fq">9 billion parameters</i></p>
+    <p data-hf-id="hf-u3iu" id="who-opus" class="who clip" data-start="0" data-duration="6">Claude Opus 5.5<i data-hf-id="hf-wja8">the closest frontier model</i></p>
+    <p data-hf-id="hf-ay7h" id="avg-sub1" class="sub clip" data-start="0" data-duration="6">Closest on <b data-hf-id="hf-kzwz">7 of 8</b> judgments, across 3,762 held-out rooms</p>
+    <p data-hf-id="hf-y13a" id="avg-sub2" class="sub clip" data-start="0" data-duration="6">Picks the majority answer <b data-hf-id="hf-9ecw">80%</b> of the time, vs 72%</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const n = { lgm: 0, opus: 0 };
+    const show = () => {
+      document.querySelector("#avg-lgm").textContent = n.lgm.toFixed(1);
+      document.querySelector("#avg-opus").textContent = n.opus.toFixed(1);
+    };
+    tl.fromTo("#avg-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 0);
+    tl.fromTo("#avg-opus, #who-opus", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.05);
+    tl.fromTo(n, { opus: 0 }, { opus: 12.6, duration: 1.2, ease: "power3.out", onUpdate: show }, 0.05);
+    tl.fromTo("#avg-lgm, #who-lgm", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.9);
+    tl.fromTo(n, { lgm: 0 }, { lgm: 9.4, duration: 1.4, ease: "power3.out", onUpdate: show }, 0.9);
+    tl.fromTo("#avg-sub1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 2.6);
+    tl.fromTo("#avg-sub2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 3.3);
+    tl.to("#root > *", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power3.in" }, 5.82);
+    window.__timelines["average"] = tl;
+  </script>
+</template>

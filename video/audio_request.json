@@ -1,0 +1,9 @@
+{
+  "lines": [
+    {"id": "sort", "text": "", "sfx": ["click"]},
+    {"id": "loss", "text": "", "sfx": ["impact-bass-1"]},
+    {"id": "payoff", "text": "", "sfx": ["riser"]},
+    {"id": "wipe", "text": "", "sfx": ["whoosh"]}
+  ],
+  "bgm": {"mode": "generate", "prompt": "minimal driving electronic pulse, tight clean percussion, warm round synth bass, confident and curious, steady 120 bpm, builds gently, no vocals, modern tech launch"}
+}

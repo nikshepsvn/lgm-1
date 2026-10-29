@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground, #f5f3ee); color: var(--ink, #1b1c19); font-family: Inter, sans-serif; text-align: center; }
+    #end-mark { position: absolute; left: 0; right: 0; top: 300px; font: 900 240px/1 Inter, sans-serif; letter-spacing: -0.045em; }
+    #end-mark span { color: var(--accent, #2e6b45); }
+    #end-line { position: absolute; left: 0; right: 0; top: 580px; font: 400 48px/1.2 Inter, sans-serif; }
+    #end-cta { position: absolute; left: 0; right: 0; top: 720px; font: 700 40px/1.2 Inter, sans-serif; }
+  </style>
+  <div data-hf-id="hf-32ii" id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <h1 data-hf-id="hf-bz39" id="end-mark" class="clip" data-start="0" data-duration="5.5">LGM<span data-hf-id="hf-5npr">-1</span></h1>
+    <p data-hf-id="hf-vqjb" id="end-line" class="clip" data-start="0" data-duration="5.5">Predicts how groups of people answer.</p>
+    <p data-hf-id="hf-j6ay" id="end-cta" class="clip" data-start="0" data-duration="5.5">Report, weights and code in the first reply</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-mark", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#end-line", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 1.0);
+    tl.fromTo("#end-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 1.8);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

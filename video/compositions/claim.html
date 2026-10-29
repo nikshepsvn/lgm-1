@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground, #f5f3ee); color: var(--ink, #1b1c19); font-family: Inter, sans-serif; }
+    #claim-1 { position: absolute; left: 128px; top: 250px; font: 900 150px/1 Inter, sans-serif; letter-spacing: -0.035em; }
+    #claim-2 { position: absolute; left: 128px; top: 470px; width: 1660px; font: 700 84px/1.08 Inter, sans-serif; letter-spacing: -0.02em; }
+    #claim-2 em { font-style: normal; color: var(--accent, #2e6b45); }
+    #claim-3 { position: absolute; left: 128px; top: 720px; font: 400 40px/1.2 Inter, sans-serif; opacity: 0.68; }
+    #claim-1 span, #claim-2 span { display: inline-block; }
+  </style>
+  <div data-hf-id="hf-dc55" id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <h2 data-hf-id="hf-w3r7" id="claim-1" class="clip" data-start="0" data-duration="5.5"><span data-hf-id="hf-fe88">9</span> <span data-hf-id="hf-jka6">billion</span> <span data-hf-id="hf-8d0h">parameters.</span></h2>
+    <p data-hf-id="hf-dmrs" id="claim-2" class="clip" data-start="0" data-duration="5.5"><span data-hf-id="hf-px8k">Trained</span> <span data-hf-id="hf-finv">only</span> <span data-hf-id="hf-dnos">on</span> <span data-hf-id="hf-43uj">what</span> <span data-hf-id="hf-uckh"><em data-hf-id="hf-5fhf">real</em></span> <span data-hf-id="hf-l73p"><em data-hf-id="hf-j67g">people</em></span> <span data-hf-id="hf-ait0">answered.</span></p>
+    <p data-hf-id="hf-076p" id="claim-3" class="clip" data-start="0" data-duration="5.5">50,582 rooms of real answers, 8 public datasets</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#claim-1 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07 }, 0.15);
+    tl.fromTo("#claim-2 span", { opacity: 0.12 }, { opacity: 1, duration: 0.1, stagger: 0.08 }, 1.4);
+    tl.fromTo("#claim-3", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.68, filter: "blur(0px)", duration: 0.15 }, 2.7);
+    tl.to("#root > *", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power3.in" }, 5.32);
+    window.__timelines["claim"] = tl;
+  </script>
+</template>
