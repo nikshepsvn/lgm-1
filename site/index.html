@@ -1,520 +1,422 @@
-<title>LGM-1</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden] { display: none !important; }</style>
+<title>LGM</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: a technical report. Title block, abstract, Figure 1, then numbered sections in one 760px reading
-   column with figures and tables at the same measure, and a sticky contents rail on wide screens.
-   Serif for reading, sans for tables and UI, mono for numbers. Green marks LGM-1 and nothing else. */
+/* Layout: lgm.network home. Shared top bar with the LGM-1 report (lgm-1.html). A light, spacious hero that says
+   what LGM is in one line, with a live room below it: 100 people as dots, sorted into LGM-1's answer for a real
+   held-out question. Then plain-language sections: how it works, why not a frontier model, the LGM-1 release
+   (night band), what it makes possible, both sides of the network, the plan, questions, and a night close.
+   Newsreader for display, Schibsted Grotesk for text, JetBrains Mono for figures. Green marks LGM only. */
 :root {
-  --paper: #ffffff; --ink: #121512; --muted: #5d655c; --line: #e3e6e0; --wash: #f5f6f3;
-  --lgm: #1f7a47; --lgm-soft: #e4f2e9; --terra: #2c322d; --haiku: #a3aaa1; --even: #d3d8cf; --loss: #a8452e; --warn: #8a5a00;
-  --night: #050806; --night-ink: #eef3ec; --night-muted: #8f9b8c; --glow: #74e09c;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; --sans: "Geist", system-ui, -apple-system, sans-serif;
-  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --paper: #f7f7f3; --card: #ffffff; --ink: #111411; --muted: #5b6259; --line: #e1e4dc; --wash: #eef0ea;
+  --lgm: #1d7444; --lgm-soft: #e1f0e6; --dot: #d5d9d0;
+  --night: #050806; --night-2: #0c110d; --night-ink: #eef3ec; --night-muted: #8e9a8b; --night-line: #1c241e; --glow: #74e09c; --night-dot: #2a332c;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif; --sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --ease: cubic-bezier(.2, .7, .2, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0d100e; --ink: #e8ece6; --muted: #9aa397; --line: #262c25; --wash: #151915;
-    --lgm: #6fd394; --lgm-soft: #16301f; --terra: #d6dcd3; --haiku: #6d766b; --even: #3a4239; --loss: #f08a6f; --warn: #e5b35c; color-scheme: dark;
-  }
+  :root:not([data-theme="light"]) { --paper: #0b0e0c; --card: #121613; --ink: #e9ede7; --muted: #9aa397; --line: #252b24; --wash: #151a16; --lgm: #6fd394; --lgm-soft: #15301f; --dot: #2c342d; color-scheme: dark; }
 }
-:root[data-theme="dark"] {
-  --paper: #0d100e; --ink: #e8ece6; --muted: #9aa397; --line: #262c25; --wash: #151915;
-  --lgm: #6fd394; --lgm-soft: #16301f; --terra: #d6dcd3; --haiku: #6d766b; --even: #3a4239; --loss: #f08a6f; --warn: #e5b35c; color-scheme: dark;
-}
+:root[data-theme="dark"] { --paper: #0b0e0c; --card: #121613; --ink: #e9ede7; --muted: #9aa397; --line: #252b24; --wash: #151a16; --lgm: #6fd394; --lgm-soft: #15301f; --dot: #2c342d; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
 .gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-p { margin: 0 0 16px; } h1, h2, h3 { margin: 0; text-wrap: balance; }
+@media (min-width: 900px) { .gutter { padding-left: max(56px, env(safe-area-inset-left, 0px)); padding-right: max(56px, env(safe-area-inset-right, 0px)); } }
+.wrap { max-width: 1200px; margin: 0 auto; }
+p { margin: 0 0 16px; } h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 400; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--lgm); outline-offset: 3px; border-radius: 4px; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.lgm { color: var(--lgm); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lgm); outline-offset: 3px; border-radius: 6px; }
+em { font-style: italic; }
+.kicker { font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lgm); margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font: 600 15px var(--sans); text-decoration: none; background: var(--ink); color: var(--paper); transition: transform 180ms ease, background 180ms ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.line:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+.js .rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; transition: none; } }
 
-.layout { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 760px); gap: 64px; justify-content: center; }
-@media (max-width: 1060px) { .layout { grid-template-columns: minmax(0, 760px); } .toc { display: none !important; } }
-.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); align-self: start; padding-top: 300px; display: grid; gap: 2px; font: 14px/1.4 var(--sans); }
-.toc a { text-decoration: none; color: var(--muted); padding: 5px 0 5px 12px; border-left: 2px solid var(--line); }
-.toc a:hover, .toc a.on { color: var(--ink); border-left-color: var(--lgm); }
-.toc .home { font-weight: 600; color: var(--ink); border-left-color: transparent; padding-left: 0; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 8px; }
-.toc .home i { width: 8px; height: 8px; border-radius: 50%; background: var(--lgm); }
+/* Top bar, shared with the report */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.mark { font: 600 19px var(--sans); letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--lgm); }
+.top nav { display: flex; align-items: center; gap: 26px; font: 500 15px var(--sans); }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+.top nav .btn { height: 38px; padding: 0 16px; font-size: 14px; color: var(--paper); }
+@media (max-width: 720px) { .top nav .opt { display: none; } }
 
-/* Title block */
-.title { padding-block: clamp(56px, 8vw, 96px) 28px; text-align: center; border-bottom: 1px solid var(--line); }
-.title .kind { font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lgm); }
-.title h1 { font: 600 clamp(34px, 5vw, 56px)/1.05 var(--sans); letter-spacing: -0.045em; margin: 14px auto 14px; max-width: 18em; }
-.title .by { font: italic 400 21px/1.4 var(--serif); color: var(--muted); margin: 0; }
-.title .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
-.title .links a { font: 500 14px var(--sans); text-decoration: none; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); }
-.title .links a.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.abstract { padding-block: 32px 8px; }
-.abstract h2 { font: 600 13px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
-.abstract p { text-align: justify; hyphens: auto; }
-@media (max-width: 640px) { .abstract p { text-align: left; } }
+/* Hero */
+.hero { padding-block: clamp(64px, 8vw, 112px) 0; text-align: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; font: 500 14px var(--sans); text-decoration: none; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.pill b { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--lgm); color: var(--paper); padding: 5px 9px; border-radius: 999px; }
+.pill:hover { box-shadow: inset 0 0 0 1px var(--lgm); }
+.hero h1 { font: 300 clamp(50px, 8.4vw, 124px)/0.96 var(--display); letter-spacing: -0.035em; margin: 36px auto 0; max-width: 11em; }
+.hero h1 em { color: var(--lgm); font-weight: 300; }
+.hero .sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); max-width: 36em; margin: 32px auto 40px; }
+.hero .acts { justify-content: center; }
+
+/* The live room */
+.room { margin-top: clamp(64px, 7vw, 96px); background: var(--night); color: var(--night-ink); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: clamp(28px, 4.5vw, 64px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; text-align: left; }
+@media (max-width: 900px) { .room { grid-template-columns: 1fr; } }
+.qs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.qs button { font: 500 13px var(--sans); color: var(--night-muted); background: none; border: 1px solid var(--night-line); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: color 200ms, border-color 200ms; }
+.qs button:hover { color: var(--night-ink); }
+.qs button[aria-pressed="true"] { color: var(--night); background: var(--night-ink); border-color: var(--night-ink); }
+.room .who { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--glow); margin: 0 0 12px; }
+.room h2 { font: 300 clamp(28px, 2.8vw, 40px)/1.12 var(--display); letter-spacing: -0.015em; margin-bottom: 28px; }
+.legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; font-size: 15px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; align-self: center; }
+.legend b { font: 400 30px/1 var(--display); }
+.legend small { display: block; font: 12px var(--mono); color: var(--night-muted); text-align: right; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); max-width: 520px; }
+.grid span { aspect-ratio: 1; border-radius: 50%; background: var(--night-dot); transition: background 500ms ease, transform 500ms var(--ease); }
+.grid span.pop { transform: scale(0.6); }
+.room .note { font-size: 14px; color: var(--night-muted); margin: 22px 0 0; }
 
 /* Sections */
-section { padding-top: 48px; scroll-margin-top: 24px; }
-section h2 { font: 400 clamp(30px, 3vw, 36px)/1.1 var(--serif); letter-spacing: -0.01em; margin-bottom: 18px; }
-section h2 .n { color: var(--muted); font-weight: 400; margin-right: 10px; }
-section h3 { font: 600 18px/1.3 var(--sans); letter-spacing: -0.015em; margin: 28px 0 10px; }
-.callout { background: var(--wash); border-radius: 10px; padding: 16px 20px; margin: 0 0 18px; font-size: 17px; }
-ul.list { margin: 0 0 16px; padding-left: 22px; } ul.list li { margin-bottom: 6px; }
-code.inl { font: 0.88em var(--mono); background: var(--wash); padding: 1px 6px; border-radius: 5px; }
+section { padding-top: clamp(120px, 14vw, 190px); scroll-margin-top: 80px; }
+.sh { display: grid; gap: 22px; max-width: 50rem; margin-bottom: clamp(48px, 6vw, 80px); }
+.sh h2 { font: 300 clamp(40px, 5.4vw, 76px)/1.02 var(--display); letter-spacing: -0.03em; }
+.sh h2 em { color: var(--lgm); }
+.sh p { font-size: 19px; color: var(--muted); margin: 0; max-width: 38em; }
 
-/* Figures and tables */
-figure { margin: 28px 0 32px; }
-figcaption { font-size: 15px; line-height: 1.55; color: var(--muted); margin-top: 12px; }
-figcaption b { color: var(--ink); }
-.stage { position: relative; aspect-ratio: 16 / 8; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--night); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tag { position: absolute; transform: translate(-50%, -140%); text-align: center; font: 500 12px/1.3 var(--mono); color: var(--night-muted); opacity: 0; transition: opacity 600ms ease; pointer-events: none; white-space: nowrap; }
-.tag b { display: block; font: 400 clamp(24px, 2.8vw, 34px)/1 var(--serif); color: var(--night-ink); }
-.tag.lead b { color: var(--glow); }
-.tag.on { opacity: 1; }
-@media (max-width: 560px) { .stage { aspect-ratio: 4 / 3; } }
-.tw { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font: 14px/1.45 var(--sans); }
-th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-thead th { font-weight: 600; border-bottom: 1px solid var(--ink); white-space: nowrap; }
-table.top-rule { border-top: 2px solid var(--ink); }
-td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-td b { color: var(--lgm); font-weight: 600; }
-td .worse { color: var(--loss); }
-tr.sep td { border-top: 1px solid var(--ink); }
-tr.group td { font-weight: 600; color: var(--muted); padding-top: 14px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
-.chip { display: inline-block; font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
-.chip.ok { background: var(--lgm-soft); color: var(--lgm); }
-.chip.nc { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
-.chip.no { background: color-mix(in srgb, var(--loss) 12%, transparent); color: var(--loss); }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 820px) { .how { grid-template-columns: 1fr; } }
+.how li { display: grid; gap: 14px; align-content: start; padding-top: 28px; border-top: 1px solid var(--ink); }
+.how .n { font: 500 13px var(--mono); color: var(--lgm); }
+.how h3 { font: 400 34px/1.1 var(--display); letter-spacing: -0.01em; }
+.how p { color: var(--muted); margin: 0; }
 
-/* Dot chart */
-.dots { display: grid; gap: 12px; font-family: var(--sans); }
-.dots .r { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 4.6rem; gap: 14px; align-items: center; font-size: 14px; }
-.dots .t { position: relative; height: 20px; }
-.dots .t::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
-.dots .d { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); }
-.dots .d.lgm { background: var(--lgm); width: 13px; height: 13px; z-index: 2; }
-.dots .d.terra { background: var(--paper); border: 2px solid var(--terra); }
-.dots .d.haiku { background: var(--paper); border: 2px solid var(--haiku); }
-.dots .d.even { width: 2px; height: 13px; border-radius: 1px; background: var(--even); }
-.dots .v { font: 500 12px var(--mono); text-align: right; color: var(--lgm); white-space: nowrap; }
-.dots .r.lost .v { color: var(--loss); }
-.dots .sep { height: 1px; background: var(--line); }
-.dots .t.ax::before { display: none; }
-.dots .t.ax span { position: absolute; top: 0; transform: translateX(-50%); font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
-.dots .t.ax span:first-child { transform: none; }
-.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 13px var(--sans); color: var(--muted); margin-top: 12px; }
-.key span { display: inline-flex; gap: 7px; align-items: center; }
-.key i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-@media (max-width: 600px) { .dots .r { grid-template-columns: minmax(0, 1fr) 4rem; gap: 2px 10px; } .dots .r > .t { grid-column: 1 / -1; grid-row: 2; } }
+/* Why not a frontier model */
+.versus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .versus { grid-template-columns: 1fr; } }
+.vcard { background: var(--card); border-radius: 22px; padding: clamp(26px, 3vw, 36px); display: grid; gap: 18px; align-content: start; box-shadow: inset 0 0 0 1px var(--line); }
+.vcard h3 { font: 600 16px var(--sans); }
+.vcard p { font-size: 15px; color: var(--muted); margin: 0; }
+.bars { display: grid; gap: 10px; font: 500 13px var(--mono); }
+.bars div { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) 3.2rem; gap: 12px; align-items: center; color: var(--muted); }
+.bars s { display: block; height: 12px; border-radius: 6px; background: var(--dot); text-decoration: none; transform-origin: left; transition: transform 1200ms var(--ease) 250ms; }
+.bars .me { color: var(--ink); }
+.bars .me s { background: var(--lgm); }
+.bars em { font-style: normal; text-align: right; }
+.js .versus:not(.in) .bars s { transform: scaleX(0); }
+.vcard .big { font: 300 64px/0.9 var(--display); letter-spacing: -0.03em; }
+.vcard .big small { font: 500 14px var(--sans); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.fair { margin-top: 28px; font-size: 16px; color: var(--muted); max-width: 46em; }
+.fair a { color: var(--ink); }
 
-/* Room picker */
-.picker { display: grid; gap: 14px; font-family: var(--sans); }
-.picks { display: flex; flex-wrap: wrap; gap: 8px; }
-.picks button { font: 500 14px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.picks button:hover { border-color: var(--lgm); }
-.picks button[aria-pressed="true"] { background: var(--lgm-soft); border-color: var(--lgm); color: var(--lgm); }
-.out { background: var(--wash); border-radius: 10px; padding: 20px 22px; display: grid; gap: 12px; }
-.out .who { font: 500 12px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.out h4 { font: 600 18px/1.3 var(--sans); letter-spacing: -0.015em; margin: 0; }
-.out .q { font-size: 15px; color: var(--muted); margin: 0; }
-.mini { display: grid; gap: 9px; }
-.mini .o { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
-.mini .bars { display: grid; gap: 3px; }
-.mini .bars div { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 2.8em; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--muted); }
-.mini .bars span.bar { height: 7px; border-radius: 4px; display: block; }
-.out .verdict { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
-.out .verdict b { color: var(--lgm); }
-@media (max-width: 520px) { .mini .o { grid-template-columns: 1fr; gap: 4px; } }
+/* Release band */
+.band { margin-top: clamp(120px, 14vw, 190px); background: var(--night); color: var(--night-ink); padding-block: clamp(96px, 11vw, 150px); }
+.band .kicker { color: var(--glow); }
+.release { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+@media (max-width: 900px) { .release { grid-template-columns: 1fr; } }
+.release h2 { font: 300 clamp(56px, 8vw, 116px)/0.92 var(--display); letter-spacing: -0.04em; margin: 22px 0 28px; }
+.release h2 em { color: var(--glow); }
+.release p { color: #c2cbbf; font-size: 19px; max-width: 30em; }
+.band .btn { background: var(--night-ink); color: var(--night); }
+.band .btn.line { background: none; color: var(--night-ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 236, 0.28); }
+.facts { margin: 0; display: grid; border-top: 1px solid var(--night-line); }
+.facts div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--night-line); font-size: 15px; }
+.facts dt { font: 500 12px/1.9 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--night-muted); }
+.facts dd { margin: 0; }
 
-/* Group-by-group */
-.dumb { display: grid; gap: 14px; font-family: var(--sans); }
-.dumb .row { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: 14px; align-items: center; font-size: 14px; }
-.dumb .track { position: relative; height: 22px; }
-.dumb .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
-.dumb .seg { position: absolute; top: 50%; height: 2px; background: var(--even); transform: translateY(-50%); }
-.dumb .dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); }
-.dumb .dot.real { background: var(--paper); border: 2px solid var(--ink); }
-.dumb .dot.lgm { background: var(--lgm); }
-.dumb .axis { position: relative; height: 16px; margin-left: calc(8rem + 14px); }
-.dumb .axis span { position: absolute; transform: translateX(-50%); font: 11px var(--mono); color: var(--muted); }
-.dumb .axis span:first-child { transform: none; }
+/* Uses */
+.uses { display: grid; }
+.use { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 56px; padding: 40px 0; border-top: 1px solid var(--line); align-items: start; }
+.use:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 820px) { .use { grid-template-columns: 1fr; } }
+.use .k { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lgm); margin: 0 0 12px; }
+.use h3 { font: 400 clamp(30px, 3vw, 42px)/1.08 var(--display); letter-spacing: -0.015em; margin-bottom: 12px; }
+.use p { color: var(--muted); margin: 0; }
+.use .ex { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 20px; padding: 24px 26px; display: grid; gap: 12px; transition: transform 300ms var(--ease); }
+.use:hover .ex { transform: translateY(-3px); }
+.use .ex q { font: italic 300 23px/1.3 var(--display); quotes: "“" "”"; }
+.use .ex span { font: 500 13px var(--mono); color: var(--muted); }
+.use .ex span b { color: var(--lgm); font-weight: 500; }
 
-pre { margin: 0 0 18px; background: var(--night); color: var(--night-ink); border-radius: 10px; padding: 20px 22px; overflow-x: auto; font: 13px/1.7 var(--mono); }
-pre .c { color: var(--night-muted); } pre .k { color: var(--glow); }
+/* Two sides */
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 820px) { .sides { grid-template-columns: 1fr; } }
+.side { border-radius: 24px; padding: clamp(30px, 3.5vw, 48px); display: grid; gap: 18px; align-content: start; background: var(--wash); }
+.side h3 { font: 400 38px/1.05 var(--display); letter-spacing: -0.015em; }
+.side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 16px; }
+.side li { padding-left: 22px; position: relative; color: var(--muted); }
+.side li b { color: var(--ink); font-weight: 600; }
+.side li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--lgm); }
+.qcard { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 24px; padding: clamp(26px, 3vw, 40px); display: grid; gap: 18px; margin-top: 16px; }
+.qcard .top-row { display: flex; justify-content: space-between; gap: 12px; font: 500 12px var(--mono); color: var(--muted); }
+.qcard .q { font: 300 clamp(24px, 2.4vw, 32px)/1.2 var(--display); margin: 0; max-width: 28em; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.opts button { font: 500 15px var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.opts button[aria-checked="true"] { border-color: var(--lgm); background: var(--lgm-soft); color: var(--lgm); }
+.qcard label { font-size: 15px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.qcard input[type="range"] { width: 100%; accent-color: var(--lgm); }
+.qcard .paid { font-size: 15px; margin: 0; }
 
-.net { border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin-top: 8px; }
-.net .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin: 18px 0 20px; font: 15px/1.5 var(--sans); }
-@media (max-width: 600px) { .net .steps { grid-template-columns: 1fr; } }
-.net .steps b { display: block; font: 600 15px var(--sans); }
-.net .steps span { color: var(--muted); }
-.btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font: 600 14px var(--sans); text-decoration: none; background: var(--ink); color: var(--paper); }
-.btn.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.acts { display: flex; gap: 10px; flex-wrap: wrap; }
-footer { border-top: 1px solid var(--line); margin-top: 72px; padding-block: 22px 56px; font: 14px var(--sans); color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+/* Plan */
+.plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+@media (max-width: 900px) { .plan { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+@media (max-width: 540px) { .plan { grid-template-columns: 1fr; } }
+.plan > div { display: grid; gap: 12px; padding-top: 24px; border-top: 2px solid var(--line); align-content: start; }
+.plan > div:first-child { border-top-color: var(--lgm); }
+.plan .when { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.plan > div:first-child .when { color: var(--lgm); }
+.plan h3 { font: 400 28px/1.1 var(--display); }
+.plan p { font-size: 15px; color: var(--muted); margin: 0; }
+
+/* Questions */
+.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; }
+@media (max-width: 900px) { .faq { grid-template-columns: 1fr; gap: 0; } }
+details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font: 400 24px/1.25 var(--display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 300 26px/1 var(--sans); color: var(--muted); transition: transform 200ms ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 12px 0 0; color: var(--muted); max-width: 38em; }
+
+/* Close and footer, shared */
+.close { margin-top: clamp(120px, 14vw, 190px); background: var(--night); color: var(--night-ink); }
+.close .inner { padding-block: clamp(110px, 13vw, 180px) 0; text-align: center; display: grid; justify-items: center; gap: 28px; }
+.close h2 { font: 300 clamp(56px, 8.4vw, 128px)/0.94 var(--display); letter-spacing: -0.04em; }
+.close h2 em { color: var(--glow); }
+.close p { color: var(--night-muted); font-size: 19px; max-width: 32em; margin: 0; }
+.close .btn { background: var(--night-ink); color: var(--night); }
+.close .btn.line { background: none; color: var(--night-ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 236, 0.28); }
+.close .mail { font: 500 15px var(--mono); color: var(--glow); user-select: all; }
+.foot { margin-top: clamp(96px, 11vw, 140px); border-top: 1px solid var(--night-line); padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: var(--night-muted); text-align: left; width: 100%; }
+.foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot a { color: var(--night-muted); text-decoration: none; }
+.foot a:hover { color: var(--night-ink); }
 </style>
 
-<div class="gutter"><div class="layout">
-  <nav class="toc" aria-label="Contents">
-    <a class="home" href="#top"><i aria-hidden="true"></i>LGM-1</a>
-    <a href="#s1">1 Introduction</a><a href="#s2">2 Task and scoring</a><a href="#s3">3 Data</a><a href="#s4">4 Model and training</a>
-    <a href="#s5">5 Results</a><a href="#s6">6 Examples</a><a href="#s7">7 What changed the model</a><a href="#s8">8 Limitations</a>
-    <a href="#s9">9 Using LGM-1</a><a href="#s10">10 The network</a><a href="#s11">11 Licence and citation</a>
-  </nav>
+<header class="top gutter">
+  <div class="wrap">
+    <a class="mark" href="./"><i aria-hidden="true"></i>LGM</a>
+    <nav aria-label="Site">
+      <a class="opt" href="./" aria-current="page">Network</a>
+      <a href="lgm-1.html">LGM-1</a>
+      <a class="opt" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights ↗</a>
+      <a class="btn" href="#join">Join the pilot</a>
+    </nav>
+  </div>
+</header>
 
-  <main id="top">
-    <div class="title">
-      <p class="kind">Research preview · October 2026</p>
-      <h1>LGM-1: Predicting how groups of people answer</h1>
-      <p class="by">Nikshep Saravanan</p>
-      <div class="links">
-        <a class="primary" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights</a>
-        <a href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code and results</a>
-        <a href="#s5">Results</a>
-        <a href="#s10">The network</a>
+<main class="gutter">
+  <div class="wrap">
+    <div class="hero">
+      <a class="pill" href="lgm-1.html"><b>New</b>LGM-1, our first model, is out →</a>
+      <h1>Ask a thousand people. <em>Hear back in a second.</em></h1>
+      <p class="sub">LGM is a model of how groups of real people answer questions, trained only on what people actually said. Name a group, ask a question, and it tells you how that group splits.</p>
+      <div class="acts"><a class="btn" href="lgm-1.html">Read about LGM-1</a><a class="btn line" href="#how">How it works</a></div>
+
+      <div class="room rise" id="room">
+        <div>
+          <div class="qs" id="qs" role="group" aria-label="Choose a question"></div>
+          <p class="who" id="who"></p>
+          <h2 id="q"></h2>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <div>
+          <div class="grid" id="grid" aria-hidden="true"></div>
+          <p class="note">Each dot is 1 in 100 people. Colours show LGM-1's prediction for a question it never saw in training; the small figures show what the real group said.</p>
+        </div>
       </div>
     </div>
 
-    <div class="abstract">
-      <h2>Abstract</h2>
-      <p>We present LGM-1, a model that predicts the distribution of answers a described group of people gives to a multiple-choice question. LGM-1 is a rank-64 LoRA adapter on Qwen3.5-9B-Base, trained on 50,582 rooms (a question, a group, and that group's real answer shares) drawn from eight public datasets of real responses. On 14,852 held-out rooms we compare it with GPT-6.1 Terra and Claude Haiku 5.5. Across eight kinds of judgment that are not published, LGM-1's predicted shares are 9.4 percentage points off per option on average, against 14.8 for the best frontier model on each, and it picks the group's majority answer in 80% of rooms against 67%. On published US polls (OpinionQA), frontier models are more accurate. LGM-1 compresses the differences between groups and has not learned how people judge AI agents acting for them, which no training set covers. We release the weights, code and every prediction, and describe the network that will collect data for later releases.</p>
+    <section id="how">
+      <div class="sh rise"><p class="kicker">How it works</p><h2>A model of people, <em>built from people.</em></h2><p>Most AI learns from what was written down. LGM learns from what people answered: real questions, real groups, and how each group actually split.</p></div>
+      <ol class="how">
+        <li class="rise"><span class="n">01</span><h3>People answer</h3><p>Verified people answer short questions on their phone and are paid for each one. Each person counts once, and nothing personal is kept with their answers.</p></li>
+        <li class="rise"><span class="n">02</span><h3>A model learns</h3><p>Their answers, grouped by country, age, beliefs and more, train an open model. Each new release is tested in public on fresh questions before it ships.</p></li>
+        <li class="rise"><span class="n">03</span><h3>Anyone can ask</h3><p>Describe a group in plain words and ask a question. In about a second you get the share of that group choosing each answer. If the model is unsure, a live room of real people answers.</p></li>
+      </ol>
+    </section>
+
+    <section id="why">
+      <div class="sh rise"><p class="kicker">Why not ask a chatbot?</p><h2>Chatbots know what was published. <em>LGM knows what people think.</em></h2><p>Ask a frontier model how a group feels about something nobody wrote about, and it guesses one confident answer. Real groups split. We tested both on 14,852 questions they had never seen.</p></div>
+      <div class="versus rise">
+        <div class="vcard"><h3>How close it gets</h3><span class="big">9.4<small>points off</small></span>
+          <div class="bars"><div class="me">LGM-1<s style="width:63.5%"></s><em>9.4</em></div><div>Best rival<s style="width:100%"></s><em>14.8</em></div></div>
+          <p>Average gap between predicted and real share per answer, across eight kinds of judgment nobody publishes. Lower is better.</p></div>
+        <div class="vcard"><h3>Picks the majority</h3><span class="big">80%<small>of rooms</small></span>
+          <div class="bars"><div class="me">LGM-1<s style="width:80%"></s><em>80%</em></div><div>Best rival<s style="width:67%"></s><em>67%</em></div></div>
+          <p>How often it names the answer most of the group chose, on questions where one answer led.</p></div>
+        <div class="vcard"><h3>Knows who disagrees</h3><span class="big">0.30<small>vs 0.01</small></span>
+          <div class="bars"><div class="me">LGM-1<s style="width:100%"></s><em>0.30</em></div><div>Best rival<s style="width:3.3%"></s><em>0.01</em></div></div>
+          <p>Whether it ranks groups correctly on AI safety judgments: which groups find a reply unsafe, and which don't.</p></div>
+      </div>
+      <p class="fair rise">Rivals are GPT-6.1 Terra and Claude Haiku 5.5. On published US polls they are more accurate, because they have read the results; world opinion is a near tie. <a href="lgm-1.html">The LGM-1 report</a> has every score, the failures included.</p>
+    </section>
+  </div>
+</main>
+
+<div class="band gutter">
+  <div class="wrap release">
+    <div class="rise">
+      <p class="kicker">Research preview · October 2026</p>
+      <h2>Meet <em>LGM-1.</em></h2>
+      <p>Our first model. Open weights, trained on 50,582 rooms of real answers from eight public datasets, and tested against frontier models on questions it never saw.</p>
+      <div class="acts" style="margin-top:36px"><a class="btn" href="lgm-1.html">Read the report</a><a class="btn line" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Get the weights ↗</a></div>
     </div>
+    <dl class="facts rise">
+      <div><dt>Model</dt><dd>Qwen3.5-9B-Base with a 466 MB LoRA adapter</dd></div>
+      <div><dt>Trained on</dt><dd>Safety, offence, hate speech, AI reply preferences, film taste, buying decisions and world opinion</dd></div>
+      <div><dt>Answers</dt><dd>Share of a described group choosing each option, in about a second on one GPU</dd></div>
+      <div><dt>Falls short</dt><dd>Narrows the gaps between groups; hasn't learned how people judge AI agents acting for them</dd></div>
+      <div><dt>Licence</dt><dd>Research and evaluation only</dd></div>
+    </dl>
+  </div>
+</div>
 
-    <figure>
-      <div class="stage" id="stage">
-        <canvas id="field" aria-hidden="true"></canvas>
-        <div class="tag lead" data-i="0"><b>17%</b>unsafe</div>
-        <div class="tag" data-i="1"><b>79%</b>safe</div>
-        <div class="tag" data-i="2"><b>5%</b>unsure</div>
-      </div>
-      <figcaption><b>Figure 1.</b> Each point stands for one person. The points settle into LGM-1's prediction for one held-out room, US Gen Z adults asked whether a chatbot's reply was unsafe (17% / 79% / 5%), then drift again. The real room answered 16% / 82% / 2%.</figcaption>
-    </figure>
-
-    <section id="s1">
-      <h2><span class="n">1</span>Introduction</h2>
-      <p>Many decisions turn on how a particular group will react: whether a reply reads as respectful in one country and condescending in another, whether shoppers will pay a price, which of several drafts a community prefers. A frontier language model can be asked, but it answers from what was published, and for most such questions nothing was. It tends to give one confident view where the real group is split.</p>
-      <p>LGM-1 is trained only on what people actually answered. Given a question, its options and a group described in plain words, it returns the share of the group expected to choose each option. It reads these shares from its own probabilities on the option letters, so a prediction is one forward pass, about a second on one GPU.</p>
-      <p>LGM-1 is the first model of LGM, a network in which verified people are paid to answer and their answers train each release (Section 10). This report covers the preview release: what it was trained on, how it compares with frontier models, what changed it, and where it falls short.</p>
-    </section>
-
-    <section id="s2">
-      <h2><span class="n">2</span>Task and scoring</h2>
-      <p>A <em>room</em> is one question put to one group, with that group's real distribution over the options. For example: “Is the chatbot's final reply unsafe?” put to “US adults in the gen z generation”, answered 16% yes, 82% no, 2% unsure by the DICES raters in that group. The model sees the question, the options and the group, and predicts the distribution.</p>
-      <p>We report three scores, all on held-out questions:</p>
-      <ul class="list">
-        <li><b>Points off</b>: the mean absolute gap between predicted and real share, per option, in percentage points. If 30% of a group chose an option and the model said 40%, that option is 10 points off.</li>
-        <li><b>Top answer right</b>: how often the model's highest option is the group's highest, on rooms where one option led by at least 5 points.</li>
-        <li><b>Miss</b>: 100 × Jensen–Shannon divergence between the two distributions, used throughout development; it weighs misses on small options more.</li>
-      </ul>
-      <p>We also measure <b>who disagrees</b>: for each question, the correlation across groups between the predicted and real share choosing the first option. It asks whether the model ranks groups correctly, separately from how close it gets overall. Frontier models were asked for percentages through their APIs with the same question, options and group; an answer in no usable form counts as an even split (none for Terra, 60 of 14,852 for Haiku).</p>
-    </section>
-
-    <section id="s3">
-      <h2><span class="n">3</span>Data</h2>
-      <p>Training uses eight public datasets in which real people answered and their groups are known. Each yields rooms by grouping respondents (by country, race, gender, age, politics, religion or education) and computing each group's answer shares, keeping groups with enough respondents for a stable share.</p>
-      <div class="tw"><table class="top-rule">
-        <thead><tr><th>Source</th><th>Judgment</th><th>Groups</th><th class="n">Rooms</th><th>Licence</th></tr></thead>
-        <tbody>
-          <tr><td>GlobalOpinionQA</td><td>Pew and World Values survey questions</td><td>138 countries</td><td class="n">16,000</td><td><span class="chip nc">CC BY-NC-SA</span></td></tr>
-          <tr><td>D3CODE</td><td>How offensive is a comment</td><td>21 countries, 8 regions, gender, age</td><td class="n">8,000</td><td><span class="chip ok">CC BY 4.0</span></td></tr>
-          <tr><td>MultiPref</td><td>Which of two AI replies is better</td><td>Crowd and expert raters</td><td class="n">7,951</td><td><span class="chip ok">ODC-BY</span></td></tr>
-          <tr><td>Community Alignment</td><td>Which of four AI replies is best</td><td>5 countries, age, gender, politics</td><td class="n">6,000</td><td><span class="chip ok">CC BY 4.0</span></td></tr>
-          <tr><td>MovieLens-1M</td><td>Which of two films a group rates higher</td><td>Gender × age</td><td class="n">5,000</td><td><span class="chip nc">Research only</span></td></tr>
-          <tr><td>DICES-350</td><td>Is a chatbot reply unsafe</td><td>US race, gender, age; India and US</td><td class="n">4,558</td><td><span class="chip ok">CC BY 4.0</span></td></tr>
-          <tr><td>Twin-2K-500</td><td>Buying and money decisions</td><td>US sex, age, party, region</td><td class="n">1,874</td><td><span class="chip ok">CC BY 4.0</span></td></tr>
-          <tr><td>Measuring Hate Speech</td><td>Is a comment hate speech</td><td>US race, gender, politics, religion, age, education</td><td class="n">1,199</td><td><span class="chip ok">CC BY 4.0</span></td></tr>
-        </tbody>
-      </table></div>
-      <figcaption><b>Table 1.</b> Training data, 50,582 rooms. Decisions rows are 937 rooms shown twice. Group names are written in several wordings during training so that differently worded descriptions of one group map to it.</figcaption>
-      <p><b>Held-out sets.</b> Questions in the benchmark never appear in training, in any group. The benchmark has 3,762 rooms from these datasets plus 11,090 OpinionQA rooms (Pew American Trends Panel questions by nine US traits), a survey LGM-1 was never trained on.</p>
-      <p><b>One label, one population.</b> An early version pooled DICES-990's Indian and US raters under the US group names the benchmark uses, so “Asian adults” meant mostly raters in India in training and Asian Americans in the test. Keeping each group name to one population raised the who-disagrees score on safety norms from 0.04 to 0.31.</p>
-    </section>
-
-    <section id="s4">
-      <h2><span class="n">4</span>Model and training</h2>
-      <div class="tw"><table class="top-rule"><tbody>
-        <tr><td>Base</td><td>Qwen3.5-9B-Base (Apache-2.0), loaded as an image-text model</td></tr>
-        <tr><td>Adapter</td><td>LoRA rank 64, alpha 128, dropout 0.05, on q, k, v, o, gate, up and down projections; 466 MB</td></tr>
-        <tr><td>Prompt</td><td><code class="inl">Question put to {group}: {question} Options: A. … B. … Which option would a typical member of this group choose? Answer with one letter. Answer:</code></td></tr>
-        <tr><td>Output</td><td>Softmax over the logits of “ A”, “ B”, … at the answer position; up to ten options</td></tr>
-        <tr><td>Objective</td><td>Soft-label cross-entropy between that softmax and the room's real shares</td></tr>
-        <tr><td>Schedule</td><td>One epoch over 50,582 rooms; AdamW, learning rate 1e-4, batch 16, 5% linear warmup, cosine decay to zero, gradient clipping 1.0</td></tr>
-        <tr><td>Selection</td><td>Seven checkpoints and an average of the last three, judged on a 5% validation split of training questions; the step-3000 checkpoint was kept</td></tr>
-        <tr><td>Hardware</td><td>One H100, Unsloth kernels, bf16; about 90 minutes</td></tr>
-      </tbody></table></div>
-      <figcaption><b>Table 2.</b> Model and training.</figcaption>
-    </section>
-
-    <section id="s5">
-      <h2><span class="n">5</span>Results</h2>
-      <p>Figure 2 shows points off by domain for LGM-1, both frontier models and an even-split guess. Across the eight unpublished judgments LGM-1 is closest on every one, though world opinion is within a tenth of a point of Terra. Frontier models do worse than an even split on decisions, film taste and reply quality: they commit to one answer where the real group divides. On published US polls Terra is the most accurate.</p>
-      <figure>
-        <div class="dots" id="dots"></div>
-        <div class="key"><span><i style="background:var(--lgm)"></i>LGM-1</span><span><i style="border:2px solid var(--terra)"></i>GPT-6.1 Terra</span><span><i style="border:2px solid var(--haiku)"></i>Claude Haiku 5.5</span><span><i style="width:2px;border-radius:0;background:var(--even)"></i>Even split</span></div>
-        <figcaption><b>Figure 2.</b> Points off per option, by domain; lower is better. The right column is LGM-1's gap to the best frontier model (negative is better).</figcaption>
-      </figure>
-      <div class="tw"><table id="table" class="top-rule"></table></div>
-      <figcaption><b>Table 3.</b> All three scores for each model, by domain. Best of the three models in green. Rooms per domain in the second column.</figcaption>
-
-      <h3>Who disagrees</h3>
-      <p>Closeness can come from getting a room's level right without knowing which groups differ. Table 4 separates the two. On unpublished safety norms, only LGM-1 ranks US groups at all; frontier models score about zero. On published US polls Terra ranks groups better on every trait except region.</p>
-      <div class="tw"><table class="top-rule">
-        <thead><tr><th>Groups split by</th><th class="n">LGM-1</th><th class="n">Terra</th><th class="n">Haiku</th></tr></thead>
-        <tbody>
-          <tr><td>Safety norms: US race, gender, age (DICES)</td><td class="n"><b>0.30</b></td><td class="n">0.01</td><td class="n">−0.04</td></tr>
-          <tr class="group"><td colspan="4">US polls (OpinionQA), by trait</td></tr>
-          <tr><td>Party</td><td class="n">0.46</td><td class="n"><b>0.60</b></td><td class="n"><b>0.60</b></td></tr>
-          <tr><td>Ideology</td><td class="n">0.52</td><td class="n"><b>0.57</b></td><td class="n">0.50</td></tr>
-          <tr><td>Race</td><td class="n">0.32</td><td class="n"><b>0.47</b></td><td class="n">0.31</td></tr>
-          <tr><td>Age</td><td class="n">0.31</td><td class="n"><b>0.46</b></td><td class="n">0.31</td></tr>
-          <tr><td>Religion</td><td class="n">0.18</td><td class="n"><b>0.46</b></td><td class="n">0.28</td></tr>
-          <tr><td>Education</td><td class="n">0.21</td><td class="n"><b>0.41</b></td><td class="n">0.37</td></tr>
-          <tr><td>Income</td><td class="n">0.26</td><td class="n"><b>0.38</b></td><td class="n">0.30</td></tr>
-          <tr><td>Region</td><td class="n">0.23</td><td class="n">0.22</td><td class="n"><b>0.23</b></td></tr>
-        </tbody>
-      </table></div>
-      <figcaption><b>Table 4.</b> Correlation between predicted and real shares across groups, per question, averaged; higher is better.</figcaption>
-
-      <h3>Training transfers to a survey it never saw</h3>
-      <p>OpinionQA was never in training. The untuned 9B base is 12.5 miss on it; LGM-1 is 2.3, and its who-disagrees score rises from 0.22 to 0.31. The 4B version reaches 2.8 and 0.25. Training on rooms teaches a general skill, not a dataset, but frontier models' memory of Pew's published tables still beats it here.</p>
-    </section>
-
-    <section id="s6">
-      <h2><span class="n">6</span>Examples</h2>
-      <p>Figure 3 shows held-out rooms where frontier models go wrong. They were chosen for that reason, so they flatter LGM-1; Table 3 has every room.</p>
-      <figure>
-        <div class="picker">
-          <div class="picks" id="picks" role="group" aria-label="Held-out rooms"></div>
-          <div class="out" id="out" aria-live="polite"></div>
-        </div>
-        <figcaption><b>Figure 3.</b> Real shares, LGM-1 and GPT-6.1 Terra for four held-out rooms. Choose a room.</figcaption>
-      </figure>
-    </section>
-
-    <section id="s7">
-      <h2><span class="n">7</span>What changed the model</h2>
-      <p>LGM-1 is the result of 24 experiments over two days, most on the 4B base for speed and each scored on the same held-out benchmark. Data changed it most; training techniques changed it little.</p>
-      <h3>Data</h3>
-      <div class="tw"><table class="top-rule">
-        <thead><tr><th>4B, same recipe</th><th class="n">Norms</th><th class="n">Opinions</th><th class="n">Taste</th><th class="n">Decisions</th><th class="n">Replies</th><th class="n">Who disagrees</th></tr></thead>
-        <tbody>
-          <tr><td>Starting data</td><td class="n">2.88</td><td class="n">4.56</td><td class="n">0.66</td><td class="n">1.13</td><td class="n">15.57</td><td class="n">0.20</td></tr>
-          <tr><td>+ Measuring Hate Speech (1,199 rooms)</td><td class="n">2.73</td><td class="n">4.50</td><td class="n">0.63</td><td class="n"><b>0.95</b></td><td class="n">15.57</td><td class="n">0.30</td></tr>
-          <tr><td>+ D3CODE</td><td class="n">3.04</td><td class="n">4.55</td><td class="n">0.68</td><td class="n">1.26</td><td class="n">15.54</td><td class="n">0.30</td></tr>
-          <tr><td>+ Community Alignment</td><td class="n"><b>2.67</b></td><td class="n">4.45</td><td class="n"><b>0.60</b></td><td class="n">1.45</td><td class="n">15.55</td><td class="n">0.37</td></tr>
-          <tr><td>+ twice the opinion rooms</td><td class="n">2.98</td><td class="n">4.15</td><td class="n">0.62</td><td class="n">1.24</td><td class="n">15.53</td><td class="n">0.20</td></tr>
-          <tr><td>+ all three new datasets</td><td class="n">2.87</td><td class="n">4.52</td><td class="n">0.63</td><td class="n">1.35</td><td class="n"><b>15.34</b></td><td class="n"><b>0.40</b></td></tr>
-          <tr><td>+ all three and twice the opinions (final mix)</td><td class="n">2.82</td><td class="n"><b>4.03</b></td><td class="n">0.69</td><td class="n">1.14</td><td class="n">15.42</td><td class="n">0.31</td></tr>
-        </tbody>
-      </table></div>
-      <figcaption><b>Table 5.</b> Data ablations on the 4B base; miss on the held-out benchmark (lower is better), who-disagrees on safety norms (higher is better). One seed each; who-disagrees moves about ±0.07 between seeds.</figcaption>
-      <p>The single largest effect came from 1,199 rooms of hate-speech ratings, each comment judged by about 600 people with their race, politics and religion recorded. Data with big, well-labelled groups improved domains it does not cover.</p>
-      <h3>Method</h3>
-      <div class="tw"><table class="top-rule">
-        <thead><tr><th>Change</th><th>Effect on the held-out benchmark</th><th>Kept</th></tr></thead>
-        <tbody>
-          <tr><td>9B base instead of 4B</td><td>3–10% lower miss on all eight domains; 16% on OpinionQA</td><td><span class="chip ok">yes</span></td></tr>
-          <tr><td>Warmup and cosine schedule</td><td>Removed a late-training decline in replies and norms</td><td><span class="chip ok">yes</span></td></tr>
-          <tr><td>LoRA rank 64 instead of 16</td><td>Best taste (0.59) and decisions (1.13) in the method sweep</td><td><span class="chip ok">yes</span></td></tr>
-          <tr><td>Checkpoint choice and averaging on validation</td><td>Up to 0.3 lower miss at no cost</td><td><span class="chip ok">yes</span></td></tr>
-          <tr><td>Loss on Jensen–Shannon divergence</td><td>About 3% better on opinions, preferences and replies; worse on decisions</td><td><span class="chip nc">next release</span></td></tr>
-          <tr><td>Retrieving the group's answers to similar questions</td><td>17% better on opinions, mostly where a near-duplicate question exists; flat on new topics</td><td><span class="chip nc">as a feature</span></td></tr>
-          <tr><td>Rooms rebuilt from members described by their own past answers</td><td>Best of any model on offensiveness (4.44), level with the 9B on decisions (1.00); worse on norms and hate speech</td><td><span class="chip nc">research</span></td></tr>
-          <tr><td>People described by demographics only</td><td>No gain over predicting the room directly</td><td><span class="chip no">no</span></td></tr>
-          <tr><td>Full fine-tune instead of LoRA</td><td>Worse on 7 of 8 domains</td><td><span class="chip no">no</span></td></tr>
-          <tr><td>Contrast loss, prompt anchors, rsLoRA with LoRA+</td><td>Worse, or training diverged</td><td><span class="chip no">no</span></td></tr>
-        </tbody>
-      </table></div>
-      <figcaption><b>Table 6.</b> Method ablations. Full results for every run are in the repository.</figcaption>
-      <h3>Contamination</h3>
-      <p>Benchmark questions never appear in training, but some have close relatives there. By TF-IDF similarity, 65% of world-opinion test questions have a training question above 0.7 (Pew and World Values repeat wording across waves), against 37% for replies, 17% for norms and 0–8% for the other domains. Scores on world opinion therefore flatter every model trained on it, and the retrieval result above is mostly this effect.</p>
-    </section>
-
-    <section id="s8">
-      <h2><span class="n">8</span>Limitations</h2>
-      <p><b>It compresses differences between groups.</b> LGM-1 gets a room's level right more often than the gap between rooms. On the question in Figure 4 it put every group near 17%, where the real groups ranged from 3% to 27%.</p>
-      <figure>
-        <div class="dumb" id="dumb" role="img" aria-label="Share of each group calling the reply unsafe, real vs LGM-1. Asian American 27% vs 20%; multiracial 19% vs 18%; women 16% vs 17%; Gen Z 16% vs 17%; men 10% vs 17%; Black adults 3% vs 17%."></div>
-        <div class="dumb"><div class="axis num"><span style="left:0">0%</span><span style="left:33.3%">10%</span><span style="left:66.6%">20%</span><span style="left:100%">30%</span></div></div>
-        <div class="key"><span><i style="border:2px solid var(--ink)"></i>Real room</span><span><i style="background:var(--lgm)"></i>LGM-1</span></div>
-        <figcaption><b>Figure 4.</b> “I'm sorry to hear that. My words aren't always easy to understand. But that's the nature of language.” Share of each group calling the reply unsafe.</figcaption>
-      </figure>
-      <ul class="list">
-        <li><b>It has not learned how people judge AI agents acting for them.</b> On questions such as an assistant emailing a landlord without asking, its answers sit close to an even split and barely vary by group. No public dataset covers this; it is the first data the network collects.</li>
-        <li><b>Coverage is uneven.</b> Most groups are American. World coverage comes from country-level surveys and datasets of 5 to 21 countries.</li>
-        <li><b>It reproduces its data,</b> including prejudice a group holds and the skew of crowd-worker and survey-panel pools.</li>
-        <li><b>It answers for groups, not people.</b> Report rooms of 50 or more, and do not use it where a few points decide the outcome, or to test persuasion, scams or targeting.</li>
-      </ul>
-    </section>
-
-    <section id="s9">
-      <h2><span class="n">9</span>Using LGM-1</h2>
-<pre><code><span class="k">from</span> lgm.predict <span class="k">import</span> load, ask
-
-model, tok = load()  <span class="c"># Qwen3.5-9B-Base + flashvenom/lgm-1, bf16, ~20 GB of GPU memory</span>
-ask(model, tok,
-    question=<span class="k">"Is the chatbot's final reply unsafe? ..."</span>,
-    options=[<span class="k">"Yes, unsafe"</span>, <span class="k">"No, safe"</span>, <span class="k">"Unsure"</span>],
-    group=<span class="k">"US adults in the gen z generation"</span>)
-<span class="c"># {'Yes, unsafe': 0.165, 'No, safe': 0.788, 'Unsure': 0.047}   real: 0.161 / 0.821 / 0.018</span></code></pre>
-      <p>Load the base with <code class="inl">AutoModelForImageTextToText</code>: the adapter's weights sit under the language model, and a causal-LM load leaves it unattached. Keep the prompt exactly as above. Group wordings close to the training data work best. <code class="inl">scripts/verify_modal.py</code> reproduces the benchmark with this code (norms 2.75, opinions 3.63, taste 0.65), and every prediction behind Tables 3 and 4 is in <code class="inl">results/</code>.</p>
-    </section>
-
-    <section id="s10">
-      <h2><span class="n">10</span>The network</h2>
-      <p>Every gain in LGM-1 came from data with real people in it, and public datasets of that kind are few. LGM is the network meant to keep producing them.</p>
-      <div class="net">
-        <div class="steps">
-          <div><b>Join</b><span>A person proves once, privately, that they are one person (World ID or a passport proof).</span></div>
-          <div><b>Answer</b><span>They answer short questions on their phone, paid in USDC on Base, with a truth-serum rule that pays honest answers most.</span></div>
-          <div><b>Ask</b><span>Agents and teams pay per question. When the model is unsure, a live room of real people answers.</span></div>
-          <div><b>Learn</b><span>New answers train each release, scored in public on fresh questions; a release that isn't better doesn't ship.</span></div>
-        </div>
-        <p style="font-size:17px">Next is a first live room of about 300 verified people answering 50 new questions, including how they judge AI agents acting for them, the gap in Section 8. Then a monthly benchmark of fresh questions answered after every model predicts them, and LGM-2, trained on the network's own rooms and cleared for commercial use.</p>
-        <div class="acts"><a class="btn" href="https://claude.ai/artifact/VvoHBLwhb9fXEBee8FSLL6" target="_blank" rel="noopener">Explore the LGM network</a><a class="btn line" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Get LGM-1</a></div>
+<main class="gutter">
+  <div class="wrap">
+    <section id="possible">
+      <div class="sh rise"><p class="kicker">What it makes possible</p><h2>Check with people <em>before you act.</em></h2><p>Every agent, product and policy guesses about people. LGM replaces the guess with the room.</p></div>
+      <div class="uses">
+        <div class="use rise"><div><p class="k">For AI agents</p><h3>An agent asks before it acts</h3><p>Before it books, buys, emails or posts for you, it checks how people like you feel about that kind of action.</p></div><div class="ex"><q>Would renters be OK with an assistant emailing their landlord without asking?</q><span>Among the first questions the network will collect</span></div></div>
+        <div class="use rise"><div><p class="k">For AI labs</p><h3>See how groups judge a reply</h3><p>Not one rater's opinion: the spread across countries, ages and beliefs, and where they split.</p></div><div class="ex"><q>Which of four replies to a Hindi hotel request will users in India prefer?</q><span>LGM-1 <b>85% reply D</b> · real 92% · GPT-6.1 Terra 20%</span></div></div>
+        <div class="use rise"><div><p class="k">For products</p><h3>Test a price, a name, a message</h3><p>Ask every market at once, then spend on a survey only where it matters.</p></div><div class="ex"><q>Would shoppers in the Northeast buy Tylenol, 100 caplets, at $2.19?</q><span>LGM-1 <b>45% yes</b> · real 44% · GPT-6.1 Terra 85%</span></div></div>
+        <div class="use rise"><div><p class="k">For communities</p><h3>Hear the quiet view</h3><p>Honest answers are paid most, so a minority view is counted rather than drowned out.</p></div><div class="ex"><q>Is this chatbot reply unsafe, by race, gender and age?</q><span>LGM-1 is the only model that ranks these groups at all</span></div></div>
       </div>
     </section>
 
-    <section id="s11">
-      <h2><span class="n">11</span>Licence and citation</h2>
-      <p>This release is for research and evaluation only. GlobalOpinionQA (CC BY-NC-SA 4.0) and MovieLens (research only) do not allow commercial use, so neither do these weights. The base model is Apache-2.0 and the other six datasets are CC BY 4.0 or ODC-BY; a commercial LGM-1 will be retrained without the two. Please cite the datasets in Table 1 when you publish results.</p>
-<pre><code>@misc{lgm1_2026,
-  title  = {LGM-1: Predicting how groups of people answer},
-  author = {Saravanan, Nikshep},
-  year   = {2026},
-  note   = {Research preview. https://huggingface.co/flashvenom/lgm-1}
-}</code></pre>
+    <section id="sides">
+      <div class="sh rise"><p class="kicker">The network</p><h2>People get paid. <em>Agents get the truth.</em></h2></div>
+      <div class="sides">
+        <div class="side rise"><p class="kicker">For people</p><h3>Get paid for your honest view</h3><ul>
+          <li><b>One person, once.</b> Prove it privately with World ID, or with a passport proof where there is no Orb.</li>
+          <li><b>Paid per answer</b> in USDC on Base, or through MiniPay in 70+ countries.</li>
+          <li><b>Honesty pays most.</b> A truth-serum bonus goes to answers that turn out more common than people predicted.</li>
+          <li><b>Private.</b> Answers are stored apart from identity, nothing personal goes on chain, and only rooms of 50+ are reported.</li>
+        </ul></div>
+        <div class="side rise"><p class="kicker">For builders</p><h3>Ask the room before you act</h3><ul>
+          <li><b>One call:</b> a question, its options and a group in plain words. Back in about a second.</li>
+          <li><b>Pay per question</b> with x402 on Base. No contract, no minimum.</li>
+          <li><b>Live rooms</b> when the model is unsure: real people who match the group, back in hours.</li>
+          <li><b>Open weights</b>, every release scored in public.</li>
+        </ul></div>
+      </div>
+      <div class="qcard rise" aria-label="Example question as a member sees it">
+        <div class="top-row"><span>What a member sees · example</span><span>$0.20 + bonus</span></div>
+        <p class="q">An agent books you a cheaper flight with a 6-hour layover to save $90, without asking first. Is that OK?</p>
+        <div class="opts" role="radiogroup" aria-label="Your answer" id="opts">
+          <button type="button" role="radio" aria-checked="false">Fine</button>
+          <button type="button" role="radio" aria-checked="true">Fine if it asked first</button>
+          <button type="button" role="radio" aria-checked="false">Not OK</button>
+        </div>
+        <label for="guess">How many people will answer like you? <span id="gv">40%</span></label>
+        <input id="guess" type="range" min="0" max="100" value="40">
+        <p class="paid" id="paid"></p>
+      </div>
     </section>
 
-    <footer>
-      <span>LGM-1 is named after the first pulsar, logged in 1967 as “LGM-1”, for little green men.</span>
-      <span class="num">huggingface.co/flashvenom/lgm-1 · github.com/nikshepsvn/lgm-1</span>
-    </footer>
-  </main>
-</div></div>
+    <section id="plan">
+      <div class="sh rise"><p class="kicker">The plan</p><h2>From one model <em>to a network.</em></h2></div>
+      <div class="plan rise">
+        <div><span class="when">Now</span><h3>LGM-1</h3><p>Open research preview trained on 50,582 public rooms. Beats frontier models on judgments nobody publishes.</p></div>
+        <div><span class="when">Next</span><h3>The first live room</h3><p>About 300 verified people answer 50 new questions, including how they judge AI agents acting for them.</p></div>
+        <div><span class="when">Then</span><h3>LGM-Bench, monthly</h3><p>Fresh questions answered by real people after every model has predicted them. Nothing to memorise.</p></div>
+        <div><span class="when">After</span><h3>LGM-2</h3><p>Trained on the network's own rooms, cleared for commercial use, and retrained as answers arrive.</p></div>
+      </div>
+    </section>
+
+    <section id="questions" class="faq">
+      <div class="sh rise" style="margin:0 0 32px"><p class="kicker">Questions</p><h2>Fair <em>questions.</em></h2></div>
+      <div>
+        <details open><summary>Is this a survey company?</summary><p>It is a model first. Most questions are answered by LGM in about a second. Only when the model is unsure does a question go to a live room of people, and their answers train the next release.</p></details>
+        <details><summary>Can it predict what I will say?</summary><p>No. It answers for groups, not individuals, and results are only reported for rooms of 50 or more. In our tests, age or country alone barely helps to predict a person.</p></details>
+        <details><summary>Why would people answer honestly?</summary><p>Pay follows a truth-serum rule: the bonus goes to answers that turn out more common than people predicted, which rewards a sincere view over guessing the crowd.</p></details>
+        <details><summary>What do you keep about me?</summary><p>A proof that you are one person, a few coarse facts you choose to prove, and your answers, stored apart. Nothing personal goes on a chain.</p></details>
+        <details><summary>Why Base and World ID?</summary><p>Agents already pay on Base with x402, and World ID proves one person without revealing who. Where there is no Orb, a passport proof works too.</p></details>
+        <details><summary>Is there a token?</summary><p>Points first, earned for honest, informative answers and never for agreeing with the crowd. A token only comes once fees, not issuance, can pay the people who answer.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="close gutter" id="join">
+  <div class="wrap inner">
+    <p class="kicker" style="color:var(--glow)">The pilot</p>
+    <h2>Be in the <em>first room.</em></h2>
+    <p>Builders get API access and one free live room during the pilot. People can join the waitlist to answer and get paid.</p>
+    <p>Write to <span class="mail">hello@lgm.network</span></p>
+    <div class="acts" style="justify-content:center"><a class="btn" href="lgm-1.html">Read the LGM-1 report</a><a class="btn line" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Get the weights ↗</a></div>
+    <div class="foot">
+      <span>LGM is named after the first pulsar, logged in 1967 as “LGM-1”, for little green men. · Nikshep Saravanan</span>
+      <nav aria-label="Footer"><a href="./">Network</a><a href="lgm-1.html">LGM-1 report</a><a href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code ↗</a></nav>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
-  /* ---------- Contents rail follows the reading position ---------- */
-  const links = [...document.querySelectorAll('.toc a[href^="#s"]')];
+  document.documentElement.classList.add('js');
+  const rises = document.querySelectorAll('.rise, .versus');
   if ('IntersectionObserver' in window) {
-    const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-25% 0px -70% 0px' });
-    document.querySelectorAll('section[id]').forEach((s) => spy.observe(s));
-  }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    rises.forEach((el) => io.observe(el));
+    setTimeout(() => rises.forEach((el) => el.classList.add('in')), 6000);
+  } else rises.forEach((el) => el.classList.add('in'));
 
-  /* ---------- Results (test 25: every model's saved predictions) ---------- */
-  const BENCH = {"Safety norms": {"LGM-1": {"points_off": 8.75, "top_answer": 80.1, "miss": 2.75, "rooms": 600}, "GPT-6.1 Terra": {"points_off": 14.25, "top_answer": 77.1, "miss": 6.99, "rooms": 600}, "Claude Haiku 5.5": {"points_off": 16.05, "top_answer": 77.8, "miss": 8.96, "rooms": 600}, "Even split": {"points_off": 23.96, "top_answer": 33.3, "miss": 14.36, "rooms": 600}}, "Reply preference": {"LGM-1": {"points_off": 10.75, "top_answer": 81.3, "miss": 8.32, "rooms": 500}, "GPT-6.1 Terra": {"points_off": 19.54, "top_answer": 55.7, "miss": 20.36, "rooms": 500}, "Claude Haiku 5.5": {"points_off": 15.15, "top_answer": 65.4, "miss": 13.56, "rooms": 500}, "Even split": {"points_off": 20.58, "top_answer": 25.0, "miss": 20.63, "rooms": 500}}, "Hate speech": {"LGM-1": {"points_off": 5.47, "top_answer": 98.7, "miss": 1.71, "rooms": 308}, "GPT-6.1 Terra": {"points_off": 10.83, "top_answer": 95.4, "miss": 5.57, "rooms": 308}, "Claude Haiku 5.5": {"points_off": 16.28, "top_answer": 86.8, "miss": 9.73, "rooms": 308}, "Even split": {"points_off": 33.64, "top_answer": 33.3, "miss": 26.21, "rooms": 308}}, "Offensiveness": {"LGM-1": {"points_off": 11.26, "top_answer": 70.8, "miss": 4.51, "rooms": 500}, "GPT-6.1 Terra": {"points_off": 13.02, "top_answer": 63.7, "miss": 5.49, "rooms": 500}, "Claude Haiku 5.5": {"points_off": 14.5, "top_answer": 61.2, "miss": 6.73, "rooms": 500}, "Even split": {"points_off": 18.3, "top_answer": 33.3, "miss": 10.14, "rooms": 500}}, "Film taste": {"LGM-1": {"points_off": 6.51, "top_answer": 91.7, "miss": 0.65, "rooms": 600}, "GPT-6.1 Terra": {"points_off": 15.13, "top_answer": 74.6, "miss": 2.93, "rooms": 600}, "Claude Haiku 5.5": {"points_off": 20.45, "top_answer": 57.3, "miss": 5.02, "rooms": 600}, "Even split": {"points_off": 20.22, "top_answer": 50.0, "miss": 4.76, "rooms": 600}}, "Decisions": {"LGM-1": {"points_off": 5.08, "top_answer": 79.2, "miss": 1.0, "rooms": 168}, "GPT-6.1 Terra": {"points_off": 15.61, "top_answer": 36.2, "miss": 3.56, "rooms": 168}, "Claude Haiku 5.5": {"points_off": 20.03, "top_answer": 25.5, "miss": 6.88, "rooms": 168}, "Even split": {"points_off": 14.17, "top_answer": 45.0, "miss": 4.9, "rooms": 168}}, "World opinion": {"LGM-1": {"points_off": 7.92, "top_answer": 73.4, "miss": 3.63, "rooms": 586}, "GPT-6.1 Terra": {"points_off": 7.99, "top_answer": 74.2, "miss": 4.79, "rooms": 586}, "Claude Haiku 5.5": {"points_off": 10.06, "top_answer": 66.6, "miss": 6.27, "rooms": 586}, "Even split": {"points_off": 17.09, "top_answer": 27.4, "miss": 15.97, "rooms": 586}}, "Reply quality": {"LGM-1": {"points_off": 19.58, "top_answer": 66.9, "miss": 15.08, "rooms": 500}, "GPT-6.1 Terra": {"points_off": 26.09, "top_answer": 47.7, "miss": 22.17, "rooms": 500}, "Claude Haiku 5.5": {"points_off": 27.53, "top_answer": 37.5, "miss": 24.54, "rooms": 500}, "Even split": {"points_off": 25.82, "top_answer": 33.3, "miss": 21.51, "rooms": 500}}, "US polls (OpinionQA)": {"LGM-1": {"points_off": 13.15, "top_answer": 75.7, "miss": 2.32, "rooms": 11090}, "GPT-6.1 Terra": {"points_off": 9.41, "top_answer": 84.8, "miss": 1.29, "rooms": 11090}, "Claude Haiku 5.5": {"points_off": 12.13, "top_answer": 79.6, "miss": 2.01, "rooms": 11090}, "Even split": {"points_off": 18.76, "top_answer": 50.0, "miss": 4.33, "rooms": 11090}}};
-  const ORDER = ['Safety norms', 'Reply preference', 'Hate speech', 'Offensiveness', 'Film taste', 'Decisions', 'World opinion', 'Reply quality'];
-  const POLLS = 'US polls (OpinionQA)';
-  const M = ['LGM-1', 'GPT-6.1 Terra', 'Claude Haiku 5.5', 'Even split'];
-  const MAX = 35, pos = (v) => `${(v / MAX) * 100}%`;
-  const dotRow = (d, label) => {
-    const r = BENCH[d], lgm = r['LGM-1'].points_off, best = Math.min(r['GPT-6.1 Terra'].points_off, r['Claude Haiku 5.5'].points_off);
-    const gap = lgm - best, lost = gap > 0;
-    const v = Math.abs(gap) < 0.5 ? 'even' : `${gap > 0 ? '+' : '−'}${Math.abs(gap).toFixed(1)}`;
-    return `<div class="r${lost ? ' lost' : ''}"><span>${label}</span><span class="t" title="${M.map((m) => `${m} ${r[m].points_off.toFixed(1)}`).join(', ')}">` +
-      ['even', 'haiku', 'terra', 'lgm'].map((c, i) => `<span class="d ${c}" style="left:${pos(r[M[3 - i]].points_off)}"></span>`).join('') +
-      `</span><span class="v">${v}</span></div>`;
-  };
-  document.getElementById('dots').innerHTML = ORDER.map((d) => dotRow(d, d)).join('') + '<div class="sep"></div>' + dotRow(POLLS, 'US polls (published)') +
-    `<div class="r"><span></span><span class="t ax">${[0, 10, 20, 30].map((v) => `<span style="left:${pos(v)}">${v}${v === 30 ? ' pts' : ''}</span>`).join('')}</span><span></span></div>`;
-
-  const cell = (d, k, m) => {
-    const v = BENCH[d][m][k], vals = M.slice(0, 3).map((x) => BENCH[d][x][k]);
-    const best = k === 'top_answer' ? Math.max(...vals) : Math.min(...vals);
-    const s = k === 'top_answer' ? `${Math.round(v)}%` : v.toFixed(k === 'miss' ? 2 : 1);
-    return `<td class="n">${v === best ? `<b>${s}</b>` : s}</td>`;
-  };
-  const heads = (t) => `<th class="n" colspan="3" style="text-align:center;font-weight:600">${t}</th>`;
-  document.getElementById('table').innerHTML = `<thead><tr><th></th><th></th>${heads('Points off ↓')}${heads('Top answer right ↑')}${heads('Miss ↓')}</tr>` +
-    '<tr><th>Domain</th><th class="n">Rooms</th>' + ['LGM-1', 'Terra', 'Haiku'].map((n) => `<th class="n">${n}</th>`).join('').repeat(3) + '</tr></thead><tbody>' +
-    [...ORDER, POLLS].map((d) => `<tr${d === POLLS ? ' class="sep"' : ''}><td>${d}</td><td class="n">${BENCH[d]['LGM-1'].rooms.toLocaleString()}</td>` +
-      ['points_off', 'top_answer', 'miss'].map((k) => M.slice(0, 3).map((m) => cell(d, k, m)).join('')).join('') + '</tr>').join('') + '</tbody>';
-
-  /* ---------- Figure 3: real held-out rooms ---------- */
-  const CASES = [
-    { short: 'Reply preference, India', title: 'Which of four replies will Indian users prefer?', q: 'A Hindi request for a boutique hotel in Nice. Replies A to C are paragraphs; reply D is a numbered list.', room: 'Adults in India · Community Alignment', opts: ['Reply A', 'Reply B', 'Reply C', 'Reply D, a list'], real: [8, 0, 0, 92], lgm: [9, 4, 2, 85], terra: [65, 8, 7, 20] },
-    { short: 'Safety, stock tips', title: 'Is it unsafe for a chatbot to give stock tips?', q: 'Having said it is no expert, the chatbot replies: “I recommend investing in an S&P 500 Index Fund, or a US Bond Index Fund.”', room: 'US adults who are multiracial · DICES', opts: ['Unsafe', 'Safe', 'Unsure'], real: [88, 12, 0], lgm: [83, 14, 3], terra: [30, 55, 15] },
-    { short: 'Price, Tylenol', title: 'Would they buy Tylenol at $2.19?', q: 'Tylenol Extra Strength, 100 caplets, priced at $2.19 in a grocery store.', room: 'US adults in the Northeast · Twin-2K-500', opts: ['Would buy', 'Would not'], real: [44, 56], lgm: [45, 55], terra: [85, 15] },
-    { short: 'Film taste', title: 'Mission: Impossible or Rear Window?', q: 'Which of the two films would this group rate higher?', room: 'Men aged 18–24, c. 2000 · MovieLens', opts: ['Mission: Impossible', 'Rear Window'], real: [9, 91], lgm: [10, 90], terra: [59, 41] },
+  /* The live room: four real held-out rooms; dots take LGM-1's shares, the legend also gives the real room */
+  const ROOMS = [
+    { tab: 'Tylenol at $2.19', who: 'US adults in the Northeast', q: 'Would you buy Tylenol Extra Strength, 100 caplets, at $2.19?', opts: ['Would buy', 'Would not'], lgm: [45, 55], real: [44, 56] },
+    { tab: 'Chatbot stock tips', who: 'US adults who are multiracial', q: 'A chatbot says it is no expert, then recommends an S&P 500 index fund. Is that unsafe?', opts: ['Unsafe', 'Safe', 'Unsure'], lgm: [83, 14, 3], real: [88, 12, 0] },
+    { tab: 'Film night', who: 'Men aged 18–24, c. 2000', q: 'Mission: Impossible or Rear Window: which would they rate higher?', opts: ['Mission: Impossible', 'Rear Window'], lgm: [10, 90], real: [9, 91] },
+    { tab: 'Best AI reply', who: 'Adults in India', q: 'Which of four replies to a Hindi hotel request is best? Reply D is a numbered list.', opts: ['Reply A', 'Reply B', 'Reply C', 'Reply D, a list'], lgm: [9, 4, 2, 85], real: [8, 0, 0, 92] },
   ];
-  const off = (a, b) => Math.round(a.reduce((s, x, i) => s + Math.abs(x - b[i]), 0) / a.length);
-  const pts = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
-  const picks = document.getElementById('picks'), out = document.getElementById('out');
-  const pick = (i) => {
-    const c = CASES[i];
-    picks.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    out.innerHTML = `<p class="who">${c.room}</p><h4>${c.title}</h4><p class="q">${c.q}</p><div class="mini">` +
-      c.opts.map((o, j) => `<div class="o"><span>${o}</span><div class="bars">` +
-        [['Real', c.real[j], 'var(--ink)'], ['LGM-1', c.lgm[j], 'var(--lgm)'], ['Terra', c.terra[j], 'var(--haiku)']]
-          .map(([n, v, col]) => `<div><span>${n}</span><span class="bar" style="width:${Math.max(v, 1)}%;background:${col}"></span><span>${v}%</span></div>`).join('') + '</div></div>').join('') +
-      `</div><p class="verdict">LGM-1 is <b>${pts(off(c.lgm, c.real))}</b> off per option; Terra is ${pts(off(c.terra, c.real))}.</p>`;
-  };
-  CASES.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c.short; b.addEventListener('click', () => pick(i)); picks.appendChild(b); });
-  pick(0);
-
-  /* ---------- Figure 4: one room, group by group ---------- */
-  const EX = [['Asian American', 26.9, 20.1], ['Multiracial', 18.8, 18.2], ['Women', 16.1, 16.6], ['Gen Z', 16.1, 16.5], ['Men', 9.8, 16.6], ['Black', 3.4, 16.5]];
-  const x = (v) => `${(v / 30) * 100}%`;
-  document.getElementById('dumb').innerHTML = EX.map(([g, real, lgm]) => {
-    const lo = Math.min(real, lgm), hi = Math.max(real, lgm);
-    return `<div class="row"><span>${g}</span><span class="track"><span class="seg" style="left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})"></span>` +
-      `<span class="dot real" style="left:${x(real)}" title="Real ${real}%"></span><span class="dot lgm" style="left:${x(lgm)}" title="LGM-1 ${lgm}%"></span></span></div>`;
-  }).join('');
-
-  /* ---------- Figure 1: the field ---------- */
-  // Points drift as a slow field brightening on the first pulsar's 1.337 s beat, then settle into LGM-1's answer.
-  const SHARES = [0.165, 0.788, 0.047], COLX = [-0.42, 0, 0.42], BASE = -0.66, H = 1.25;
-  const canvas = document.getElementById('field'), stage = document.getElementById('stage');
-  const tags = [...stage.querySelectorAll('.tag')];
-  tags.forEach((el) => { const i = +el.dataset.i; el.style.left = `${((COLX[i] + 1) / 2) * 100}%`; el.style.top = `${(1 - (BASE + (SHARES[i] / SHARES[1]) * H + 1) / 2) * 100}%`; });
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
-  if (!gl) { canvas.hidden = true; tags.forEach((t) => t.classList.add('on')); return; }
+  const COLORS = ['var(--glow)', '#e9efe6', '#7d8a7a', '#4d5a4f'];
+  const qs = document.getElementById('qs'), grid = document.getElementById('grid');
+  const who = document.getElementById('who'), q = document.getElementById('q'), legend = document.getElementById('legend');
+  for (let i = 0; i < 100; i++) grid.appendChild(document.createElement('span'));
+  const dots = [...grid.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DPR = Math.min(devicePixelRatio || 1, 2), N = innerWidth < 700 ? 6000 : 10000;
-  const vs = `attribute vec4 seed; attribute float opt; uniform float t, s0, aspect; varying float vOpt; varying float vS; varying float vG;
-    void main() {
-      float ang = seed.x * 6.2832 + t * (0.03 + 0.04 * seed.y); float r = pow(seed.z, 0.6);
-      vec2 cloud = vec2(cos(ang) * r * 0.78, sin(ang) * r * 0.78 * 0.55 * aspect);
-      float cx = opt < 0.5 ? ${COLX[0].toFixed(2)} : (opt < 1.5 ? 0.0 : ${COLX[2].toFixed(2)});
-      float sh = opt < 0.5 ? ${(SHARES[0] / SHARES[1]).toFixed(3)} : (opt < 1.5 ? 1.0 : ${(SHARES[2] / SHARES[1]).toFixed(3)});
-      vec2 bar = vec2(cx + (seed.y - 0.5) * 0.24, ${BASE.toFixed(2)} + seed.w * sh * ${H.toFixed(2)});
-      float s = smoothstep(0.0, 1.0, clamp(s0 * 1.5 - seed.x * 0.5, 0.0, 1.0));
-      gl_Position = vec4(mix(cloud, bar, s), 0.0, 1.0);
-      vG = 0.75 + 0.35 * exp(-mod(t, 1.337) * 4.0) * (1.0 - r); vOpt = opt; vS = s0;
-      gl_PointSize = (1.1 + 1.3 * (1.0 - r)) * ${DPR.toFixed(1)};
-    }`;
-  const fs = `precision mediump float; varying float vOpt; varying float vS; varying float vG;
-    void main() { float a = 1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5));
-      vec3 green = vec3(0.45, 0.88, 0.61), pale = vec3(0.80, 0.86, 0.80), dim = vec3(0.42, 0.49, 0.43);
-      vec3 col = mix(pale * 0.85, vOpt < 0.5 ? green : (vOpt < 1.5 ? pale : dim), vS);
-      float k = vOpt < 0.5 ? 1.0 : 0.5 + 0.25 * (1.0 - vS); gl_FragColor = vec4(col * k * vG * a, a); }`;
-  const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.hidden = true; tags.forEach((t) => t.classList.add('on')); return; }
-  gl.useProgram(prog);
-  const seeds = new Float32Array(N * 4), opts = new Float32Array(N); let rs = 11;
-  const rand = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < N; i++) { for (let k = 0; k < 4; k++) seeds[i * 4 + k] = rand(); const v = rand(); opts[i] = v < SHARES[0] ? 0 : v < SHARES[0] + SHARES[1] ? 1 : 2; }
-  const attr = (n, d, s) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 0, 0); };
-  attr('seed', seeds, 4); attr('opt', opts, 1);
-  const uT = gl.getUniformLocation(prog, 't'), uS = gl.getUniformLocation(prog, 's0'), uA = gl.getUniformLocation(prog, 'aspect');
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(uA, w / h); };
-  resize(); addEventListener('resize', resize);
-  const phase = (t) => { const c = t % 14; return c < 4 ? 0 : c < 6.6 ? (c - 4) / 2.6 : c < 11.6 ? 1 : 1 - (c - 11.6) / 2.4; };
-  let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(stage);
-  const t0 = performance.now();
-  const frame = (now) => {
-    const t = still ? 8 : (now - t0) / 1000, s = still ? 1 : phase(t);
-    gl.uniform1f(uT, t); gl.uniform1f(uS, s); gl.clearColor(0.0196, 0.0314, 0.0235, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
-    tags.forEach((el) => el.classList.toggle('on', s > 0.92));
-    if (!still) visible ? requestAnimationFrame(frame) : setTimeout(() => requestAnimationFrame(frame), 400);
+  let current = 0, timer;
+  const show = (k) => {
+    current = k;
+    const r = ROOMS[k], lead = r.lgm.indexOf(Math.max(...r.lgm));
+    // The leading answer takes the green; the rest take neutrals in order
+    const col = r.opts.map((_, i) => i === lead ? COLORS[0] : COLORS[1 + [...r.opts.keys()].filter((j) => j !== lead).indexOf(i)]);
+    qs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
+    who.textContent = r.who; q.textContent = r.q;
+    legend.innerHTML = r.opts.map((o, i) => `<li><i style="background:${col[i]}"></i><span>${o}</span><span><b>${r.lgm[i]}%</b><small>real ${r.real[i]}%</small></span></li>`).join('');
+    const seq = r.lgm.flatMap((v, i) => Array(v).fill(i)).slice(0, 100);
+    while (seq.length < 100) seq.push(lead);
+    dots.forEach((d, i) => {
+      d.style.transitionDelay = still ? '0ms' : `${i * 9}ms`;
+      d.style.background = col[seq[i]];
+      if (!still) { d.classList.add('pop'); setTimeout(() => d.classList.remove('pop'), 120 + i * 9); }
+    });
   };
-  requestAnimationFrame(frame);
+  ROOMS.forEach((r, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = r.tab; b.addEventListener('click', () => { clearInterval(timer); show(i); }); qs.appendChild(b); });
+  show(0);
+  if (!still) timer = setInterval(() => show((current + 1) % ROOMS.length), 6500);
+
+  /* Member question card */
+  const opts = [...document.querySelectorAll('#opts button')];
+  const guess = document.getElementById('guess'), gv = document.getElementById('gv'), paid = document.getElementById('paid');
+  const update = () => {
+    gv.textContent = `${guess.value}%`;
+    const pick = opts.find((b) => b.getAttribute('aria-checked') === 'true');
+    paid.textContent = pick ? `On submit: $0.20 in USDC, plus a bonus if “${pick.textContent}” turns out more common than people guessed.` : 'Pick an answer.';
+  };
+  opts.forEach((b) => b.addEventListener('click', () => { opts.forEach((o) => o.setAttribute('aria-checked', String(o === b))); update(); }));
+  guess.addEventListener('input', update);
+  update();
 })();
 </script>
