@@ -113,7 +113,7 @@ ask(model, tok,
 D3CODE (Google) · Measuring Hate Speech (UC Berkeley D-Lab) · Community Alignment (Meta). Every benchmark
 question is held out of training.
 
-The full experiment log (24 tests, including what didn't work) is in the
+The full experiment log (29 tests, including what didn't work) is in the
 [pulsar repo](https://github.com/nikshepsvn/pulsar/tree/main/experiments/lgm).
 
 ## What we learned building it
@@ -125,6 +125,9 @@ The full experiment log (24 tests, including what didn't work) is in the
 - **People are their answers, not their demographics.** Describing raters by age, race and country added
   nothing. Describing them by six of their own past answers, then rebuilding each room from its members,
   beat every model on offensiveness (4.44) and lost where people had answered only a few questions.
+
+- **Re-cutting the same data stops paying.** Rooms for pairs of traits, an ordinal loss, shuffled options and
+  hidden-state probes all landed within seed noise. The next gains need new data, which is what the network collects.
 
 ## Limits
 

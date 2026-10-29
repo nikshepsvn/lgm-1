@@ -327,7 +327,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
     <section id="s7">
       <h2><span class="n">7</span>What changed the model</h2>
-      <p>LGM-1 is the result of 24 experiments over two days, most on the 4B base for speed and each scored on the same held-out benchmark. Data changed it most; training techniques changed it little.</p>
+      <p>LGM-1 is the result of 29 experiments over three days, most on the 4B base for speed and each scored on the same held-out benchmark. Data changed it most; training techniques changed it little.</p>
       <h3>Data</h3>
       <div class="tw"><table class="top-rule">
         <thead><tr><th>4B, same recipe</th><th class="n">Norms</th><th class="n">Opinions</th><th class="n">Taste</th><th class="n">Decisions</th><th class="n">Replies</th><th class="n">Who disagrees</th></tr></thead>
@@ -357,6 +357,9 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
           <tr><td>People described by demographics only</td><td>No gain over predicting the room directly</td><td><span class="chip no">no</span></td></tr>
           <tr><td>Full fine-tune instead of LoRA</td><td>Worse on 7 of 8 domains</td><td><span class="chip no">no</span></td></tr>
           <tr><td>Contrast loss, prompt anchors, rsLoRA with LoRA+</td><td>Worse, or training diverged</td><td><span class="chip no">no</span></td></tr>
+          <tr><td>Rooms for pairs of traits (7,126, e.g. US women who are Black)</td><td>No gain; on held-out pairs, combining the two single-trait answers is as close as asking about the pair</td><td><span class="chip no">no</span></td></tr>
+          <tr><td>Ordinal loss on ordered scales; shuffled options with predictions averaged over orders</td><td>Within seed noise (about 0.25 miss)</td><td><span class="chip no">no</span></td></tr>
+          <tr><td>Linear probe on hidden states instead of the letter scores</td><td>On the untuned base, recovers 77% of fine-tuning's gain; as a correction to LGM-1, worse</td><td><span class="chip nc">research</span></td></tr>
         </tbody>
       </table></div>
       <figcaption><b>Table 7.</b> Method ablations. Full results for every run are in the repository.</figcaption>
