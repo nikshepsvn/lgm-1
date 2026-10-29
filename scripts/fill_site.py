@@ -24,7 +24,7 @@ def main() -> None:
                                 "uspolls": "US polls (OpinionQA)"}[r["source"]])
         k = [len(r["options"]) for r in rooms if r["source"] == src]
         by_model["Even split"]["top_answer"] = round(100 * sum(1 / n for n in k) / len(k), 1)
-    bench = {d: {m: {k: v[k] for k in ("points_off", "top_answer", "miss")} for m, v in s.items()} for d, s in scores.items()}
+    bench = {d: {m: {k: v[k] for k in ("points_off", "top_answer", "miss", "rooms")} for m, v in s.items()} for d, s in scores.items()}
 
     wins = [d for d in WINS if d in scores]
     lgm = lambda d, k: scores[d]["LGM-1"][k]
@@ -47,7 +47,8 @@ def main() -> None:
   document.getElementById('winp').textContent = 'Judgments that live in people, not on the web: safety, offence, hate speech, which AI reply people prefer, taste, everyday decisions. Across these LGM-1 is {avg_off:.1f} points off per option on average, against {avg_off_rival:.1f} for the best frontier model.';
   document.getElementById('losep').textContent = 'US polls. Pew publishes its results by party, age and race, and frontier models have read them. On {polls["LGM-1"]["rooms"]:,} OpinionQA rooms LGM-1 is {polls["LGM-1"]["points_off"]:.1f} points off per option, GPT-6.1 Terra {polls["GPT-6.1 Terra"]["points_off"]:.1f}. For what is published, ask a frontier model.';"""
     html = TEMPLATE.read_text()
-    SITE.write_text(html.replace("__BENCH__", json.dumps(bench)).replace("  __TEXT__", text))
+    # Older templates take generated headline text; the editorial one writes its own.
+    SITE.write_text(html.replace("__BENCH__", json.dumps(bench)).replace("  __TEXT__", text if "__TEXT__" in html else ""))
     print("filled", SITE)
 
 
