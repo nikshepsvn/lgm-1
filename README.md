@@ -98,6 +98,11 @@ ask(model, tok,
 `scripts/verify_modal.py` reproduces the benchmark with this exact code (norms 2.75, opinions 3.63, taste 0.65).
 `site/index.html` is the release page, generated from `site/template.html` by `scripts/fill_site.py`.
 
+**In this repo:** `lgm/` (the inference code above) · `experiments/` (all 29 tests and their results) · `results/`
+(the numbers in this card) · `site/` (lgm.network: home, this report, and `join.html`, which asks five questions and
+shows LGM-1's prediction for the visitor's country) · `network/` (the signup endpoint behind the join page) ·
+`space/` (a Hugging Face demo: type a question and a group, get the predicted split) · `video/` (the launch film).
+
 ## Training
 
 | | |
@@ -113,8 +118,7 @@ ask(model, tok,
 D3CODE (Google) · Measuring Hate Speech (UC Berkeley D-Lab) · Community Alignment (Meta). Every benchmark
 question is held out of training.
 
-The full experiment log (29 tests, including what didn't work) is in the
-[pulsar repo](https://github.com/nikshepsvn/pulsar/tree/main/experiments/lgm).
+The full experiment log (29 tests, including what didn't work) is in [`experiments/`](experiments/).
 
 ## What we learned building it
 
