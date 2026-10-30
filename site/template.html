@@ -176,7 +176,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 <div class="gutter"><div class="frame">
   <header class="top">
     <a class="mark" href="./">LGM <span>(little green men)</span></a>
-    <nav aria-label="Site"><a href="./">Home</a><a href="lgm-1.html" aria-current="page">Research</a><a href="./#network">Network</a><a href="./#join">Join</a></nav>
+    <nav aria-label="Site"><a href="./">Home</a><a href="lgm-1.html" aria-current="page">Research</a><a href="./#network">Network</a><a href="join.html">Join</a></nav>
   </header>
 </div></div>
 
@@ -362,7 +362,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
           <tr><td>Linear probe on hidden states instead of the letter scores</td><td>On the untuned base, recovers 77% of fine-tuning's gain; as a correction to LGM-1, worse</td><td><span class="chip nc">research</span></td></tr>
         </tbody>
       </table></div>
-      <figcaption><b>Table 7.</b> Method ablations. Full results for every run are in the repository.</figcaption>
+      <figcaption><b>Table 7.</b> Method ablations. Full results for every run are in <a href="https://github.com/nikshepsvn/lgm-1/tree/main/experiments">the experiment log</a>.</figcaption>
       <h3>Contamination</h3>
       <p>Benchmark questions never appear in training, but some have close relatives there. By TF-IDF similarity, 65% of world-opinion test questions have a training question above 0.7 (Pew and World Values repeat wording across waves), against 37% for replies, 17% for norms and 0–8% for the other domains. Scores on world opinion therefore flatter every model trained on it, and the retrieval result above is mostly this effect.</p>
     </section>

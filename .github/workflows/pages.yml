@@ -1,4 +1,4 @@
-# Publishes only the built pages (index.html, lgm-1.html, brand/) to GitHub Pages; sources and old drafts stay out.
+# Publishes only the built pages (index.html, lgm-1.html, join.html, brand/, join/) to GitHub Pages; sources and old drafts stay out.
 name: pages
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp site/index.html site/lgm-1.html _site/ && cp -r site/brand _site/
+      - run: mkdir _site && cp site/index.html site/lgm-1.html site/join.html _site/ && cp -r site/brand site/join _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
