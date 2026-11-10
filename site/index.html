@@ -185,7 +185,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
     <a class="home" href="#top">Contents</a>
     <a href="#s1">1 Introduction</a><a href="#s2">2 Task and scoring</a><a href="#s3">3 Data</a><a href="#s4">4 Model and training</a>
     <a href="#s5">5 Results</a><a href="#s6">6 Examples</a><a href="#s7">7 What changed the model</a><a href="#s8">8 Limitations</a>
-    <a href="#s9">9 Using LGM-1</a><a href="#s10">10 Licence and citation</a>
+    <a href="#s9">9 Using LGM-1</a><a href="#s10">10 Later checks</a><a href="#s11">11 Licence and citation</a>
   </nav>
 
   <main id="top">
@@ -198,7 +198,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
     <div class="abstract">
       <h2>Abstract</h2>
-      <p>We present LGM-1, a model that predicts the distribution of answers a described group of people gives to a multiple-choice question. LGM-1 is a rank-64 LoRA adapter on Qwen3.5-9B-Base, trained on 50,582 rooms (a question, a group, and that group's real answer shares) drawn from eight public datasets of real responses. On 14,852 held-out rooms we compare it with five frontier models, from Claude Haiku 5.5 to Claude Opus 5.5. Across eight kinds of judgment that are not published, LGM-1's predicted shares are 9.4 percentage points off per option on average, against 12.5 for the best frontier model on each, and it picks the group's majority answer in 80% of rooms against 73%. It is closest on seven of the eight; on world opinion, which surveys publish by country, the flagship models are closer. On published US polls (OpinionQA), frontier models are more accurate. A calibrated decision model (Jev 1.14) does worse than both: it is sure which answer wins but not how many people pick it. LGM-1 compresses the differences between groups and has not learned how people judge AI agents acting for them, which no training set covers. We release the weights, code and every prediction.</p>
+      <p>We present LGM-1, a model that predicts the distribution of answers a described group of people gives to a multiple-choice question. LGM-1 is a rank-64 LoRA adapter on Qwen3.5-9B-Base, trained on 50,582 rooms (a question, a group, and that group's real answer shares) drawn from eight public datasets of real responses. On 14,852 held-out rooms we compare it with five frontier models, from Claude Haiku 5.5 to Claude Opus 5.5. Across eight kinds of judgment that are not published, LGM-1's predicted shares are 9.4 percentage points off per option on average, against 12.5 for the best frontier model on each, and it picks the group's majority answer in 80% of rooms against 73%. It is closest on seven of the eight; on world opinion, which surveys publish by country, the flagship models are closer. On published US polls (OpinionQA), frontier models are more accurate. A calibrated decision model (Jev 1.14) does worse than both: it is sure which answer wins but not how many people pick it. LGM-1 compresses the differences between groups and has not learned how people judge AI agents acting for them, which no training set covers. We release the weights, the code and LGM-1's prediction for every benchmark room. Two checks added on November 10 (Section 10) sharpen the line: with their reasoning on, Claude Fable 5.2 and Opus 5.5 are still further off than LGM-1 on the unpublished judgments, and on fresh published polls every Claude model we tried is closer than LGM-1.</p>
     </div>
 
     <figure>
@@ -394,11 +394,50 @@ ask(model, tok,
     options=[<span class="k">"Yes, unsafe"</span>, <span class="k">"No, safe"</span>, <span class="k">"Unsure"</span>],
     group=<span class="k">"US adults in the gen z generation"</span>)
 <span class="c"># {'Yes, unsafe': 0.165, 'No, safe': 0.788, 'Unsure': 0.047}   real: 0.161 / 0.821 / 0.018</span></code></pre>
-      <p>Load the base with <code class="inl">AutoModelForImageTextToText</code>: the adapter's weights sit under the language model, and a causal-LM load leaves it unattached. Keep the prompt exactly as above. Group wordings close to the training data work best. <code class="inl">scripts/verify_modal.py</code> reproduces the benchmark with this code (norms 2.75, opinions 3.63, taste 0.65), and every prediction behind Tables 3 and 4 is in <code class="inl">results/</code>.</p>
+      <p>Load the base with <code class="inl">AutoModelForImageTextToText</code>: the adapter's weights sit under the language model, and a causal-LM load leaves it unattached. Keep the prompt exactly as above. Group wordings close to the training data work best. <code class="inl">scripts/verify_modal.py</code> reproduces the benchmark with this code (norms 2.75, opinions 3.63, taste 0.65), and LGM-1's prediction for every benchmark room is in <code class="inl">results/preds/</code>. The frontier models' room-by-room answers from October were not kept, only their scores.</p>
     </section>
 
     <section id="s10">
-      <h2><span class="n">10</span>Licence and citation</h2>
+      <h2><span class="n">10</span>Later checks</h2>
+      <p>Two checks were added on November 10, 2026, after the benchmark in Section 5. Both use rooms and answers that are in the repository.</p>
+      <p><b>Frontier models with their reasoning on.</b> Section 5 ran the flagship models at minimal reasoning. Here Claude Fable 5.2, released November 9, and Claude Opus 5.5 answer a fixed sample of 800 benchmark rooms, 100 from each unpublished domain, reasoning fully. LGM-1 stays closer on six of eight domains against Fable 5.2 and seven of eight against Opus 5.5; film taste is a tie with Fable, and world opinion is a loss to both, as in Section 5. Reasoning did not help: Opus is 12.6 points off here and was 12.6 at minimal reasoning on the full set.</p>
+      <figure>
+        <div class="tw"><table class="top-rule">
+          <thead><tr><th>Domain</th><th class="n">LGM-1</th><th class="n">Fable 5.2</th><th class="n">gap to LGM-1</th><th class="n">Opus 5.5</th><th class="n">gap to LGM-1</th><th class="n">Even split</th></tr></thead>
+          <tbody>
+          <tr><td>Safety norms</td><td class="n">8.3</td><td class="n">10.3</td><td class="n">+2.1 [0.3, 3.9]</td><td class="n">13.1</td><td class="n">+4.8 [2.9, 6.8]</td><td class="n">24.8</td></tr>
+          <tr><td>Reply preference</td><td class="n">10.4</td><td class="n">14.4</td><td class="n">+4.0 [2.7, 5.3]</td><td class="n">14.3</td><td class="n">+3.9 [2.6, 5.2]</td><td class="n">21.6</td></tr>
+          <tr><td>Hate speech</td><td class="n">5.3</td><td class="n">10.9</td><td class="n">+5.6 [3.9, 7.3]</td><td class="n">10.4</td><td class="n">+5.1 [3.5, 6.9]</td><td class="n">33.7</td></tr>
+          <tr><td>Offensiveness</td><td class="n">10.9</td><td class="n">12.4</td><td class="n">+1.5 [0.5, 2.6]</td><td class="n">12.5</td><td class="n">+1.5 [0.5, 2.6]</td><td class="n">18.1</td></tr>
+          <tr><td>Film taste</td><td class="n">6.3</td><td class="n">6.9</td><td class="n">+0.6 [−0.4, 1.6]</td><td class="n">7.9</td><td class="n">+1.7 [0.4, 2.9]</td><td class="n">20.2</td></tr>
+          <tr><td>Decisions</td><td class="n">5.1</td><td class="n">13.4</td><td class="n">+8.3 [6.1, 10.5]</td><td class="n">13.8</td><td class="n">+8.7 [5.8, 11.6]</td><td class="n">14.7</td></tr>
+          <tr><td>World opinion</td><td class="n">9.4</td><td class="n">6.3</td><td class="n">−3.0 [−4.5, −1.7]</td><td class="n">7.1</td><td class="n">−2.3 [−3.7, −1.0]</td><td class="n">18.9</td></tr>
+          <tr><td>Reply quality</td><td class="n">18.8</td><td class="n">21.2</td><td class="n">+2.5 [0.8, 4.2]</td><td class="n">21.9</td><td class="n">+3.1 [1.4, 4.9]</td><td class="n">27.8</td></tr>
+          <tr><td>All 800 rooms</td><td class="n">9.3</td><td class="n">12.0</td><td class="n">+2.7 [2.1, 3.3]</td><td class="n">12.6</td><td class="n">+3.3 [2.7, 4.0]</td><td class="n">22.5</td></tr>
+          </tbody>
+        </table></div>
+        <figcaption><b>Table 8.</b> Points off per option on 800 benchmark rooms (100 per domain, seed 0). The gap is each model minus LGM-1 on the same rooms, with a 95% interval; positive means LGM-1 is closer.</figcaption>
+      </figure>
+      <p><b>Fresh polls.</b> We collected 5,846 rooms from 299 poll questions first published after LGM-1 was trained (Opinium, More in Common, Emerson and Pew; mostly UK), so no model can have seen the answers. On all of them LGM-1 is 10.2 points off per option, against 13.2 for an even split. On a fixed sample of 393 of those rooms, four Claude models answered blind. Every one of them is closer than LGM-1, and all are far better at the size of the gaps between groups: LGM-1 draws those gaps at about a quarter of their real size.</p>
+      <figure>
+        <div class="tw"><table class="top-rule">
+          <thead><tr><th>Model</th><th class="n">Points off</th><th class="n">Top answer right</th><th class="n">Gap direction right</th><th class="n">Gap size, predicted / real</th></tr></thead>
+          <tbody>
+          <tr><td style="white-space:nowrap">Claude Fable 5.2</td><td class="n">6.8 [5.3, 8.6]</td><td class="n">78%</td><td class="n">77%</td><td class="n">0.72</td></tr>
+          <tr><td style="white-space:nowrap">Claude Opus 5.5</td><td class="n">7.4 [5.9, 9.3]</td><td class="n">70%</td><td class="n">78%</td><td class="n">0.68</td></tr>
+          <tr><td style="white-space:nowrap">Claude Sonnet 5.5</td><td class="n">8.1 [6.5, 9.9]</td><td class="n">71%</td><td class="n">74%</td><td class="n">0.65</td></tr>
+          <tr><td style="white-space:nowrap">Claude Haiku 5.5</td><td class="n">8.3 [7.0, 9.8]</td><td class="n">69%</td><td class="n">70%</td><td class="n">0.64</td></tr>
+          <tr><td>LGM-1</td><td class="n">9.2 [8.2, 10.4]</td><td class="n">59%</td><td class="n">66%</td><td class="n">0.24</td></tr>
+          <tr><td style="white-space:nowrap">Even split</td><td class="n">13.2 [11.6, 15.0]</td><td class="n">28%</td><td class="n">–</td><td class="n">–</td></tr>
+          </tbody>
+        </table></div>
+        <figcaption><b>Table 9.</b> 393 rooms from 40 poll questions published October 30 to November 10, 2026. Gap direction: of pairs of groups that really differ by 5 points or more, the share where the model points the difference the right way.</figcaption>
+      </figure>
+      <p>Together the two checks draw the line the benchmark suggested. LGM-1 is for judgments that are not polled; for questions of the kind pollsters publish, a frontier model is the better tool. One limit applies to both: the Claude models answered as Claude Code subagents, told to use no search and no file but the blind questions. That rule was an instruction, not a sandbox. They also read all the groups for a question together, where LGM-1 sees one group at a time.</p>
+    </section>
+
+    <section id="s11">
+      <h2><span class="n">11</span>Licence and citation</h2>
       <p>This release is for research and evaluation only. GlobalOpinionQA (CC BY-NC-SA 4.0) and MovieLens (research only) do not allow commercial use, so neither do these weights. The base model is Apache-2.0 and the other six datasets are CC BY 4.0 or ODC-BY. Please cite the datasets in Table 1 when you publish results.</p>
 <pre><code>@misc{lgm1_2026,
   title  = {LGM-1: Predicting how groups of people answer},

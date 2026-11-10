@@ -1,0 +1,3 @@
+# Downloaded poll tables: re-fetchable from the URLs in sources.py, kept out of git.
+.cache/
+__pycache__/

@@ -1,0 +1,10 @@
+[
+ {"id": "us_18_29", "group": "US adults aged 18-29", "country": "US", "screen": {"age": [18, 29]}},
+ {"id": "us_50_plus", "group": "US adults aged 50+", "country": "US", "screen": {"age": [50, 120]}},
+ {"id": "us_women", "group": "US women", "country": "US", "screen": {"sex": "female"}},
+ {"id": "us_men", "group": "US men", "country": "US", "screen": {"sex": "male"}},
+ {"id": "us_liberal", "group": "US adults who consider themselves liberal", "country": "US", "screen": {"ideology": "liberal"}},
+ {"id": "us_conservative", "group": "US adults who consider themselves conservative", "country": "US", "screen": {"ideology": "conservative"}},
+ {"id": "uk_18_34", "group": "adults in Britain aged 18-34", "country": "UK", "screen": {"age": [18, 34]}},
+ {"id": "uk_50_plus", "group": "adults in Britain aged 50+", "country": "UK", "screen": {"age": [50, 120]}}
+]

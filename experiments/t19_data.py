@@ -103,9 +103,17 @@ def prefs_raters() -> tuple[pd.DataFrame, dict[str, str]]:
                "annotator_political": "adults whose politics are: {}"}
 
 
+# Offense and hate are pooled by the source's own item id. Pooling them by question text changes which rooms
+# the seeded split holds out (hate comes back as 313 test rooms instead of the published 308).
+ITEM_IDS = {"offense": "item_id", "hate": "comment_id"}
+
+
 def as_rows(source: str, raters: pd.DataFrame, cols: dict[str, str], options: list[str], minimum: int) -> list[dict]:
+    if source in ITEM_IDS:
+        raters = raters.assign(item=raters[ITEM_IDS[source]])
     item = "item" if "item" in raters else "question"
-    text = raters.drop_duplicates(item).set_index(item).question
+    # drop=False: when the item column is `question` itself, set_index would otherwise remove it before it is read.
+    text = raters.drop_duplicates(item).set_index(item, drop=False).question
     return [{"source": source, "question": text[r["item"]], "options": options, "group": r["group"], "dist": r["dist"]}
             for r in rooms(raters, item, "answer", options, cols, minimum)]
 

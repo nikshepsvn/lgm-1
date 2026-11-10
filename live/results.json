@@ -1,0 +1,709 @@
+{
+ "Overall": {
+  "lgm-1": {
+   "points_off": {
+    "value": 10.171,
+    "ci95": [
+     9.558,
+     10.782
+    ]
+   },
+   "top_answer": {
+    "value": 56.84,
+    "ci95": [
+     51.696,
+     62.102
+    ]
+   },
+   "miss": {
+    "value": 4.796,
+    "ci95": [
+     4.333,
+     5.245
+    ]
+   },
+   "who_corr": {
+    "value": 0.368,
+    "ci95": [
+     0.318,
+     0.416
+    ]
+   },
+   "who_direction": {
+    "value": 62.011,
+    "ci95": [
+     59.494,
+     64.599
+    ]
+   },
+   "who_size": {
+    "value": 0.23,
+    "ci95": [
+     0.208,
+     0.254
+    ]
+   },
+   "rooms": 5846,
+   "questions": 299,
+   "clear_rooms": 4671,
+   "unparsed": 0,
+   "who_units": 1266,
+   "who_corr_units": 707,
+   "who_pairs": 8592
+  },
+  "Even split": {
+   "points_off": {
+    "value": 13.21,
+    "ci95": [
+     12.442,
+     14.031
+    ]
+   },
+   "top_answer": {
+    "value": 26.483,
+    "ci95": [
+     21.639,
+     31.574
+    ]
+   },
+   "miss": {
+    "value": 7.155,
+    "ci95": [
+     6.567,
+     7.746
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 5846,
+   "questions": 299,
+   "clear_rooms": 4671,
+   "unparsed": 0,
+   "who_units": 1266,
+   "who_corr_units": 0,
+   "who_pairs": 8592
+  }
+ },
+ "Emerson College Polling": {
+  "lgm-1": {
+   "points_off": {
+    "value": 11.041,
+    "ci95": [
+     8.321,
+     13.949
+    ]
+   },
+   "top_answer": {
+    "value": 55.859,
+    "ci95": [
+     34.444,
+     77.069
+    ]
+   },
+   "miss": {
+    "value": 6.983,
+    "ci95": [
+     4.094,
+     10.108
+    ]
+   },
+   "who_corr": {
+    "value": 0.398,
+    "ci95": [
+     0.227,
+     0.592
+    ]
+   },
+   "who_direction": {
+    "value": 71.098,
+    "ci95": [
+     62.049,
+     79.445
+    ]
+   },
+   "who_size": {
+    "value": 0.352,
+    "ci95": [
+     0.229,
+     0.474
+    ]
+   },
+   "rooms": 313,
+   "questions": 13,
+   "clear_rooms": 256,
+   "unparsed": 0,
+   "who_units": 83,
+   "who_corr_units": 53,
+   "who_pairs": 346
+  },
+  "Even split": {
+   "points_off": {
+    "value": 13.79,
+    "ci95": [
+     10.564,
+     17.22
+    ]
+   },
+   "top_answer": {
+    "value": 34.375,
+    "ci95": [
+     14.978,
+     54.725
+    ]
+   },
+   "miss": {
+    "value": 10.467,
+    "ci95": [
+     6.51,
+     14.613
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 313,
+   "questions": 13,
+   "clear_rooms": 256,
+   "unparsed": 0,
+   "who_units": 83,
+   "who_corr_units": 0,
+   "who_pairs": 346
+  }
+ },
+ "More in Common": {
+  "lgm-1": {
+   "points_off": {
+    "value": 9.414,
+    "ci95": [
+     8.619,
+     10.262
+    ]
+   },
+   "top_answer": {
+    "value": 54.132,
+    "ci95": [
+     45.659,
+     62.156
+    ]
+   },
+   "miss": {
+    "value": 4.87,
+    "ci95": [
+     4.226,
+     5.532
+    ]
+   },
+   "who_corr": {
+    "value": 0.393,
+    "ci95": [
+     0.323,
+     0.462
+    ]
+   },
+   "who_direction": {
+    "value": 60.338,
+    "ci95": [
+     56.765,
+     63.94
+    ]
+   },
+   "who_size": {
+    "value": 0.234,
+    "ci95": [
+     0.202,
+     0.269
+    ]
+   },
+   "rooms": 2625,
+   "questions": 135,
+   "clear_rooms": 2069,
+   "unparsed": 0,
+   "who_units": 471,
+   "who_corr_units": 281,
+   "who_pairs": 5141
+  },
+  "Even split": {
+   "points_off": {
+    "value": 11.888,
+    "ci95": [
+     11.091,
+     12.766
+    ]
+   },
+   "top_answer": {
+    "value": 15.08,
+    "ci95": [
+     9.999,
+     21.281
+    ]
+   },
+   "miss": {
+    "value": 7.381,
+    "ci95": [
+     6.441,
+     8.395
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 2625,
+   "questions": 135,
+   "clear_rooms": 2069,
+   "unparsed": 0,
+   "who_units": 471,
+   "who_corr_units": 0,
+   "who_pairs": 5141
+  }
+ },
+ "Opinium": {
+  "lgm-1": {
+   "points_off": {
+    "value": 10.761,
+    "ci95": [
+     9.813,
+     11.746
+    ]
+   },
+   "top_answer": {
+    "value": 58.908,
+    "ci95": [
+     52.129,
+     65.872
+    ]
+   },
+   "miss": {
+    "value": 4.539,
+    "ci95": [
+     3.922,
+     5.182
+    ]
+   },
+   "who_corr": {
+    "value": 0.343,
+    "ci95": [
+     0.269,
+     0.414
+    ]
+   },
+   "who_direction": {
+    "value": 63.46,
+    "ci95": [
+     60.311,
+     66.534
+    ]
+   },
+   "who_size": {
+    "value": 0.208,
+    "ci95": [
+     0.179,
+     0.24
+    ]
+   },
+   "rooms": 2867,
+   "questions": 144,
+   "clear_rooms": 2307,
+   "unparsed": 0,
+   "who_units": 704,
+   "who_corr_units": 370,
+   "who_pairs": 3035
+  },
+  "Even split": {
+   "points_off": {
+    "value": 14.292,
+    "ci95": [
+     12.93,
+     15.723
+    ]
+   },
+   "top_answer": {
+    "value": 35.111,
+    "ci95": [
+     27.495,
+     42.35
+    ]
+   },
+   "miss": {
+    "value": 6.636,
+    "ci95": [
+     5.926,
+     7.344
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 2867,
+   "questions": 144,
+   "clear_rooms": 2307,
+   "unparsed": 0,
+   "who_units": 704,
+   "who_corr_units": 0,
+   "who_pairs": 3035
+  }
+ },
+ "Pew Research Center": {
+  "lgm-1": {
+   "points_off": {
+    "value": 10.671,
+    "ci95": [
+     9.599,
+     12.339
+    ]
+   },
+   "top_answer": {
+    "value": 84.615,
+    "ci95": [
+     63.158,
+     95.241
+    ]
+   },
+   "miss": {
+    "value": 1.373,
+    "ci95": [
+     1.09,
+     1.702
+    ]
+   },
+   "who_corr": {
+    "value": 0.646,
+    "ci95": [
+     0.487,
+     0.784
+    ]
+   },
+   "who_direction": {
+    "value": 77.143,
+    "ci95": [
+     62.5,
+     92.308
+    ]
+   },
+   "who_size": {
+    "value": 0.284,
+    "ci95": [
+     0.172,
+     0.429
+    ]
+   },
+   "rooms": 41,
+   "questions": 7,
+   "clear_rooms": 39,
+   "unparsed": 0,
+   "who_units": 8,
+   "who_corr_units": 3,
+   "who_pairs": 70
+  },
+  "Even split": {
+   "points_off": {
+    "value": 17.822,
+    "ci95": [
+     13.101,
+     24.809
+    ]
+   },
+   "top_answer": {
+    "value": 69.231,
+    "ci95": [
+     31.915,
+     97.872
+    ]
+   },
+   "miss": {
+    "value": 3.75,
+    "ci95": [
+     2.166,
+     6.255
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 41,
+   "questions": 7,
+   "clear_rooms": 39,
+   "unparsed": 0,
+   "who_units": 8,
+   "who_corr_units": 0,
+   "who_pairs": 70
+  }
+ },
+ "Recent fieldwork (ended 2026-10-01 or later)": {
+  "lgm-1": {
+   "points_off": {
+    "value": 10.276,
+    "ci95": [
+     9.658,
+     10.954
+    ]
+   },
+   "top_answer": {
+    "value": 56.773,
+    "ci95": [
+     51.304,
+     61.739
+    ]
+   },
+   "miss": {
+    "value": 4.844,
+    "ci95": [
+     4.384,
+     5.348
+    ]
+   },
+   "who_corr": {
+    "value": 0.344,
+    "ci95": [
+     0.293,
+     0.396
+    ]
+   },
+   "who_direction": {
+    "value": 61.255,
+    "ci95": [
+     58.801,
+     63.755
+    ]
+   },
+   "who_size": {
+    "value": 0.217,
+    "ci95": [
+     0.194,
+     0.24
+    ]
+   },
+   "rooms": 5613,
+   "questions": 244,
+   "clear_rooms": 4518,
+   "unparsed": 0,
+   "who_units": 1210,
+   "who_corr_units": 669,
+   "who_pairs": 8334
+  },
+  "Even split": {
+   "points_off": {
+    "value": 13.263,
+    "ci95": [
+     12.428,
+     14.09
+    ]
+   },
+   "top_answer": {
+    "value": 26.228,
+    "ci95": [
+     21.166,
+     31.231
+    ]
+   },
+   "miss": {
+    "value": 7.137,
+    "ci95": [
+     6.529,
+     7.758
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 5613,
+   "questions": 244,
+   "clear_rooms": 4518,
+   "unparsed": 0,
+   "who_units": 1210,
+   "who_corr_units": 0,
+   "who_pairs": 8334
+  }
+ },
+ "Older fieldwork, released after 2026-10-29": {
+  "lgm-1": {
+   "points_off": {
+    "value": 7.622,
+    "ci95": [
+     6.738,
+     8.435
+    ]
+   },
+   "top_answer": {
+    "value": 58.824,
+    "ci95": [
+     46.267,
+     69.4
+    ]
+   },
+   "miss": {
+    "value": 3.638,
+    "ci95": [
+     2.855,
+     4.525
+    ]
+   },
+   "who_corr": {
+    "value": 0.797,
+    "ci95": [
+     0.683,
+     0.881
+    ]
+   },
+   "who_direction": {
+    "value": 86.434,
+    "ci95": [
+     80.797,
+     92.196
+    ]
+   },
+   "who_size": {
+    "value": 0.649,
+    "ci95": [
+     0.515,
+     0.825
+    ]
+   },
+   "rooms": 233,
+   "questions": 55,
+   "clear_rooms": 153,
+   "unparsed": 0,
+   "who_units": 56,
+   "who_corr_units": 38,
+   "who_pairs": 258
+  },
+  "Even split": {
+   "points_off": {
+    "value": 11.94,
+    "ci95": [
+     10.354,
+     13.671
+    ]
+   },
+   "top_answer": {
+    "value": 33.987,
+    "ci95": [
+     20.259,
+     47.713
+    ]
+   },
+   "miss": {
+    "value": 7.594,
+    "ci95": [
+     6.298,
+     9.037
+    ]
+   },
+   "who_corr": {
+    "value": null,
+    "ci95": null
+   },
+   "who_direction": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "who_size": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rooms": 233,
+   "questions": 55,
+   "clear_rooms": 153,
+   "unparsed": 0,
+   "who_units": 56,
+   "who_corr_units": 0,
+   "who_pairs": 258
+  }
+ }
+}

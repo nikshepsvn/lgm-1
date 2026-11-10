@@ -1,0 +1,160 @@
+{
+  "metric": "mean over questions of corr(pred, real) of the first option's share across groups",
+  "domains": {
+    "norms": {
+      "repo_metric": {
+        "who_disagrees": 0.324,
+        "ci95": [
+          0.244,
+          0.397
+        ],
+        "questions": 68,
+        "correlations": 68
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.313,
+        "ci95": [
+          0.238,
+          0.388
+        ],
+        "questions": 69,
+        "correlations": 69
+      }
+    },
+    "prefs": {
+      "repo_metric": {
+        "who_disagrees": null,
+        "questions": 1,
+        "note": "fewer than 3 questions with a split"
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.269,
+        "ci95": [
+          0.078,
+          0.453
+        ],
+        "questions": 32,
+        "correlations": 32
+      }
+    },
+    "hate": {
+      "repo_metric": {
+        "who_disagrees": 0.129,
+        "ci95": [
+          -0.084,
+          0.311
+        ],
+        "questions": 9,
+        "correlations": 9
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.129,
+        "ci95": [
+          -0.084,
+          0.311
+        ],
+        "questions": 9,
+        "correlations": 9
+      }
+    },
+    "offense": {
+      "repo_metric": {
+        "who_disagrees": null,
+        "questions": 0,
+        "note": "fewer than 3 questions with a split"
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.38,
+        "ci95": [
+          0.033,
+          0.712
+        ],
+        "questions": 15,
+        "correlations": 15
+      }
+    },
+    "taste": {
+      "repo_metric": {
+        "who_disagrees": 0.503,
+        "ci95": [
+          0.395,
+          0.601
+        ],
+        "questions": 52,
+        "correlations": 52
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.56,
+        "ci95": [
+          0.476,
+          0.642
+        ],
+        "questions": 124,
+        "correlations": 124
+      }
+    },
+    "decisions": {
+      "repo_metric": {
+        "who_disagrees": 0.559,
+        "ci95": [
+          0.329,
+          0.737
+        ],
+        "questions": 9,
+        "correlations": 9
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.559,
+        "ci95": [
+          0.329,
+          0.737
+        ],
+        "questions": 9,
+        "correlations": 9
+      }
+    },
+    "opinions": {
+      "repo_metric": {
+        "who_disagrees": 0.5,
+        "ci95": [
+          0.305,
+          0.672
+        ],
+        "questions": 25,
+        "correlations": 25
+      },
+      "min_3_groups": {
+        "who_disagrees": 0.48,
+        "ci95": [
+          0.366,
+          0.581
+        ],
+        "questions": 105,
+        "correlations": 105
+      }
+    },
+    "replies": {
+      "repo_metric": {
+        "who_disagrees": null,
+        "questions": 0,
+        "note": "fewer than 3 questions with a split"
+      },
+      "min_3_groups": {
+        "who_disagrees": null,
+        "questions": 0,
+        "note": "fewer than 3 questions with a split"
+      }
+    },
+    "uspolls": {
+      "repo_metric": {
+        "who_disagrees": 0.315,
+        "ci95": [
+          0.281,
+          0.35
+        ],
+        "questions": 298,
+        "correlations": 2125
+      }
+    }
+  }
+}

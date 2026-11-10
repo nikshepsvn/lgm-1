@@ -62,6 +62,16 @@ between predicted and real differences across groups.
 The conclusion of 28–29 is in the model card: the recipe is saturated on these 50,000 rooms, and the next gains
 need new data.
 
+**Checks after training (tests 30–32, 10 November 2026)**
+
+| Test | Script | Question | What we found |
+|---|---|---|---|
+| 30 | `t30_worth_n.py` | How many real respondents is one LGM-1 prediction worth? | 2 (reply quality) to 33 (decisions), pooled; an even split is worth 1 to 5 |
+| 31 | `t31_who_disagrees.py` | Who-disagrees on every domain that allows it, with intervals | 0.13 (hate speech) to 0.56 (decisions); 0.32 on safety norms |
+| 32 | `t32_tasks.py`, `t32_score.py` | Do Claude Fable 5.2 and Opus 5.5, reasoning fully, beat LGM-1 on unpublished judgments? (800 rooms) | No: 12.0 and 12.6 points off against 9.3. LGM-1 loses only world opinion; film taste ties with Fable |
+
+The fresh-poll test, where the frontier models do win, is in [`../live/`](../live/).
+
 ## Running them
 
 ```sh
@@ -72,6 +82,17 @@ uv pip install --python .venv/bin/python numpy pandas scikit-learn pyarrow sente
 Data lives outside git, in `experiments/data/` (or wherever `LGM_DATA` points). Each data script's docstring
 lists its sources and where to put them; `t14_data.py`, `t19_data.py`, `t24_people.py` and `t28_data.py` build the
 training rows from them.
+
+The benchmark (14,852 rooms) is rebuilt from the downloaded sources by one script, and LGM-1's per-room
+predictions are committed in [`../results/preds/`](../results/preds/) (its README covers room ids and regenerating them):
+
+```sh
+.venv/bin/python ../scripts/build_bench.py fetch    # the nine sources, into data/
+.venv/bin/python ../scripts/build_bench.py build    # data/bench/rooms.jsonl (runs t10, t14, t19, t22's builders)
+.venv/bin/python ../scripts/build_bench.py sub      # data/bench_sub800.jsonl, 100 rooms per unpublished domain, and a blind twin
+.venv/bin/python t30_worth_n.py data/bench/rooms.jsonl ../results/preds/lgm-1.json        # test 30: worth N respondents
+.venv/bin/python t31_who_disagrees.py data/bench/rooms.jsonl ../results/preds/lgm-1.json  # test 31: who disagrees, with intervals
+```
 
 ```sh
 .venv/bin/python t1_movielens.py                         # CPU tests: minutes each

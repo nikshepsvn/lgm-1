@@ -1,0 +1,2020 @@
+[
+ {
+  "question": "Still thinking about the Government proposal to increase the standard time that many migrants must live in the UK before they can apply for permanent settlement (permanent permission to live in the UK), from 5 years to 10 years.Thinking about migrants coming to the UK to work in each of the following jobs, how long, if at all, do you think they should have to live in the UK before they can apply for permanent settlement? Doctors and nurses",
+  "options": [
+   "More than 10 years",
+   "10 years",
+   "5 years",
+   "Less than 5 years",
+   "They should not be able to apply for permanent settlement"
+  ],
+  "rooms": [
+   {
+    "id": "db3722f1e06d",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "292e3a511d37",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "68ab1a6f453d",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "2007fdda69ae",
+    "group": "men in Britain"
+   },
+   {
+    "id": "1ed4f812ea41",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "bb2a468111a0",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "b3db7545b959",
+    "group": "adults in London"
+   },
+   {
+    "id": "6b62949f2958",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "29884d116477",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "4f8066688874",
+    "group": "adults in Britain who voted Labour in 2024"
+   }
+  ]
+ },
+ {
+  "question": "The Government has proposed an \u2018earned settlement' system, where the amount of time migrants have to wait before they can apply to live permanently in the UK could vary depending on their circumstances.For each of the following, do you think it should or should not help someone qualify for permanent settlement sooner than the new 10-year wait? Having no criminal record",
+  "options": [
+   "Definitely should help them qualify sooner",
+   "Probably should help them qualify sooner",
+   "Probably should not help them qualify sooner",
+   "Definitely should not help them qualify sooner"
+  ],
+  "rooms": [
+   {
+    "id": "f6c9e27073b4",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "5ef8c8dcbf3d",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "e0663e08aa6b",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "e490a07d8df1",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "d241a10e5e39",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "cc885ecfb6ee",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "e99ea8e614d7",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "f85910fab4cb",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "baa5a7a2999c",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "989f71132a9a",
+    "group": "adults in Britain living in the South of England"
+   }
+  ]
+ },
+ {
+  "question": "On Wednesday, the Chancellor of the Exchequer John Healey announced his 2026 Autumn Budget.Do you think this was a good budget or bad budget?",
+  "options": [
+   "Bad budget",
+   "Good budget"
+  ],
+  "rooms": [
+   {
+    "id": "8a69532794ca",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "a87ef80f1684",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "71ae205b44e6",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "0682442afeaa",
+    "group": "adults in London"
+   },
+   {
+    "id": "ea6bedb621ce",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "ec4b0822193f",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "7e16a49f9426",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "61f1838d2ff2",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "7e7bad5577fb",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "3a24da54ce7f",
+    "group": "adults in Britain living in the Midlands"
+   }
+  ]
+ },
+ {
+  "question": "How much have you seen or heard about the following in the past week? The Celebrity Traitors",
+  "options": [
+   "Heard a lot",
+   "Heard a little",
+   "Not really heard anything"
+  ],
+  "rooms": [
+   {
+    "id": "c2d0d9c29c02",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "837c148b81a3",
+    "group": "adults in London"
+   },
+   {
+    "id": "41fa25439292",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "f28a56bb1bc0",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "1194fe59f4d7",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "327d32b3767d",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "c0d8a7b6e598",
+    "group": "adults in Northern Ireland"
+   },
+   {
+    "id": "75ebcfa54697",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "19873dc1b059",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "a2e49de0070a",
+    "group": "adults in Britain who voted Remain in 2016"
+   }
+  ]
+ },
+ {
+  "question": "If there were a general election tomorrow, for which party would you vote?",
+  "options": [
+   "Labour",
+   "Reform UK",
+   "Conservative",
+   "Green",
+   "Liberal Democrat",
+   "Scottish National Party (SNP)",
+   "Plaid Cymru",
+   "Some other party / an independent candidate",
+   "I would not vote"
+  ],
+  "rooms": [
+   {
+    "id": "3f37a869270e",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "f93794c7b92c",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "e1ffda544fd5",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "2a3a26454322",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "f549209699c0",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "4cbe023b07f4",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "7a009a218639",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "53fb3da201de",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "1b084adcb756",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "fe521c637546",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   }
+  ]
+ },
+ {
+  "question": "How much have you seen or heard about the following in the past week? Cyber-attacks targeting supermarket refrigeration systems across Europe affecting British food businesses",
+  "options": [
+   "Heard a lot",
+   "Heard a little",
+   "Not really heard anything"
+  ],
+  "rooms": [
+   {
+    "id": "d9a6a4e6226a",
+    "group": "men in Britain"
+   },
+   {
+    "id": "561f059a7050",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "234299eeda46",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "5aab5c17a26e",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "3d2904a9d6eb",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "6ad6c735fadd",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "db73362ee96d",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "52dd3eb77365",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "88abfde73e85",
+    "group": "adults in London"
+   },
+   {
+    "id": "31d190da8ac2",
+    "group": "adults in Britain"
+   }
+  ]
+ },
+ {
+  "question": "Still thinking about the Government proposal to increase the standard time that many migrants must live in the UK before they can apply for permanent settlement (permanent permission to live in the UK), from 5 years to 10 years.Thinking about migrants coming to the UK to work in each of the following jobs, how long, if at all, do you think they should have to live in the UK before they can apply for permanent settlement? Hospitality workers (such as chefs)",
+  "options": [
+   "More than 10 years",
+   "10 years",
+   "5 years",
+   "Less than 5 years",
+   "They should not be able to apply for permanent settlement"
+  ],
+  "rooms": [
+   {
+    "id": "b7a765020187",
+    "group": "adults in London"
+   },
+   {
+    "id": "4cbe9b9c3e4c",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "afcfc8efbf3a",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "a22aaed0f9b3",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "77ca99b0ca54",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "5ae633961421",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "e097a3a2cbda",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "534b95563bd7",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "b798ca489c66",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "2c533fb2b494",
+    "group": "adults in Britain living in the Midlands"
+   }
+  ]
+ },
+ {
+  "question": "To what extent do you approve or disapprove of... The way John Healey is handling his job as Chancellor of the Exchequer",
+  "options": [
+   "Strongly approve",
+   "Somewhat approve",
+   "Neither approve nor disapprove",
+   "Somewhat disapprove",
+   "Strongly disapprove"
+  ],
+  "rooms": [
+   {
+    "id": "fb3245eecaa8",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "71df5cf7dca3",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "bf9b5761eb39",
+    "group": "men in Britain"
+   },
+   {
+    "id": "2aedbfeae369",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "c4b5a60a0eb6",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "77384caa3efc",
+    "group": "adults in London"
+   },
+   {
+    "id": "9c9cb53de94c",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "edd3a42e7774",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "a8c43736db52",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "0289adf879fb",
+    "group": "adults in Britain who voted Labour in 2024"
+   }
+  ]
+ },
+ {
+  "question": "How much have you seen or heard about the following in the past week? King Charles addresses Commonwealth leaders",
+  "options": [
+   "Heard a lot",
+   "Heard a little",
+   "Not really heard anything"
+  ],
+  "rooms": [
+   {
+    "id": "540e194f61dd",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "dbc4380fa946",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "c2369f586fdd",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "d412c94ea6a8",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "923e4e6a2d5b",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "d106edc6e140",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "e69b94269cbb",
+    "group": "adults in Britain aged 50-64"
+   },
+   {
+    "id": "747dbf87c1ca",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "cc4ab6baba98",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "baee227d2104",
+    "group": "adults in Britain who voted Remain in 2016"
+   }
+  ]
+ },
+ {
+  "question": "The Duchy of Cornwall is an estate owned by the Prince of Wales that includes land, property and other assets.Prince William receives income from the Duchy of Cornwall, an estate that owns land, property and other assets. He is not legally required to pay income tax on this income, but he voluntarily pays income tax on the portion not used to meet official expenditure.Which of the following statements best describes your view, if any?",
+  "options": [
+   "Prince William should be legally required to pay income tax on income he receives from the Duchy of Cornwall, rather than it being voluntary",
+   "The current arrangement, where Prince William pays income tax voluntarily rather than being legally required to do so, is acceptable",
+   "Neither"
+  ],
+  "rooms": [
+   {
+    "id": "f4c9fa56dd39",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "d162de684fdf",
+    "group": "men in Britain"
+   },
+   {
+    "id": "840bd33bd43b",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "d84a7e89acf9",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "e505b732a901",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "a7e98e352449",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "f15db6b79ca1",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "ac71ce24fecb",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "525e66217ad2",
+    "group": "adults in Britain aged 50-64"
+   },
+   {
+    "id": "1f72fd0764da",
+    "group": "adults in Britain living in the North of England"
+   }
+  ]
+ },
+ {
+  "question": "How much do you trust the following politicians on economic and financial matters? Kemi Badenoch, Conservative leader",
+  "options": [
+   "Trust a lot",
+   "Somewhat trust",
+   "Somewhat distrust",
+   "Distrust a lot"
+  ],
+  "rooms": [
+   {
+    "id": "75289160c7d1",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "c07a5ecaa44f",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "3ad3283f0e48",
+    "group": "adults in Northern Ireland"
+   },
+   {
+    "id": "93647cca1681",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "d484e49d2cc1",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "42fb363deff6",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "ad4891e0dc54",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "0a415ba9383f",
+    "group": "men in Britain"
+   },
+   {
+    "id": "765821dc6857",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "3f8d7bc5e533",
+    "group": "adults in Britain who voted Green in 2024"
+   }
+  ]
+ },
+ {
+  "question": "Some Caribbean countries have called for the UK to provide financial reparations for Britain's historical role in the transatlantic slave trade.By financial reparations, we mean the UK Government providing financial compensation to Caribbean countries.Those who support financial reparations argue that they would help address the lasting economic and social impacts of slavery on affected countries.Those who oppose financial reparations argue that people living in Britain today should not be financially responsible for actions that took place centuries ago.To what extent do you support or oppose the UK Government providing financial reparations to Caribbean countries for Britain's historical role in the transatlantic slave trade?",
+  "options": [
+   "Strongly support",
+   "Somewhat support",
+   "Neither support nor oppose",
+   "Somewhat oppose",
+   "Strongly oppose"
+  ],
+  "rooms": [
+   {
+    "id": "1f9efd7ab5b4",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "44e0e87fddcd",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "6b5e557b3740",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "28d04820370e",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "612f31a8ff5b",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "31fa71c46502",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "b18ac9853cde",
+    "group": "adults in Britain aged 65+"
+   },
+   {
+    "id": "123181598798",
+    "group": "adults in London"
+   },
+   {
+    "id": "1d737b564e1b",
+    "group": "adults in Britain aged 50-64"
+   },
+   {
+    "id": "1e476703a3fc",
+    "group": "adults in Britain aged 18-34"
+   }
+  ]
+ },
+ {
+  "question": "We are now going to show you some policies that were announced in the budget, presented to Parliament by the Chancellor on Wednesday.Considering all of the different priorities the government has, do you think each of the following are a good or bad idea? Spending an additional \u00a3432 million on measures aimed at helping people sleeping rough in England move off the streets.",
+  "options": [
+   "Good idea",
+   "Bad idea"
+  ],
+  "rooms": [
+   {
+    "id": "7ec6429834ab",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "16800e8b290f",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "cba60b010d2f",
+    "group": "men in Britain"
+   },
+   {
+    "id": "9e492d8bb7e1",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "aaec922548d4",
+    "group": "women in Britain"
+   },
+   {
+    "id": "90f6c8796b49",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "d2100373ae91",
+    "group": "adults in Britain aged 50-64"
+   },
+   {
+    "id": "deb07924c110",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "08ecc10a8956",
+    "group": "adults in London"
+   },
+   {
+    "id": "c2d42a782807",
+    "group": "adults in Scotland"
+   }
+  ]
+ },
+ {
+  "question": "If there were a general election tomorrow, for which party would you vote?",
+  "options": [
+   "Labour",
+   "Reform UK",
+   "Conservative",
+   "Liberal Democrat",
+   "Green",
+   "Scottish National Party (SNP)",
+   "Plaid Cymru",
+   "Some other party / an independent candidate",
+   "I would not vote"
+  ],
+  "rooms": [
+   {
+    "id": "6699870603be",
+    "group": "adults in London"
+   },
+   {
+    "id": "d1a59d0a6d08",
+    "group": "adults in Britain who voted Leave in 2016"
+   },
+   {
+    "id": "316858b88a42",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "8c229d245f16",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "20390e437f12",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "4f7b5bc26712",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "9180044f9735",
+    "group": "adults in Britain aged 35-49"
+   },
+   {
+    "id": "19fb88aa42cd",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "164a3da4bd3b",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "8182bd4f138c",
+    "group": "adults in Britain who voted Green in 2024"
+   }
+  ]
+ },
+ {
+  "question": "We are now going to show you some policies that were announced in the budget, presented to Parliament by the Chancellor on Wednesday.Considering all of the different priorities the government has, do you think each of the following are a good or bad idea? Introducing a new capital gains tax relief for business founders, giving them a 10% tax rate on lifetime gains of up to \u00a310 million when they sell qualifying businesses or shares",
+  "options": [
+   "Good idea",
+   "Bad idea"
+  ],
+  "rooms": [
+   {
+    "id": "0fac5d5c51ca",
+    "group": "adults in London"
+   },
+   {
+    "id": "22b7b5549607",
+    "group": "men in Britain"
+   },
+   {
+    "id": "1a2063150c53",
+    "group": "adults in Northern Ireland"
+   },
+   {
+    "id": "16519bfb4351",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "57dc92e248f6",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "eb94d22aca3c",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "f0495b67b443",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "40ccd146abf0",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "67768b6f7af2",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "2f0080c68b42",
+    "group": "adults in Britain who voted Remain in 2016"
+   }
+  ]
+ },
+ {
+  "question": "How much have you seen or heard about the following in the past week? Luiz In\u00e1cio Lula da Silva wins the Brazilian presidential election",
+  "options": [
+   "Heard a lot",
+   "Heard a little",
+   "Not really heard anything"
+  ],
+  "rooms": [
+   {
+    "id": "bc49fe70fbe3",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "e4f4369b65b2",
+    "group": "adults in Britain living in the Midlands"
+   },
+   {
+    "id": "3c6ca65fbb42",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "7c26b0057bf7",
+    "group": "adults in Britain who voted Remain in 2016"
+   },
+   {
+    "id": "308946392d93",
+    "group": "adults in Britain aged 18-34"
+   },
+   {
+    "id": "739f576acc0f",
+    "group": "adults in Britain living in the South of England"
+   },
+   {
+    "id": "2e8ea1cec492",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "aad9ff8fb57a",
+    "group": "adults in Britain living in the North of England"
+   },
+   {
+    "id": "4393f738e56f",
+    "group": "adults in London"
+   },
+   {
+    "id": "4bec326325fd",
+    "group": "men in Britain"
+   }
+  ]
+ },
+ {
+  "question": "On each of the following issues, would you say that the Budget lives up to the promises Andy... Reducing Britain's welfare bill",
+  "options": [
+   "Lives up to Burnham's promises",
+   "Does not live up to Burnham's promises"
+  ],
+  "rooms": [
+   {
+    "id": "420f49d11721",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "da7e45376e2b",
+    "group": "adults in Britain living in the South West of England"
+   },
+   {
+    "id": "01e105e2c3ab",
+    "group": "adults in Britain aged 45-54"
+   },
+   {
+    "id": "cf3c7d911568",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "2c6702737b83",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "d6ca4b0c7c75",
+    "group": "adults in Britain aged 55-64"
+   },
+   {
+    "id": "6e1942f4efe2",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "b139fd8cbbb4",
+    "group": "adults in Britain aged 75+"
+   },
+   {
+    "id": "48f62c950e6d",
+    "group": "adults in Britain aged 18-24"
+   },
+   {
+    "id": "259c3c81d3f2",
+    "group": "adults in Scotland"
+   }
+  ]
+ },
+ {
+  "question": "In general, do you have a positive or negative view of the following individuals? Guy Fawkes",
+  "options": [
+   "Very positive",
+   "Quite positive",
+   "Neither positive nor negative",
+   "Quite negative",
+   "Very negative"
+  ],
+  "rooms": [
+   {
+    "id": "a678c903b9b6",
+    "group": "adults in Britain living in the North East of England"
+   },
+   {
+    "id": "924ffa317782",
+    "group": "women in Britain"
+   },
+   {
+    "id": "d497c0bdd922",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   },
+   {
+    "id": "403e55dc0b27",
+    "group": "adults in Britain who did not vote in 2024"
+   },
+   {
+    "id": "05ad277ea0c6",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "99cd410f70d8",
+    "group": "adults in Britain living in the South East of England"
+   },
+   {
+    "id": "ec4cb06c3fea",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "7dc2e68994d0",
+    "group": "men in Britain"
+   },
+   {
+    "id": "a5143fcb7842",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "a03985d3276b",
+    "group": "adults in Britain living in the East Midlands"
+   }
+  ]
+ },
+ {
+  "question": "For each of the following, please indicate whether you think they are doing a good job or a bad job? Zack Polanski",
+  "options": [
+   "Very good job",
+   "Somewhat good job",
+   "Neither a good job nor a bad job",
+   "Somewhat bad job",
+   "Very bad job"
+  ],
+  "rooms": [
+   {
+    "id": "4e885b1931c7",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   },
+   {
+    "id": "c0bb1d0aa35b",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "6570dc2a454d",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "6bccb9247f9e",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "c3baf0275efb",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "49d7667c2e56",
+    "group": "adults in Britain living in the South East of England"
+   },
+   {
+    "id": "2917af8318a5",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "99810687c386",
+    "group": "adults in Britain living in the North West of England"
+   },
+   {
+    "id": "0ee804a7e2b2",
+    "group": "adults in Britain living in the North East of England"
+   },
+   {
+    "id": "861c690595ab",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   }
+  ]
+ },
+ {
+  "question": "Which party do you trust more on the following? Reducing the cost of living",
+  "options": [
+   "Conservative",
+   "Labour",
+   "Liberal Democrats",
+   "Reform UK",
+   "Green Party",
+   "Restore Britain"
+  ],
+  "rooms": [
+   {
+    "id": "f79abf77a558",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "11af13dee2d3",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "7e2d2dcac5cf",
+    "group": "adults in Britain living in the North West of England"
+   },
+   {
+    "id": "fe8d1315e0f4",
+    "group": "adults in Britain living in the North East of England"
+   },
+   {
+    "id": "0857a26c27e9",
+    "group": "adults in Britain living in the South East of England"
+   },
+   {
+    "id": "b59da62aea0c",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "6df0cab94f53",
+    "group": "men in Britain"
+   },
+   {
+    "id": "3fb79b99d962",
+    "group": "adults in London"
+   },
+   {
+    "id": "6d2ac2e9bc42",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "a433839af4c0",
+    "group": "adults in Wales"
+   }
+  ]
+ },
+ {
+  "question": "Which party do you trust more on the following? Ensuring that public services work well",
+  "options": [
+   "Conservative",
+   "Labour",
+   "Liberal Democrats",
+   "Reform UK",
+   "Green Party",
+   "Restore Britain"
+  ],
+  "rooms": [
+   {
+    "id": "7411cd2c5502",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "9dccdcc3c09a",
+    "group": "adults in Britain living in the North West of England"
+   },
+   {
+    "id": "4c0b5d82f939",
+    "group": "adults in Britain aged 45-54"
+   },
+   {
+    "id": "c306f4cdbaf7",
+    "group": "adults in Britain living in the East Midlands"
+   },
+   {
+    "id": "fc370f224135",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "8cbe18f1e425",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "bed778bd9cbf",
+    "group": "adults in Britain with a degree"
+   },
+   {
+    "id": "e908c2ea8216",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "22199e863b3f",
+    "group": "adults in Britain without a degree"
+   },
+   {
+    "id": "d55af59a2765",
+    "group": "adults in Britain living in the East of England"
+   }
+  ]
+ },
+ {
+  "question": "For each of the following, please indicate whether you think they are doing a good job or a bad job? Nigel Farage",
+  "options": [
+   "Very good job",
+   "Somewhat good job",
+   "Neither a good job nor a bad job",
+   "Somewhat bad job",
+   "Very bad job"
+  ],
+  "rooms": [
+   {
+    "id": "78f6c01a6187",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "cf11cd076080",
+    "group": "adults in Britain living in the East of England"
+   },
+   {
+    "id": "79c091b0b824",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "b02920d7bf7a",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "2373556ea817",
+    "group": "men in Britain"
+   },
+   {
+    "id": "1d853964612b",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "ad8f1cd2d682",
+    "group": "adults in Britain without a degree"
+   },
+   {
+    "id": "35e9ce74906d",
+    "group": "adults in Britain living in the East Midlands"
+   },
+   {
+    "id": "576f26960616",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "3360ef478d24",
+    "group": "adults in Britain who voted Labour in 2024"
+   }
+  ]
+ },
+ {
+  "question": "How worried or unworried are you about the following aspects of the economy? The state of the NHS",
+  "options": [
+   "Very worried",
+   "Quite worried",
+   "Not very worried",
+   "Not worried at all"
+  ],
+  "rooms": [
+   {
+    "id": "62eb287849f0",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "e0060c7d7067",
+    "group": "adults in Britain living in the East Midlands"
+   },
+   {
+    "id": "aa61879ddff9",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "8c3c08348e2c",
+    "group": "men in Britain"
+   },
+   {
+    "id": "8ab72360277c",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "c2081c962687",
+    "group": "adults in Britain without a degree"
+   },
+   {
+    "id": "b66ce04b8215",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "a6d0e9861f11",
+    "group": "adults in Britain who did not vote in 2024"
+   },
+   {
+    "id": "8afd66c507d4",
+    "group": "adults in Britain living in the South West of England"
+   },
+   {
+    "id": "0f72ffa7fb0e",
+    "group": "adults in Britain living in the North East of England"
+   }
+  ]
+ },
+ {
+  "question": "For each of the following, please indicate whether you think they are doing a good job or a bad job? John Healey",
+  "options": [
+   "Very good job",
+   "Somewhat good job",
+   "Neither a good job nor a bad job",
+   "Somewhat bad job",
+   "Very bad job"
+  ],
+  "rooms": [
+   {
+    "id": "6c5098cd623a",
+    "group": "adults in Britain aged 45-54"
+   },
+   {
+    "id": "cc897a46b30b",
+    "group": "adults in London"
+   },
+   {
+    "id": "aa269aabee6a",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "7e4c2297dcc0",
+    "group": "adults in Britain living in the North East of England"
+   },
+   {
+    "id": "c710a7b082df",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "18807d38d3a7",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   },
+   {
+    "id": "3770919a60dc",
+    "group": "adults in Britain aged 55-64"
+   },
+   {
+    "id": "7e6ed207718f",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "26e51121ed39",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "4711e383b8b5",
+    "group": "adults in Britain who did not vote in 2024"
+   }
+  ]
+ },
+ {
+  "question": "On each of the following issues, would you say that the Budget lives up to the promises Andy... Delivering good growth in every postcode",
+  "options": [
+   "Lives up to Burnham's promises",
+   "Does not live up to Burnham's promises"
+  ],
+  "rooms": [
+   {
+    "id": "d38927eb7112",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "2df8939870c3",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   },
+   {
+    "id": "7d065b1ce70f",
+    "group": "adults in Britain aged 45-54"
+   },
+   {
+    "id": "950acd060f5a",
+    "group": "adults in Britain living in the South West of England"
+   },
+   {
+    "id": "84614164e20d",
+    "group": "adults in Britain aged 75+"
+   },
+   {
+    "id": "9c65e9b60fdd",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "a3fbd9f3b52c",
+    "group": "men in Britain"
+   },
+   {
+    "id": "037b8990b89f",
+    "group": "women in Britain"
+   },
+   {
+    "id": "0b39591280a1",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "d8e0896e7ef5",
+    "group": "adults in London"
+   }
+  ]
+ },
+ {
+  "question": "In general, do you have a positive or negative view of the following individuals? Martin Lewis",
+  "options": [
+   "Very positive",
+   "Quite positive",
+   "Neither positive nor negative",
+   "Quite negative",
+   "Very negative"
+  ],
+  "rooms": [
+   {
+    "id": "6c36ffe05aad",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "680b6a4254c6",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   },
+   {
+    "id": "eaa178fd13fb",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "8b6b3915383b",
+    "group": "adults in Britain who did not vote in 2024"
+   },
+   {
+    "id": "0adee2f5fbed",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "87e7fdeebe1d",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "617386c34e4e",
+    "group": "adults in Britain living in the North West of England"
+   },
+   {
+    "id": "9f532f02e976",
+    "group": "adults in Britain with a degree"
+   },
+   {
+    "id": "b5a340392239",
+    "group": "adults in Britain who voted Green in 2024"
+   },
+   {
+    "id": "0ba173bb99bf",
+    "group": "adults in London"
+   }
+  ]
+ },
+ {
+  "question": "To what extent do you think each of the following would be acceptable terms for rejoining the European Union? Restoring freedom of movement of people between the EU and the UK",
+  "options": [
+   "Completely acceptable",
+   "Somewhat acceptable",
+   "Neither acceptable nor unacceptable",
+   "Somewhat unacceptable",
+   "Completely unacceptable"
+  ],
+  "rooms": [
+   {
+    "id": "dec98aaef6f8",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "cbcee307fd92",
+    "group": "adults in Britain with a degree"
+   },
+   {
+    "id": "2f228cf80905",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "0b5a6361b791",
+    "group": "women in Britain"
+   },
+   {
+    "id": "64dcc898e70c",
+    "group": "adults in Britain living in the North West of England"
+   },
+   {
+    "id": "bbf0cdae8913",
+    "group": "adults in Britain aged 18-24"
+   },
+   {
+    "id": "6fc73a46c243",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "595bf62de586",
+    "group": "adults in Britain living in the South East of England"
+   },
+   {
+    "id": "dc6b20190e64",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "42b93f9a7d54",
+    "group": "adults in Scotland"
+   }
+  ]
+ },
+ {
+  "question": "Which of the following comes closest to your view?",
+  "options": [
+   "The government is right to wait for a future date before announcing major changes",
+   "Major changes should have been included in the budget, not announced at a future date"
+  ],
+  "rooms": [
+   {
+    "id": "01348e4fd396",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "d1f3d477342d",
+    "group": "men in Britain"
+   },
+   {
+    "id": "e0ef5f82b307",
+    "group": "women in Britain"
+   },
+   {
+    "id": "e9419f3a3693",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "d0f885839812",
+    "group": "adults in Britain living in the East of England"
+   },
+   {
+    "id": "9b397011a26e",
+    "group": "adults in Britain aged 75+"
+   },
+   {
+    "id": "ada990f92238",
+    "group": "adults in Britain living in the East Midlands"
+   },
+   {
+    "id": "262080cffe9f",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "56fd8e6cb4c3",
+    "group": "adults in Britain living in the North East of England"
+   },
+   {
+    "id": "b01a528767b1",
+    "group": "adults in Britain aged 65-74"
+   }
+  ]
+ },
+ {
+  "question": "Which party do you trust more on the following? Handling the economy",
+  "options": [
+   "Conservative",
+   "Labour",
+   "Liberal Democrats",
+   "Reform UK",
+   "Green Party",
+   "Restore Britain"
+  ],
+  "rooms": [
+   {
+    "id": "b11c12497bc7",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "be07403e77c3",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "402241b1a019",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "60c6b8ab81b1",
+    "group": "adults in Britain without a degree"
+   },
+   {
+    "id": "594e21f9b21b",
+    "group": "adults in Britain with a degree"
+   },
+   {
+    "id": "d746b6783c31",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "38df7068d2dd",
+    "group": "adults in Britain who did not vote in 2024"
+   },
+   {
+    "id": "117596b6c2bc",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "88518ad454f6",
+    "group": "adults in London"
+   },
+   {
+    "id": "7bbf83775031",
+    "group": "adults in Britain aged 18-24"
+   }
+  ]
+ },
+ {
+  "question": "How worried or unworried are you about the following aspects of the economy? The UK's national debt and deficit",
+  "options": [
+   "Very worried",
+   "Quite worried",
+   "Not very worried",
+   "Not worried at all"
+  ],
+  "rooms": [
+   {
+    "id": "dd5969919598",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "10705b9b9f8b",
+    "group": "adults in London"
+   },
+   {
+    "id": "05f1125c7bdb",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "5fe2deec4dd6",
+    "group": "women in Britain"
+   },
+   {
+    "id": "b3d2b918a7f5",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "162ba87a52dc",
+    "group": "adults in Britain who voted Labour in 2024"
+   },
+   {
+    "id": "eb55bfb4516a",
+    "group": "adults in Britain aged 65-74"
+   },
+   {
+    "id": "23f1cf2e2655",
+    "group": "adults in Wales"
+   },
+   {
+    "id": "ba289442a2b4",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "86c7adec56a6",
+    "group": "adults in Britain without a degree"
+   }
+  ]
+ },
+ {
+  "question": "In general, do you have a positive or negative view of the following individuals? Donald Trump",
+  "options": [
+   "Very positive",
+   "Quite positive",
+   "Neither positive nor negative",
+   "Quite negative",
+   "Very negative"
+  ],
+  "rooms": [
+   {
+    "id": "10eb9e7d505e",
+    "group": "adults in Britain aged 75+"
+   },
+   {
+    "id": "fd64967bba22",
+    "group": "adults in Britain with a degree"
+   },
+   {
+    "id": "18a7e7738c39",
+    "group": "adults in Britain living in the West Midlands"
+   },
+   {
+    "id": "3bea776d39a1",
+    "group": "men in Britain"
+   },
+   {
+    "id": "02cd265f86d3",
+    "group": "adults in Britain living in the South West of England"
+   },
+   {
+    "id": "07a28ab3c041",
+    "group": "adults in Britain aged 25-34"
+   },
+   {
+    "id": "e2620d37284c",
+    "group": "adults in Britain who voted Liberal Democrat in 2024"
+   },
+   {
+    "id": "1d091729fb27",
+    "group": "women in Britain"
+   },
+   {
+    "id": "f5079614e62a",
+    "group": "adults in Britain living in the East Midlands"
+   },
+   {
+    "id": "a2504ecbb476",
+    "group": "adults in Britain living in Yorkshire and the Humber"
+   }
+  ]
+ },
+ {
+  "question": "Which of the following comes closest to your view? The government should prioritise...",
+  "options": [
+   "Small, practical changes that make a noticeable difference to people's everyday lives sooner",
+   "Big, structural changes to how the economy and public services work, even if they take longer to make a difference"
+  ],
+  "rooms": [
+   {
+    "id": "4dbaa76cd43b",
+    "group": "adults in Scotland"
+   },
+   {
+    "id": "5c95ccbaf652",
+    "group": "adults in Britain without a degree"
+   },
+   {
+    "id": "9d866eae6c33",
+    "group": "adults in Britain aged 35-44"
+   },
+   {
+    "id": "15dfce22ca10",
+    "group": "adults in Britain who voted Reform UK in 2024"
+   },
+   {
+    "id": "d3323cf7aae9",
+    "group": "adults in Britain who voted Conservative in 2024"
+   },
+   {
+    "id": "ca2e9c4df0b0",
+    "group": "adults in Britain living in the South East of England"
+   },
+   {
+    "id": "aa0cf355c389",
+    "group": "adults in Britain"
+   },
+   {
+    "id": "b99794566e52",
+    "group": "men in Britain"
+   },
+   {
+    "id": "875f2c747da6",
+    "group": "adults in Britain living in the South West of England"
+   },
+   {
+    "id": "7d23b62d7091",
+    "group": "adults in Britain aged 55-64"
+   }
+  ]
+ },
+ {
+  "question": "How often do you use artificial intelligence (AI) chatbots like ChatGPT, Gemini or Copilot?",
+  "options": [
+   "Daily",
+   "Weekly",
+   "Monthly",
+   "Never"
+  ],
+  "rooms": [
+   {
+    "id": "35ad9beee964",
+    "group": "US adults living in the Midwest"
+   },
+   {
+    "id": "7bd5f6a75140",
+    "group": "US adults with a high school education or less"
+   },
+   {
+    "id": "a08d506ee944",
+    "group": "US adults aged 60-69"
+   },
+   {
+    "id": "5c8654a41e39",
+    "group": "US adults"
+   },
+   {
+    "id": "07a041ce4d1e",
+    "group": "US adults who identify as Democrats"
+   },
+   {
+    "id": "33d0b82146bc",
+    "group": "US adults living in the Northeast"
+   },
+   {
+    "id": "af91ac641d75",
+    "group": "US adults aged 40-49"
+   },
+   {
+    "id": "57dd1e61b9a3",
+    "group": "US adults aged 30-39"
+   },
+   {
+    "id": "6144ffbb4a48",
+    "group": "US adults who are Hispanic"
+   },
+   {
+    "id": "92473096d768",
+    "group": "US men"
+   }
+  ]
+ },
+ {
+  "question": "Do you support or oppose data centers being built in or near your community?",
+  "options": [
+   "Strongly support",
+   "Somewhat support",
+   "Somewhat oppose",
+   "Strongly oppose"
+  ],
+  "rooms": [
+   {
+    "id": "ee9cd1bad119",
+    "group": "US adults aged 70+"
+   },
+   {
+    "id": "792591b6bad6",
+    "group": "US men"
+   },
+   {
+    "id": "dec60a2c65c2",
+    "group": "US adults with a postgraduate degree"
+   },
+   {
+    "id": "21467d76309a",
+    "group": "US adults living in the Northeast"
+   },
+   {
+    "id": "7795f2971859",
+    "group": "US adults with some college or an associate degree"
+   },
+   {
+    "id": "c50fec282dd3",
+    "group": "US adults living in the Midwest"
+   },
+   {
+    "id": "19c56300ea52",
+    "group": "US adults who are Hispanic"
+   },
+   {
+    "id": "c737f75efe4b",
+    "group": "US adults aged 30-39"
+   },
+   {
+    "id": "7122177c23d1",
+    "group": "US adults with a college degree"
+   },
+   {
+    "id": "41be599481b3",
+    "group": "US adults who are Black"
+   }
+  ]
+ },
+ {
+  "question": "Do you support or oppose a nuclear energy power plant being built in or near your community?",
+  "options": [
+   "Strongly support",
+   "Somewhat support",
+   "Somewhat oppose",
+   "Strongly oppose"
+  ],
+  "rooms": [
+   {
+    "id": "3b6b353bd746",
+    "group": "US adults aged 30-39"
+   },
+   {
+    "id": "dab603109faf",
+    "group": "US adults aged 50-59"
+   },
+   {
+    "id": "624498582609",
+    "group": "US adults who voted for Donald Trump in 2024"
+   },
+   {
+    "id": "77c5bc35c2a3",
+    "group": "US adults with a college degree"
+   },
+   {
+    "id": "838167eb8ba2",
+    "group": "US adults who identify as Republicans"
+   },
+   {
+    "id": "c6486697c224",
+    "group": "US adults with some college or an associate degree"
+   },
+   {
+    "id": "efb92d8ab3b0",
+    "group": "US adults with a vocational or technical school education"
+   },
+   {
+    "id": "e44caf090681",
+    "group": "US adults aged 60-69"
+   },
+   {
+    "id": "21a06d11c74a",
+    "group": "US adults living in the South"
+   },
+   {
+    "id": "adcd128b46d4",
+    "group": "US adults living in the Northeast"
+   }
+  ]
+ },
+ {
+  "question": "Finally, thinking about the November election for Congress, which of the following candidate positions has the most impact on your vote?",
+  "options": [
+   "Lowering taxes",
+   "Fighting corruption in government",
+   "Lowering the cost of living/inflation",
+   "Fixing immigration laws",
+   "Reforming healthcare",
+   "Ending the Iran war",
+   "Creating jobs that pay well",
+   "Something else (specify)"
+  ],
+  "rooms": [
+   {
+    "id": "f467ec3728ad",
+    "group": "US adults"
+   },
+   {
+    "id": "59653c651e50",
+    "group": "US adults who are White"
+   },
+   {
+    "id": "1b51c1ca7908",
+    "group": "US adults who identify as Independents"
+   },
+   {
+    "id": "68bae0e89a10",
+    "group": "US adults who are Black"
+   },
+   {
+    "id": "4134845ea64f",
+    "group": "US adults living in the South"
+   },
+   {
+    "id": "982374500eeb",
+    "group": "US adults aged 60-69"
+   },
+   {
+    "id": "1d2b718d7c5a",
+    "group": "US adults with a vocational or technical school education"
+   },
+   {
+    "id": "e947663b4176",
+    "group": "US adults who identify as Democrats"
+   },
+   {
+    "id": "80be5521a1c0",
+    "group": "US adults with a postgraduate degree"
+   },
+   {
+    "id": "75364d8280a3",
+    "group": "US adults who identify as Republicans"
+   }
+  ]
+ },
+ {
+  "question": "If the election for U.S. Senate were held today, for whom would you vote? If you already voted, for whom did you vote?",
+  "options": [
+   "Democrat Adam Hamilton",
+   "Republican Roger Marshall",
+   "Libertarian David C Graham",
+   "Undecided"
+  ],
+  "rooms": [
+   {
+    "id": "656f0549b427",
+    "group": "men in Kansas"
+   },
+   {
+    "id": "a0130a710d8c",
+    "group": "adults in Kansas with a high school education or less"
+   },
+   {
+    "id": "40ecc7ffcd05",
+    "group": "women in Kansas"
+   },
+   {
+    "id": "be417c3ae2d8",
+    "group": "adults in Kansas aged 18-29"
+   },
+   {
+    "id": "b2384004cc98",
+    "group": "adults in Kansas aged 70+"
+   },
+   {
+    "id": "644a47b03cee",
+    "group": "adults in Kansas"
+   },
+   {
+    "id": "577478f93ea3",
+    "group": "adults in Kansas with a college degree"
+   },
+   {
+    "id": "9e01b8c7a13b",
+    "group": "adults in Kansas with a vocational or technical school education"
+   },
+   {
+    "id": "dd844f1d9f51",
+    "group": "adults in Kansas who are White"
+   },
+   {
+    "id": "19e7b0f2e499",
+    "group": "adults in Kansas aged 40-49"
+   }
+  ]
+ },
+ {
+  "question": "How much, if at all, do you trust the information you get from national news organizations?",
+  "options": [
+   "A lot or some",
+   "Not too much or none at all"
+  ],
+  "rooms": [
+   {
+    "id": "9c6c652631fe",
+    "group": "US adults who identify as Republicans"
+   },
+   {
+    "id": "8a9d27ba5de2",
+    "group": "US adults aged 18-29 who identify as Republicans"
+   },
+   {
+    "id": "04fa043ab410",
+    "group": "US adults"
+   },
+   {
+    "id": "6df68dfcc883",
+    "group": "US adults who identify as Democrats"
+   },
+   {
+    "id": "45d101871fe8",
+    "group": "US adults aged 50-64 who identify as Democrats"
+   },
+   {
+    "id": "8272ebab67e8",
+    "group": "US adults aged 18-29 who identify as Democrats"
+   },
+   {
+    "id": "3b59466d48d8",
+    "group": "US adults aged 30-49 who identify as Republicans"
+   },
+   {
+    "id": "f6dd7c53ac1d",
+    "group": "US adults aged 65+ who identify as Democrats"
+   },
+   {
+    "id": "f1e5a870c7cc",
+    "group": "US adults aged 50-64 who identify as Republicans"
+   },
+   {
+    "id": "68271b243305",
+    "group": "US adults aged 65+ who identify as Republicans"
+   }
+  ]
+ },
+ {
+  "question": "In general, do you think personal relationships people form online are not as meaningful as in-person relationships, or can be just as meaningful?",
+  "options": [
+   "Are not as meaningful",
+   "Can be just as meaningful"
+  ],
+  "rooms": [
+   {
+    "id": "e59e4f48fac6",
+    "group": "US adults who are LGBTQ"
+   },
+   {
+    "id": "8635ac2728f3",
+    "group": "US adults"
+   },
+   {
+    "id": "a9198b7030db",
+    "group": "US adults who are not LGBTQ"
+   }
+  ]
+ },
+ {
+  "question": "How much, if at all, do you trust the information you get from local news organizations?",
+  "options": [
+   "A lot or some",
+   "Not too much or none at all"
+  ],
+  "rooms": [
+   {
+    "id": "4046f67a0088",
+    "group": "US adults who identify as Democrats"
+   },
+   {
+    "id": "6d85b9bbc68c",
+    "group": "US adults aged 30-49 who identify as Republicans"
+   },
+   {
+    "id": "f43bf3da381c",
+    "group": "US adults aged 65+ who identify as Democrats"
+   },
+   {
+    "id": "3c95b7d191c4",
+    "group": "US adults aged 50-64 who identify as Democrats"
+   },
+   {
+    "id": "cedb3d4dd4af",
+    "group": "US adults"
+   },
+   {
+    "id": "c7aa87846565",
+    "group": "US adults who identify as Republicans"
+   },
+   {
+    "id": "c093e5a7d5b2",
+    "group": "US adults aged 65+ who identify as Republicans"
+   },
+   {
+    "id": "c11ca615f9f8",
+    "group": "US adults aged 18-29 who identify as Republicans"
+   },
+   {
+    "id": "578eb35f58ca",
+    "group": "US adults aged 30-49 who identify as Democrats"
+   },
+   {
+    "id": "fc46a87a7532",
+    "group": "US adults aged 18-29 who identify as Democrats"
+   }
+  ]
+ }
+]

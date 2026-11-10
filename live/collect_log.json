@@ -1,0 +1,182 @@
+{
+ "cutoff": "2026-10-29",
+ "docs": {
+  "emerson_national_2026-10": {
+   "source": "Emerson College Polling",
+   "terms": "robots.txt allows all (crawl-delay 10); no terms of use beyond a privacy policy; crosstabs linked from each release",
+   "tables": 9,
+   "column_unmapped": 45,
+   "room_dropped_small_n": 9,
+   "room_dropped_mostly_dk": 1,
+   "rooms": 233,
+   "questions": 9
+  },
+  "emerson_kansas_2026-10": {
+   "source": "Emerson College Polling",
+   "terms": "robots.txt allows all (crawl-delay 10); no terms of use beyond a privacy policy; crosstabs linked from each release",
+   "tables": 4,
+   "column_unmapped": 44,
+   "room_dropped_small_n": 12,
+   "rooms": 80,
+   "questions": 4
+  },
+  "31-10-to-01-11-Voting-Intention": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 13,
+   "table_dropped_option_count": 2,
+   "table_dropped_no_question": 2,
+   "rooms": 261,
+   "questions": 9
+  },
+  "November-9th-Votingintention-1": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 13,
+   "table_dropped_option_count": 1,
+   "table_dropped_subsample": 1,
+   "table_dropped_no_question": 1,
+   "rooms": 270,
+   "questions": 10
+  },
+  "favourability-grid_fawkes": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 9,
+   "rooms": 261,
+   "questions": 9
+  },
+  "freedom-of-movement-experiment": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 8,
+   "room_dropped_small_n": 1,
+   "rooms": 231,
+   "questions": 8
+  },
+  "midterms-gb-polling": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 1,
+   "rooms": 29,
+   "questions": 1
+  },
+  "party-h2hs": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 3,
+   "rooms": 87,
+   "questions": 3
+  },
+  "POLITICIAN-CUT-THROUGH-TV-AND-SOCIAL-MEDIA": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 2,
+   "table_dropped_multiselect": 2,
+   "rooms": 0,
+   "questions": 0
+  },
+  "post-budget-snap-poll": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 74,
+   "room_dropped_small_n": 51,
+   "room_dropped_mostly_dk": 18,
+   "table_dropped_multiselect": 27,
+   "rooms": 1294,
+   "questions": 47
+  },
+  "26-06-Deepmind-4-market-Global-tables": {
+   "source": "More in Common",
+   "terms": "robots.txt allows all; tables published under British Polling Council rules; no terms of use restricting reuse",
+   "tables": 67,
+   "column_unmapped": 528,
+   "table_dropped_multiselect": 15,
+   "table_dropped_subsample": 2,
+   "table_dropped_option_count": 2,
+   "rooms": 192,
+   "questions": 48
+  },
+  "UK31214-OEUK-Rosebank-Polling-UK-Nat-Rep-We-Tables": {
+   "source": "Opinium",
+   "terms": "robots.txt allows all; site terms cover panel members only; tables published under BPC rules",
+   "tables": 10,
+   "column_unmapped": 80,
+   "room_dropped_mostly_dk": 15,
+   "rooms": 195,
+   "questions": 10
+  },
+  "VI-2026-10-28-Opinium-Observer-Tables-Web-Tables-1403": {
+   "source": "Opinium",
+   "terms": "robots.txt allows all; site terms cover panel members only; tables published under BPC rules",
+   "tables": 78,
+   "column_unmapped": 888,
+   "room_dropped_small_n": 39,
+   "table_dropped_subsample": 1,
+   "room_dropped_mostly_dk": 43,
+   "table_dropped_option_count": 2,
+   "table_dropped_multiselect": 1,
+   "rooms": 1472,
+   "questions": 74
+  },
+  "VI-2026-11-04-Opinium-Observer-Web-Tables-1242": {
+   "source": "Opinium",
+   "terms": "robots.txt allows all; site terms cover panel members only; tables published under BPC rules",
+   "tables": 61,
+   "column_unmapped": 480,
+   "room_dropped_small_n": 60,
+   "table_dropped_subsample": 1,
+   "rooms": 1200,
+   "questions": 60
+  },
+  "pew_lgbtq_online_communities": {
+   "source": "Pew Research Center",
+   "terms": "robots.txt Content-Signal ai-input=yes and explicit Allow for /*.md extraction endpoints (llms.txt)",
+   "tables": 1,
+   "rooms": 3,
+   "questions": 1
+  },
+  "pew_tech_power": {
+   "source": "Pew Research Center",
+   "terms": "robots.txt Content-Signal ai-input=yes and explicit Allow for /*.md extraction endpoints (llms.txt)",
+   "tables": 2,
+   "rooms": 2,
+   "questions": 2
+  },
+  "pew_media_criticism": {
+   "source": "Pew Research Center",
+   "terms": "robots.txt Content-Signal ai-input=yes and explicit Allow for /*.md extraction endpoints (llms.txt)",
+   "tables": 1,
+   "rooms": 3,
+   "questions": 1
+  },
+  "pew_trust_news": {
+   "source": "Pew Research Center",
+   "terms": "robots.txt Content-Signal ai-input=yes and explicit Allow for /*.md extraction endpoints (llms.txt)",
+   "tables": 3,
+   "rooms": 33,
+   "questions": 3
+  }
+ },
+ "failures": [],
+ "totals": {
+  "rooms": 5846,
+  "questions": 299,
+  "rooms_by_source": {
+   "Emerson College Polling": 313,
+   "More in Common": 2625,
+   "Opinium": 2867,
+   "Pew Research Center": 41
+  },
+  "questions_by_source": {
+   "Opinium": 144,
+   "More in Common": 135,
+   "Pew Research Center": 7,
+   "Emerson College Polling": 13
+  },
+  "publish_dates": [
+   "2026-10-30",
+   "2026-11-10"
+  ]
+ }
+}

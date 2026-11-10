@@ -72,8 +72,68 @@ age and race, GPT-6.1 Terra is more accurate.
 **Who disagrees.** On safety-norm questions, the correlation between predicted and real splits across US groups:
 LGM-1 **0.30**, Terra 0.01, Haiku −0.04. On US polls Terra ranks groups better (0.45 vs 0.31).
 
-Every number is in [`results/`](results/): `t25_accuracy.json` (the table above, from saved predictions),
-`t21_mix-b-9b.json`, `t22_opinionqa*.json`, `t23_private_frontier.json`, `t13_openrouter_frontier.json`.
+Every score is in [`results/`](results/): `t25_accuracy.json` (the table above), `t21_mix-b-9b.json`,
+`t22_opinionqa*.json`, `t23_private_frontier.json`, `t13_openrouter_frontier.json`. LGM-1's prediction for every
+one of the 14,852 benchmark rooms is in [`results/preds/`](results/preds/); `scripts/build_bench.py` rebuilds the
+rooms from the public sources (they are not redistributed here). The frontier models' room-by-room answers from
+October were not kept, only their scores.
+
+## Checks added on 10 November 2026
+
+Three checks run after the benchmark above, each on rooms and predictions that are in this repo.
+
+**1. Frontier models with their reasoning on.** The table above ran the flagships at minimal reasoning. Here Claude
+Fable 5.2 (released 9 November) and Claude Opus 5.5 answer a fixed sample of 800 benchmark rooms, 100 from each
+unpublished domain, reasoning fully. Points off per option, with each model's gap to LGM-1 on the same rooms
+(95% interval; positive means LGM-1 is closer):
+
+| Judgment | LGM-1 | Claude Fable 5.2 | Claude Opus 5.5 | Even split |
+|---|---|---|---|---|
+| Safety norms | **8.3** | 10.3 (+2.1 [0.3, 3.9]) | 13.1 (+4.8 [2.9, 6.8]) | 24.8 |
+| Reply preference | **10.4** | 14.4 (+4.0 [2.7, 5.3]) | 14.3 (+3.9 [2.6, 5.2]) | 21.6 |
+| Hate speech | **5.3** | 10.9 (+5.6 [3.9, 7.3]) | 10.4 (+5.1 [3.5, 6.9]) | 33.7 |
+| Offensiveness | **10.9** | 12.4 (+1.5 [0.5, 2.6]) | 12.5 (+1.5 [0.5, 2.6]) | 18.1 |
+| Film taste | **6.3** | 6.9 (+0.6 [−0.4, 1.6]) | 7.9 (+1.7 [0.4, 2.9]) | 20.2 |
+| Decisions | **5.1** | 13.4 (+8.3 [6.1, 10.5]) | 13.8 (+8.7 [5.8, 11.6]) | 14.7 |
+| World opinion | 9.4 | **6.3** (−3.0 [−4.5, −1.7]) | 7.1 (−2.3 [−3.7, −1.0]) | 18.9 |
+| Reply quality | **18.8** | 21.2 (+2.5 [0.8, 4.2]) | 21.9 (+3.1 [1.4, 4.9]) | 27.8 |
+| **All 800 rooms** | **9.3** | 12.0 (+2.7 [2.1, 3.3]) | 12.6 (+3.3 [2.7, 4.0]) | 22.5 |
+
+LGM-1 stays closer on six of eight against Fable 5.2 (film taste is a tie, world opinion a loss) and on seven of
+eight against Opus 5.5. Reasoning did not help: Opus scores 12.6 here and scored 12.6 at minimal reasoning on the
+full set. How it was run, and its limit: the two models answered as Claude Code subagents, told to use no search
+and no file but the blind questions. That rule was an instruction, not a sandbox. They also read all the groups
+for a question together, where LGM-1 sees one group at a time. Files: `experiments/t32_tasks.py`,
+`experiments/t32_score.py`, `experiments/results/t32_preds/`, `experiments/results/t32_reasoning_frontier.json`.
+
+**2. Fresh polls.** [`live/`](live/) holds 5,846 rooms from 299 poll questions first published after LGM-1 was
+trained (Opinium, More in Common, Emerson, Pew; mostly UK), so no model can have seen the answers. On all of them
+LGM-1 is 10.2 points off per option against 13.2 for an even split, and picks the top answer 57% of the time.
+On a fixed sample of 393 of those rooms (40 questions), four Claude models answered blind in the same way:
+
+| Model | Points off | Top answer right | Gap between groups: direction right | Gap size, predicted / real |
+|---|---|---|---|---|
+| Claude Fable 5.2 | **6.8** [5.3, 8.6] | **78%** | 77% | 0.72 |
+| Claude Opus 5.5 | 7.4 [5.9, 9.3] | 70% | **78%** | 0.68 |
+| Claude Sonnet 5.5 | 8.1 [6.5, 9.9] | 71% | 74% | 0.65 |
+| Claude Haiku 5.5 | 8.3 [7.0, 9.8] | 69% | 70% | 0.64 |
+| LGM-1 | 9.2 [8.2, 10.4] | 59% | 66% | 0.24 |
+| Even split | 13.2 | 28% | – | – |
+
+On polls of the kind pollsters publish, every frontier model we tried is more accurate than LGM-1 and far better
+at telling groups apart. This agrees with the US-polls row above. The two checks together draw the line: LGM-1 is
+for the judgments that are not polled, and a frontier model is the better tool for the ones that are.
+
+**3. What a prediction is worth.** For each benchmark room, how many real people from that group you would have to
+ask to get an estimate as accurate as LGM-1's prediction (`experiments/t30_worth_n.py`; the conservative pooled
+figure, with an even-split guess in brackets): decisions 33 (5), film taste 27 (4), hate speech 14 (1),
+world opinion 12 (3), safety norms 10 (2), offensiveness 8 (4), US polls 7 (4), reply preference 6 (2),
+reply quality 2 (1). The real shares in small rooms are noisy themselves, which makes these figures low; the
+noise-corrected ones are in the results file. LGM-1's "who disagrees" score on every domain where it can be
+measured is in `experiments/results/t31_who_disagrees.json` (0.13 on hate speech to 0.56 on decisions).
+
+[`study/`](study/) holds a prepared, not yet run, 320-person study of the gap named under Limits (how people judge
+AI agents acting for them), with LGM-1's predictions saved in advance.
 
 ## Use
 
@@ -99,7 +159,8 @@ ask(model, tok,
 `site/index.html` is the report, generated from `site/template.html` by `scripts/fill_site.py`.
 
 **In this repo:** `lgm/` (the inference code above) · `experiments/` (all 29 tests and their results) · `results/`
-(the numbers in this card) · `site/` (the report page) · `scripts/` (benchmark check, site build, upload) ·
+(the numbers in this card and LGM-1's predictions) · `live/` (the fresh-poll test) · `study/` (a prepared study,
+not yet run) · `site/` (the report page) · `scripts/` (benchmark rebuild and check, site build, upload) ·
 `video/` (a 52-second film of the results).
 
 ## Training
@@ -142,7 +203,8 @@ The full experiment log (29 tests, including what didn't work) is in [`experimen
 - Answers for groups, not individuals. Report rooms of 50 or more.
 - Trained mostly on US and English data. Its world coverage comes from country-level surveys and
   five-to-21-country datasets.
-- Not for published polls (a frontier model is better) or for decisions a few points can swing.
+- Not for published polls or anything like them: on 393 fresh poll rooms every Claude model we tried, down to
+  Haiku 5.5, was closer than LGM-1. Not for decisions a few points can swing.
 - It reproduces the views in its data, including their biases. Do not use it to test persuasion, scams
   or targeting.
 
