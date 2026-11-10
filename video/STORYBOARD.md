@@ -2,7 +2,7 @@
 format: 1920x1080
 duration: 52s
 message: "A 9B model trained only on real answers predicts people better than Claude Opus 5.5"
-arc: Hook → Board flips (7 wins) → Honest loss → Averages → Claim → Network → End card
+arc: Hook → Board flips (7 wins) → Honest loss → Averages → Claim → Release → End card
 audience: AI people on X
 ---
 
@@ -48,9 +48,9 @@ audience: AI people on X
 - reads: see SPEC.md SHOTS
 - sound: bed; tick on each re-sort; low thud on the loss; riser into 9.4
 
-## Frame 8: The network (42.5-47.0s)
+## Frame 8: The release (42.5-47.0s)
 - status: built
-- scene: A green field wipes up: a network that pays verified people to answer.
+- scene: A green field wipes up: weights, code and every prediction are public; 29 experiments.
 - reads: see SPEC.md SHOTS
 - sound: bed; tick on each re-sort; low thud on the loss; riser into 9.4
 

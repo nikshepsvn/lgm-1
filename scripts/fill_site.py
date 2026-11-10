@@ -1,6 +1,5 @@
-"""Build the lgm.network site: site/lgm-1.html (the report) from site/template.html, filling benchmark data from
-t25 scores (pulsar/experiments/lgm/t25_score.py, copied to results/t25_accuracy.json), and site/index.html from
-site/home.html, which is written without a document head so it can also be published as an Artifact page.
+"""Build the report page, site/index.html, from site/template.html, filling benchmark data from the t25 scores
+(experiments/t25_score.py, saved as results/t25_accuracy.json).
 
 Run: python scripts/fill_site.py results/t25_accuracy.json <rooms.jsonl>
 """
@@ -9,9 +8,7 @@ import sys
 from pathlib import Path
 
 TEMPLATE = Path(__file__).parent.parent / "site" / "template.html"
-SITE = TEMPLATE.with_name("lgm-1.html")
-HOME = TEMPLATE.with_name("home.html")
-HEAD = '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<style>[hidden] { display: none !important; }</style>\n'
+SITE = TEMPLATE.with_name("index.html")
 WINS = ["Safety norms", "Reply preference", "Hate speech", "Offensiveness", "Film taste", "Decisions", "World opinion", "Reply quality"]
 RIVALS = ["GPT-6.1 Terra", "Claude Haiku 5.5", "Claude Opus 5.5", "GPT-6.1 Sol", "Gemini 4 Argon"]
 
@@ -52,8 +49,7 @@ def main() -> None:
     html = TEMPLATE.read_text()
     # Older templates take generated headline text; the editorial one writes its own.
     SITE.write_text(html.replace("__BENCH__", json.dumps(bench)).replace("  __TEXT__", text if "__TEXT__" in html else ""))
-    HOME.with_name("index.html").write_text(HEAD + HOME.read_text())
-    print("built", SITE, "and", HOME.with_name("index.html"))
+    print("built", SITE)
 
 
 if __name__ == "__main__":

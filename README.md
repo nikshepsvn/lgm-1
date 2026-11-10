@@ -3,6 +3,7 @@ base_model: Qwen/Qwen3.5-9B-Base
 library_name: peft
 license: other
 license_name: lgm-research-preview
+license_link: LICENSE.md
 pipeline_tag: text-generation
 tags:
   - lora
@@ -19,11 +20,10 @@ built for the judgments nobody publishes: what a group finds unsafe or offensive
 which product it picks.
 
 LGM-1 is a rank-64 LoRA adapter on [Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base),
-trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1). It is the first model of the LGM network, where
-verified people are paid to answer and their answers train the next release.
+trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1) · report: [nikshepsvn.github.io/lgm-1](https://nikshepsvn.github.io/lgm-1/).
 
 > **Research preview.** Two training sources (GlobalOpinionQA and MovieLens) carry non-commercial terms,
-> so these weights are for research and evaluation only. A commercial release will be retrained without them.
+> so these weights are for research and evaluation only.
 
 ## Results
 
@@ -96,12 +96,11 @@ ask(model, tok,
   "US moviegoers: women aged 25-34". Wordings close to the training data work best.
 
 `scripts/verify_modal.py` reproduces the benchmark with this exact code (norms 2.75, opinions 3.63, taste 0.65).
-`site/index.html` is the release page, generated from `site/template.html` by `scripts/fill_site.py`.
+`site/index.html` is the report, generated from `site/template.html` by `scripts/fill_site.py`.
 
 **In this repo:** `lgm/` (the inference code above) · `experiments/` (all 29 tests and their results) · `results/`
-(the numbers in this card) · `site/` (lgm.network: home, this report, and `join.html`, which asks five questions and
-shows LGM-1's prediction for the visitor's country) · `network/` (the signup endpoint behind the join page) ·
-`space/` (a Hugging Face demo: type a question and a group, get the predicted split) · `video/` (the launch film).
+(the numbers in this card) · `site/` (the report page) · `scripts/` (benchmark check, site build, upload) ·
+`video/` (a 52-second film of the results).
 
 ## Training
 
@@ -131,7 +130,7 @@ The full experiment log (29 tests, including what didn't work) is in [`experimen
   beat every model on offensiveness (4.44) and lost where people had answered only a few questions.
 
 - **Re-cutting the same data stops paying.** Rooms for pairs of traits, an ordinal loss, shuffled options and
-  hidden-state probes all landed within seed noise. The next gains need new data, which is what the network collects.
+  hidden-state probes all landed within seed noise. The next gains need new data.
 
 ## Limits
 
@@ -149,6 +148,6 @@ The full experiment log (29 tests, including what didn't work) is in [`experimen
 
 ## Licence
 
-Research preview. Use for research and evaluation only, no commercial use, because of the terms of
+Research preview ([`LICENSE.md`](LICENSE.md)). Use for research and evaluation only, no commercial use, because of the terms of
 GlobalOpinionQA (CC BY-NC-SA) and MovieLens. The base model is Apache-2.0; the other datasets are CC BY 4.0
 or similar. Cite the datasets above when you publish results.

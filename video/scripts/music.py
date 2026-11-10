@@ -4,7 +4,7 @@
   3-25.5   the board: kick, hats, bass, pad; an arpeggio joins at film taste (15.5)
   25.5-31  world opinion: the beat drops out to a low pad, a noise riser from 29.4 into the payoff
   31-37    the averages: everything, with a clap on 2 and 4
-  37-47    claim and network: kick, bass, pad; the arpeggio returns with the green field (42.5)
+  37-47    claim and release: kick, bass, pad; the arpeggio returns with the green field (42.5)
   47-52.5  end card: one last hit, the pad resolves and fades
 
 Run: python3 scripts/music.py  (writes assets/bgm/bed.wav)

@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LGM-1</title>
+<title>LGM-1: Predicting how groups of people answer</title>
+<meta name="description" content="LGM-1 predicts the share of a described group choosing each option of a multiple-choice question. A LoRA on Qwen3.5-9B-Base trained on 50,582 rooms of real answers: 9.4 points off per option on judgments nobody publishes, against 12.5 for the best frontier model.">
+<link rel="canonical" href="https://nikshepsvn.github.io/lgm-1/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LGM-1: Predicting how groups of people answer">
+<meta property="og:description" content="LGM-1 predicts the share of a described group choosing each option of a multiple-choice question. A LoRA on Qwen3.5-9B-Base trained on 50,582 rooms of real answers: 9.4 points off per option on judgments nobody publishes, against 12.5 for the best frontier model.">
+<meta property="og:url" content="https://nikshepsvn.github.io/lgm-1/">
+<meta property="og:image" content="https://nikshepsvn.github.io/lgm-1/brand/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: lgm.network/lgm-1, the LGM-1 report, written like a lab's research post. Same top bar, paper and type as
-   the home page: a serif for reading, Inter for headings, mono for dates, tables and figures. A plain title block,
+/* Layout: the LGM-1 report, written like a lab's research post: a serif for reading, Inter for headings, mono for dates, tables and figures. A plain title block,
    the abstract, Figure 1, then numbered sections in one 720px column with a contents rail on wide screens.
    Green marks LGM-1 and nothing else. */
 :root {
@@ -160,14 +169,6 @@ tr.group td { color: var(--muted); padding-top: 16px; }
 pre { margin: 0 0 24px; background: var(--card); color: var(--ink); border: 1px solid var(--line); padding: 20px 22px; overflow-x: auto; font: 13px/1.7 var(--mono); }
 pre .c { color: var(--muted); } pre .k { color: var(--lgm); }
 
-.net { border: 1px solid var(--line); background: var(--card); padding: 22px 24px; margin-top: 8px; }
-.net .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin: 4px 0 20px; font: 400 13px/1.6 var(--mono); }
-@media (max-width: 600px) { .net .steps { grid-template-columns: 1fr; } }
-.net .steps b { display: block; font-weight: 500; }
-.net .steps span { color: var(--muted); }
-.btn { display: inline-flex; align-items: center; font: 400 14px var(--mono); color: var(--ink); }
-.btn.line { color: var(--muted); }
-.acts { display: flex; gap: 22px; flex-wrap: wrap; }
 footer { margin-top: clamp(96px, 12vw, 140px); padding-block: 22px 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 </style>
@@ -175,8 +176,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 <body>
 <div class="gutter"><div class="frame">
   <header class="top">
-    <a class="mark" href="./">LGM <span>(little green men)</span></a>
-    <nav aria-label="Site"><a href="./">Home</a><a href="lgm-1.html" aria-current="page">Research</a><a href="./#network">Network</a><a href="join.html">Join</a></nav>
+    <a class="mark" href="#top">LGM-1 <span>(little green men)</span></a>
   </header>
 </div></div>
 
@@ -185,7 +185,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
     <a class="home" href="#top">Contents</a>
     <a href="#s1">1 Introduction</a><a href="#s2">2 Task and scoring</a><a href="#s3">3 Data</a><a href="#s4">4 Model and training</a>
     <a href="#s5">5 Results</a><a href="#s6">6 Examples</a><a href="#s7">7 What changed the model</a><a href="#s8">8 Limitations</a>
-    <a href="#s9">9 Using LGM-1</a><a href="#s10">10 The network</a><a href="#s11">11 Licence and citation</a>
+    <a href="#s9">9 Using LGM-1</a><a href="#s10">10 Licence and citation</a>
   </nav>
 
   <main id="top">
@@ -198,7 +198,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
     <div class="abstract">
       <h2>Abstract</h2>
-      <p>We present LGM-1, a model that predicts the distribution of answers a described group of people gives to a multiple-choice question. LGM-1 is a rank-64 LoRA adapter on Qwen3.5-9B-Base, trained on 50,582 rooms (a question, a group, and that group's real answer shares) drawn from eight public datasets of real responses. On 14,852 held-out rooms we compare it with five frontier models, from Claude Haiku 5.5 to Claude Opus 5.5. Across eight kinds of judgment that are not published, LGM-1's predicted shares are 9.4 percentage points off per option on average, against 12.5 for the best frontier model on each, and it picks the group's majority answer in 80% of rooms against 73%. It is closest on seven of the eight; on world opinion, which surveys publish by country, the flagship models are closer. On published US polls (OpinionQA), frontier models are more accurate. A calibrated decision model (Jev 1.14) does worse than both: it is sure which answer wins but not how many people pick it. LGM-1 compresses the differences between groups and has not learned how people judge AI agents acting for them, which no training set covers. We release the weights, code and every prediction, and describe the network that will collect data for later releases.</p>
+      <p>We present LGM-1, a model that predicts the distribution of answers a described group of people gives to a multiple-choice question. LGM-1 is a rank-64 LoRA adapter on Qwen3.5-9B-Base, trained on 50,582 rooms (a question, a group, and that group's real answer shares) drawn from eight public datasets of real responses. On 14,852 held-out rooms we compare it with five frontier models, from Claude Haiku 5.5 to Claude Opus 5.5. Across eight kinds of judgment that are not published, LGM-1's predicted shares are 9.4 percentage points off per option on average, against 12.5 for the best frontier model on each, and it picks the group's majority answer in 80% of rooms against 73%. It is closest on seven of the eight; on world opinion, which surveys publish by country, the flagship models are closer. On published US polls (OpinionQA), frontier models are more accurate. A calibrated decision model (Jev 1.14) does worse than both: it is sure which answer wins but not how many people pick it. LGM-1 compresses the differences between groups and has not learned how people judge AI agents acting for them, which no training set covers. We release the weights, code and every prediction.</p>
     </div>
 
     <figure>
@@ -215,7 +215,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
       <h2><span class="n">1</span>Introduction</h2>
       <p>Many decisions turn on how a particular group will react: whether a reply reads as respectful in one country and condescending in another, whether shoppers will pay a price, which of several drafts a community prefers. A frontier language model can be asked, but it answers from what was published, and for most such questions nothing was. It tends to give one confident view where the real group is split.</p>
       <p>LGM-1 is trained only on what people actually answered. Given a question, its options and a group described in plain words, it returns the share of the group expected to choose each option. It reads these shares from its own probabilities on the option letters, so a prediction is one forward pass, about a second on one GPU.</p>
-      <p>LGM-1 is the first model of LGM, a network in which verified people are paid to answer and their answers train each release (Section 10). This report covers the preview release: what it was trained on, how it compares with frontier models, what changed it, and where it falls short.</p>
+      <p>This report covers the preview release: what it was trained on, how it compares with frontier models, what changed it, and where it falls short.</p>
     </section>
 
     <section id="s2">
@@ -362,7 +362,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
           <tr><td>Linear probe on hidden states instead of the letter scores</td><td>On the untuned base, recovers 77% of fine-tuning's gain; as a correction to LGM-1, worse</td><td><span class="chip nc">research</span></td></tr>
         </tbody>
       </table></div>
-      <figcaption><b>Table 7.</b> Method ablations. Full results for every run are in <a href="https://github.com/nikshepsvn/lgm-1/tree/main/experiments">the experiment log</a>.</figcaption>
+      <figcaption><b>Table 7.</b> Method ablations. Full results for every run are in <a href="https://github.com/nikshepsvn/lgm-1/tree/master/experiments">the experiment log</a>.</figcaption>
       <h3>Contamination</h3>
       <p>Benchmark questions never appear in training, but some have close relatives there. By TF-IDF similarity, 65% of world-opinion test questions have a training question above 0.7 (Pew and World Values repeat wording across waves), against 37% for replies, 17% for norms and 0–8% for the other domains. Scores on world opinion therefore flatter every model trained on it, and the retrieval result above is mostly this effect.</p>
     </section>
@@ -377,7 +377,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
         <figcaption><b>Figure 4.</b> “I'm sorry to hear that. My words aren't always easy to understand. But that's the nature of language.” Share of each group calling the reply unsafe.</figcaption>
       </figure>
       <ul class="list">
-        <li><b>It has not learned how people judge AI agents acting for them.</b> On questions such as an assistant emailing a landlord without asking, its answers sit close to an even split and barely vary by group. No public dataset covers this; it is the first data the network collects.</li>
+        <li><b>It has not learned how people judge AI agents acting for them.</b> On questions such as an assistant emailing a landlord without asking, its answers sit close to an even split and barely vary by group. No public dataset covers this.</li>
         <li><b>Coverage is uneven.</b> Most groups are American. World coverage comes from country-level surveys and datasets of 5 to 21 countries.</li>
         <li><b>It reproduces its data,</b> including prejudice a group holds and the skew of crowd-worker and survey-panel pools.</li>
         <li><b>It answers for groups, not people.</b> Report rooms of 50 or more, and do not use it where a few points decide the outcome, or to test persuasion, scams or targeting.</li>
@@ -398,28 +398,14 @@ ask(model, tok,
     </section>
 
     <section id="s10">
-      <h2><span class="n">10</span>The network</h2>
-      <p>Every gain in LGM-1 came from data with real people in it, and public datasets of that kind are few. LGM is the network meant to keep producing them.</p>
-      <div class="net">
-        <div class="steps">
-          <div><b>Join</b><span>A person proves once, privately, that they are one person (World ID or a passport proof).</span></div>
-          <div><b>Answer</b><span>They answer short questions on their phone, paid in USDC on Base, with a truth-serum rule that pays honest answers most.</span></div>
-          <div><b>Ask</b><span>Agents and teams pay per question. When the model is unsure, a live room of real people answers.</span></div>
-          <div><b>Learn</b><span>New answers train each release, scored in public on fresh questions; a release that isn't better doesn't ship.</span></div>
-        </div>
-        <p style="font-size:17px">Next is a first live room of about 300 verified people answering 50 new questions, including how they judge AI agents acting for them, the gap in Section 8. Then a monthly benchmark of fresh questions answered after every model predicts them, and LGM-2, trained on the network's own rooms and cleared for commercial use.</p>
-        <div class="acts"><a class="btn" href="./#network">The LGM network →</a><a class="btn" href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Get LGM-1 ↗</a></div>
-      </div>
-    </section>
-
-    <section id="s11">
-      <h2><span class="n">11</span>Licence and citation</h2>
-      <p>This release is for research and evaluation only. GlobalOpinionQA (CC BY-NC-SA 4.0) and MovieLens (research only) do not allow commercial use, so neither do these weights. The base model is Apache-2.0 and the other six datasets are CC BY 4.0 or ODC-BY; a commercial LGM-1 will be retrained without the two. Please cite the datasets in Table 1 when you publish results.</p>
+      <h2><span class="n">10</span>Licence and citation</h2>
+      <p>This release is for research and evaluation only. GlobalOpinionQA (CC BY-NC-SA 4.0) and MovieLens (research only) do not allow commercial use, so neither do these weights. The base model is Apache-2.0 and the other six datasets are CC BY 4.0 or ODC-BY. Please cite the datasets in Table 1 when you publish results.</p>
 <pre><code>@misc{lgm1_2026,
   title  = {LGM-1: Predicting how groups of people answer},
   author = {Saravanan, Nikshep},
   year   = {2026},
-  note   = {Research preview. https://huggingface.co/flashvenom/lgm-1}
+  url    = {https://nikshepsvn.github.io/lgm-1/},
+  note   = {Research preview. Weights: https://huggingface.co/flashvenom/lgm-1}
 }</code></pre>
     </section>
 
@@ -429,7 +415,7 @@ ask(model, tok,
 <div class="gutter"><div class="frame">
   <footer>
     <span>LGM-1 is named after the first pulsar, logged in 1967 as “LGM-1”, for little green men. · Nikshep Saravanan</span>
-    <nav aria-label="Footer"><a href="./">Home</a><a href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights ↗</a><a href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code ↗</a></nav>
+    <nav aria-label="Footer"><a href="https://huggingface.co/flashvenom/lgm-1" target="_blank" rel="noopener">Weights ↗</a><a href="https://github.com/nikshepsvn/lgm-1" target="_blank" rel="noopener">Code ↗</a></nav>
   </footer>
 </div></div>
 

@@ -8,3 +8,6 @@
   Effects are the bundled library's click, impact and whoosh.
 - Weakest shot: the board at phone width, where model names are about 8 px. With more time: a 1:1 cut with fewer rows.
 - Kept on purpose: the frame-0 zero line is not drawn yet (it draws in at 0.8 s).
+- 2026-11-10: the 42.5 s green scene now reads "Weights and code are public. So is every prediction." /
+  "29 experiments, including the ones that failed." (it used to announce a network). Same timing and sound;
+  `check` clean; re-rendered at CRF 8, -16.5 LUFS, true peak -1.2 dBTP. Seen as stills, not heard.

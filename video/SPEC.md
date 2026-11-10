@@ -30,8 +30,8 @@ SHOTS:   0-90       hook: "Who predicts people better?" lands per word; 7 names 
                     under: "closest on 7 of 8 judgments · 3,762 held-out rooms"; then 80% vs 72% top answer.
                     Riser into impact on 9.4 landing.
          1110-1275  Claim: "9 billion parameters." then "Trained only on what real people answered."
-         1275-1395  Network: "Next: a network that pays verified people to answer." / "Their answers train
-                    every release."
+         1275-1395  Release: "Weights and code are public. So is every prediction." / "29 experiments, including
+                    the ones that failed."
          1395-1560  End card: LGM-1 wordmark lands, "Report, weights and code: first reply", held 2.5 s.
 BANNED:  spec.md defaults, with the brand exception: paper ground and the Charis italic come from the brand and
          are used only as the site uses them (ground, question text); no numbered labels, no mono caps labels,

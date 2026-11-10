@@ -1,6 +1,0 @@
-torch>=2.8
-transformers>=5.21
-peft
-accelerate
-flash-linear-attention
-spaces

@@ -1,8 +1,8 @@
-# Publishes only the built pages (index.html, lgm-1.html, join.html, brand/, join/) to GitHub Pages; sources and old drafts stay out.
+# Publishes the built report (index.html and its share card) to GitHub Pages; the template stays out.
 name: pages
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths: [site/**]
   workflow_dispatch:
 permissions:
@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp site/index.html site/lgm-1.html site/join.html _site/ && cp -r site/brand site/join _site/
+      - run: mkdir -p _site/brand && cp site/index.html _site/ && cp site/brand/card.png _site/brand/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
