@@ -100,8 +100,10 @@ unpublished domain, reasoning fully. Points off per option, with each model's ga
 | **All 800 rooms** | **9.3** | 12.0 (+2.7 [2.1, 3.3]) | 12.6 (+3.3 [2.7, 4.0]) | 22.5 |
 
 LGM-1 stays closer on six of eight against Fable 5.2 (film taste is a tie, world opinion a loss) and on seven of
-eight against Opus 5.5. Reasoning did not help: Opus scores 12.6 here and scored 12.6 at minimal reasoning on the
-full set. How it was run, and its limit: the two models answered as Claude Code subagents, told to use no search
+eight against Opus 5.5. This check does not show whether reasoning helps: Opus scores 12.6 on these 800 rooms
+with reasoning on, but its 12.6 at minimal reasoning in the table above is on a different sample (all 3,762
+unpublished rooms), and its minimal-reasoning answers for these 800 rooms were not kept, so there is no same-room
+comparison. How it was run, and its limit: the two models answered as Claude Code subagents, told to use no search
 and no file but the blind questions. That rule was an instruction, not a sandbox. They also read all the groups
 for a question together, where LGM-1 sees one group at a time. Files: `experiments/t32_tasks.py`,
 `experiments/t32_score.py`, `experiments/results/t32_preds/`, `experiments/results/t32_reasoning_frontier.json`.
