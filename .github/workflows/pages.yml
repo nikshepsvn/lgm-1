@@ -18,6 +18,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - run: mkdir -p _site/brand && cp site/index.html _site/ && cp site/brand/card.png _site/brand/
       - uses: actions/upload-pages-artifact@v3
         with:
