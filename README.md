@@ -20,7 +20,7 @@ built for the judgments nobody publishes: what a group finds unsafe or offensive
 which product it picks.
 
 LGM-1 is a rank-64 LoRA adapter on [Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base),
-trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1) · report: [nikshepsvn.github.io/lgm-1](https://nikshepsvn.github.io/lgm-1/).
+trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1) · report: [nikshepsvn.com/lgm-1](https://nikshepsvn.com/lgm-1/).
 
 > **Research preview.** Two training sources (GlobalOpinionQA and MovieLens) carry non-commercial terms,
 > so these weights are for research and evaluation only.
