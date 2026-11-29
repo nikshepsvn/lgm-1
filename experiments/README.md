@@ -72,6 +72,11 @@ need new data.
 
 The fresh-poll test, where the frontier models do win, is in [`../live/`](../live/).
 
+Note on `results/t29_probe.json` and `t29_probe_smoke.json`: the question text was removed on 2026-11-29 and
+replaced by a short hash per row, because the source datasets hold real people's messages that can carry
+personal details. Sources, groups, answer shares and predictions are unchanged, and `t29_score.py` reads none of
+the removed text.
+
 ## Running them
 
 ```sh
