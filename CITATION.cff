@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use LGM-1, please cite it as below, and cite the datasets it was trained on."
+type: software
+title: "LGM-1: Predicting how groups of people answer"
+abstract: "A rank-64 LoRA adapter on Qwen3.5-9B-Base that predicts the share of a described group choosing each option of a multiple-choice question. Research preview."
+authors:
+  - family-names: Saravanan
+    given-names: Nikshep
+date-released: 2026-10-29
+url: "https://nikshepsvn.com/lgm-1/"
+repository-code: "https://github.com/nikshepsvn/lgm-1"
+repository-artifact: "https://huggingface.co/flashvenom/lgm-1"
+keywords:
+  - pluralistic alignment
+  - distributional prediction
+  - survey simulation
+  - lora
