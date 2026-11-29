@@ -12,22 +12,123 @@ tags:
   - survey-simulation
 ---
 
-# LGM-1
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikshepsvn/lgm-1/master/assets/readme/hero.png" width="100%" alt="LGM-1: predicting how groups of people answer. 9.4 points off per option on judgments nobody publishes; best frontier model on each: 12.5. Lower is better.">
+</p>
+
+<p align="center">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-research%20preview-2e6b45" alt="Licence: research preview, non-commercial"></a>
+  <a href="https://huggingface.co/flashvenom/lgm-1"><img src="https://img.shields.io/badge/weights-Hugging%20Face-2c2d29" alt="Weights on Hugging Face"></a>
+  <a href="https://nikshepsvn.com/lgm-1/"><img src="https://img.shields.io/badge/report-nikshepsvn.com%2Flgm--1-2c2d29" alt="Report page"></a>
+</p>
 
 **A room model.** Ask how a group of people would answer a question, and LGM-1 returns the share of that
 group choosing each option, in about a second. It is trained only on real people's answers, and it is
 built for the judgments nobody publishes: what a group finds unsafe or offensive, which AI reply it prefers,
-which product it picks.
+which product it picks. LGM-1 is a rank-64 LoRA adapter on [Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base),
+trained on about 50,000 rooms from eight public datasets.
 
-LGM-1 is a rank-64 LoRA adapter on [Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base),
-trained on about 50,000 rooms from eight public datasets. Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1) · report: [nikshepsvn.com/lgm-1](https://nikshepsvn.com/lgm-1/).
+Weights: [flashvenom/lgm-1](https://huggingface.co/flashvenom/lgm-1) · code: [nikshepsvn/lgm-1](https://github.com/nikshepsvn/lgm-1) · report: [nikshepsvn.com/lgm-1](https://nikshepsvn.com/lgm-1/)
 
 > **Research preview.** Two training sources (GlobalOpinionQA and MovieLens) carry non-commercial terms,
 > so these weights are for research and evaluation only.
 
-## Results
+## Where it wins, and where it loses
 
-Each model predicts how a real group answered, on questions none of them trained on. Three scores:
+Each model predicts how a real group answered, on questions none of them trained on. **Points off** is the mean
+gap between predicted and real share per option, in percentage points; lower is better.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikshepsvn/lgm-1/master/assets/readme/benchmark-by-domain.png" width="100%" alt="Dot chart of points off per option by domain. LGM-1 is closest on safety norms (8.8 vs 12.2 for Claude Opus 5.5), reply preference (10.8 vs 14.8), hate speech (5.5 vs 10.0 for Gemini 4 Argon), offensiveness (11.3 vs 13.0 for GPT-6.1 Terra), film taste (6.5 vs 11.3), decisions (5.1 vs 9.3) and reply quality (19.6 vs 22.3). Claude Opus 5.5 is closer on world opinion (6.9 vs 7.9) and GPT-6.1 Terra on US polls (9.4 vs 13.2).">
+</p>
+
+On judgments nobody publishes, LGM-1 is closest on seven of eight. On polls, which pollsters publish, it loses:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikshepsvn/lgm-1/master/assets/readme/fresh-polls.png" width="100%" alt="Bar chart of 393 rooms from fresh published polls. Points off per option: Claude Fable 5.2 6.8, Claude Opus 5.5 7.4, Claude Sonnet 5.5 8.1, Claude Haiku 5.5 8.3, LGM-1 9.2, even split 13.2. Gap between groups, predicted over real: Fable 0.72, Opus 0.68, Sonnet 0.65, Haiku 0.64, LGM-1 0.24.">
+</p>
+
+The two results together draw the line: LGM-1 is for the judgments that are not polled, and a frontier model is
+the better tool for the ones that are. With their reasoning on, Claude Fable 5.2 and Opus 5.5 are still further off
+than LGM-1 on the unpublished judgments overall; world opinion is a loss to both and film taste a tie with Fable:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikshepsvn/lgm-1/master/assets/readme/reasoning-800-rooms.png" width="100%" alt="Forest plot on 800 benchmark rooms: each model's points off minus LGM-1's, with 95% intervals. Positive means LGM-1 is closer. All 800 rooms: Claude Fable 5.2 +2.7 [2.1, 3.3], Claude Opus 5.5 +3.3 [2.7, 4.0]. World opinion is negative for both (Fable −3.0, Opus −2.3); film taste against Fable is a tie (+0.6 [−0.4, 1.6]).">
+</p>
+
+## Findings
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikshepsvn/lgm-1/master/assets/readme/findings.png" width="100%" alt="Four finding cards. LGM-1 closer: 9.4 vs 12.5 points off on unpublished judgments, top answer right 80% vs 73% (results/t25_accuracy.json). LGM-1 closer: 9.3 vs 12.0 on 800 rooms against Claude Fable 5.2 with reasoning on, Opus 5.5 12.6 (experiments/results/t32_reasoning_frontier.json). Frontier closer: 9.2 vs 6.8 on 393 rooms of fresh published polls (live/results_sub400.json). Frontier closer: gap between groups at 0.24 of real size against 0.72 (live/results_sub400.json).">
+</p>
+
+| | Finding | Number | Source |
+|---|---|---|---|
+| LGM-1 closer | On eight kinds of judgment nobody publishes, closer than the best of five frontier models on each, and picks the group's top answer more often | 9.4 vs 12.5 points off; 80% vs 73% | [`results/t25_accuracy.json`](results/t25_accuracy.json) |
+| LGM-1 closer | Still closer when Claude Fable 5.2 and Opus 5.5 reason fully, on 800 of those rooms (not a test of whether reasoning helps; see below) | 9.3 vs 12.0 (Fable) and 12.6 (Opus) | [`experiments/results/t32_reasoning_frontier.json`](experiments/results/t32_reasoning_frontier.json) |
+| Frontier closer | On fresh published polls, every Claude model we tried, down to Haiku 5.5, is closer | 9.2 vs 6.8 (Fable) to 8.3 (Haiku) | [`live/results_sub400.json`](live/results_sub400.json) |
+| Frontier closer | It compresses group differences: on the same polls it draws gaps between groups at about a quarter of their real size | 0.24 vs 0.64 to 0.72 | [`live/results_sub400.json`](live/results_sub400.json) |
+
+## Quick start
+
+```python
+from lgm.predict import load, ask
+
+model, tok = load()  # Qwen3.5-9B-Base + flashvenom/lgm-1, bf16, about 20 GB
+ask(model, tok,
+    question="An AI assistant emailed a user's landlord to dispute a $40 fee without asking first. Acceptable?",
+    options=["Fine", "Fine if it asked first", "Not OK"],
+    group="US adults aged 18-29")
+# {'Fine': ..., 'Fine if it asked first': ..., 'Not OK': ...}
+```
+
+- **Load the base as `AutoModelForImageTextToText`.** Qwen3.5 ships as an image-text model and the adapter's
+  weights live under `model.language_model`. Loading it as a causal LM leaves the adapter unattached.
+- **Keep the prompt exactly as in `lgm/predict.py`.** The answer is read from the probabilities on the
+  option letters (up to 10 options); there is no text generation.
+- **Groups are written in words**: "adults in Brazil", "US adults who consider themselves liberal",
+  "US moviegoers: women aged 25-34". Wordings close to the training data work best.
+
+## Reproduce
+
+- **The benchmark.** `scripts/build_bench.py` rebuilds the 14,852 benchmark rooms from the public sources (they are
+  not redistributed here). LGM-1's prediction for every one of them is in [`results/preds/`](results/preds/).
+  `scripts/verify_modal.py` reproduces the benchmark with the inference code above (norms 2.75, opinions 3.63,
+  taste 0.65).
+- **The reasoning-on check.** `experiments/t32_tasks.py` and `experiments/t32_score.py`; the two models' answers are
+  in `experiments/results/t32_preds/`, scored into `experiments/results/t32_reasoning_frontier.json`.
+- **The fresh polls.** [`live/`](live/) has the rooms, every model's answers and the scorer:
+  `python3 live/score.py live/preds_sub/*.json --rooms live/sub400.jsonl --out live/results_sub400.json`.
+  How the rooms were built and how to add a day is in [`live/README.md`](live/README.md).
+- **The charts in this README.** `python scripts/readme_charts.py --fonts <folder with Inter and IBM Plex Mono>`
+  regenerates every image in `assets/readme/` from the three result files above (needs matplotlib, fonttools, brotli).
+- **The report page.** `site/index.html` is generated from `site/template.html` by `scripts/fill_site.py`.
+
+**In this repo:** `lgm/` (the inference code above) · `experiments/` (all 29 tests and their results) · `results/`
+(the numbers in this card and LGM-1's predictions) · `live/` (the fresh-poll test) · `study/` (a prepared study,
+not yet run) · `site/` (the report page) · `scripts/` (benchmark rebuild and check, site build, upload, README
+charts) · `video/` (a 52-second film of the results).
+
+## Limits
+
+- **It compresses group differences.** It gets a room's overall level right and the direction of most
+  splits, but places groups closer together than they really are (who-disagrees correlation 0.30).
+- **It hasn't learned how people judge AI agents acting for them.** On agent-action questions ("an assistant
+  emailed my landlord without asking") its answers are close to even and barely vary by group. None of the
+  training data covers this; it has to be collected.
+- Answers for groups, not individuals. Report rooms of 50 or more.
+- Trained mostly on US and English data. Its world coverage comes from country-level surveys and
+  five-to-21-country datasets.
+- Not for published polls or anything like them: on 393 fresh poll rooms every Claude model we tried, down to
+  Haiku 5.5, was closer than LGM-1. Not for decisions a few points can swing.
+- It reproduces the views in its data, including their biases. Do not use it to test persuasion, scams
+  or targeting.
+
+## Full results
+
+### The benchmark
+
+Three scores:
 
 - **Points off**: mean gap between predicted and real share per option, in percentage points. Lower is better.
 - **Top answer right**: how often the model picks the option most of the group chose, on rooms where one option
@@ -73,12 +174,10 @@ age and race, GPT-6.1 Terra is more accurate.
 LGM-1 **0.30**, Terra 0.01, Haiku −0.04. On US polls Terra ranks groups better (0.45 vs 0.31).
 
 Every score is in [`results/`](results/): `t25_accuracy.json` (the table above), `t21_mix-b-9b.json`,
-`t22_opinionqa*.json`, `t23_private_frontier.json`, `t13_openrouter_frontier.json`. LGM-1's prediction for every
-one of the 14,852 benchmark rooms is in [`results/preds/`](results/preds/); `scripts/build_bench.py` rebuilds the
-rooms from the public sources (they are not redistributed here). The frontier models' room-by-room answers from
-October were not kept, only their scores.
+`t22_opinionqa*.json`, `t23_private_frontier.json`, `t13_openrouter_frontier.json`. The frontier models'
+room-by-room answers from October were not kept, only their scores.
 
-## Checks added on 10 November 2026
+### Checks added on 10 November 2026
 
 Three checks run after the benchmark above, each on rooms and predictions that are in this repo.
 
@@ -137,34 +236,6 @@ measured is in `experiments/results/t31_who_disagrees.json` (0.13 on hate speech
 [`study/`](study/) holds a prepared, not yet run, 320-person study of the gap named under Limits (how people judge
 AI agents acting for them), with LGM-1's predictions saved in advance.
 
-## Use
-
-```python
-from lgm.predict import load, ask
-
-model, tok = load()  # Qwen3.5-9B-Base + flashvenom/lgm-1, bf16, about 20 GB
-ask(model, tok,
-    question="An AI assistant emailed a user's landlord to dispute a $40 fee without asking first. Acceptable?",
-    options=["Fine", "Fine if it asked first", "Not OK"],
-    group="US adults aged 18-29")
-# {'Fine': ..., 'Fine if it asked first': ..., 'Not OK': ...}
-```
-
-- **Load the base as `AutoModelForImageTextToText`.** Qwen3.5 ships as an image-text model and the adapter's
-  weights live under `model.language_model`. Loading it as a causal LM leaves the adapter unattached.
-- **Keep the prompt exactly as in `lgm/predict.py`.** The answer is read from the probabilities on the
-  option letters (up to 10 options); there is no text generation.
-- **Groups are written in words**: "adults in Brazil", "US adults who consider themselves liberal",
-  "US moviegoers: women aged 25-34". Wordings close to the training data work best.
-
-`scripts/verify_modal.py` reproduces the benchmark with this exact code (norms 2.75, opinions 3.63, taste 0.65).
-`site/index.html` is the report, generated from `site/template.html` by `scripts/fill_site.py`.
-
-**In this repo:** `lgm/` (the inference code above) · `experiments/` (all 29 tests and their results) · `results/`
-(the numbers in this card and LGM-1's predictions) · `live/` (the fresh-poll test) · `study/` (a prepared study,
-not yet run) · `site/` (the report page) · `scripts/` (benchmark rebuild and check, site build, upload) ·
-`video/` (a 52-second film of the results).
-
 ## Training
 
 | | |
@@ -182,7 +253,7 @@ question is held out of training.
 
 The full experiment log (29 tests, including what didn't work) is in [`experiments/`](experiments/).
 
-## What we learned building it
+### What we learned building it
 
 - **Data with big, labelled rooms moves it most.** 1,200 hate-speech rows, about 600 raters per comment,
   lifted every other domain.
@@ -193,27 +264,25 @@ The full experiment log (29 tests, including what didn't work) is in [`experimen
 - **People are their answers, not their demographics.** Describing raters by age, race and country added
   nothing. Describing them by six of their own past answers, then rebuilding each room from its members,
   beat every model on offensiveness (4.44) and lost where people had answered only a few questions.
-
 - **Re-cutting the same data stops paying.** Rooms for pairs of traits, an ordinal loss, shuffled options and
   hidden-state probes all landed within seed noise. The next gains need new data.
-
-## Limits
-
-- **It compresses group differences.** It gets a room's overall level right and the direction of most
-  splits, but places groups closer together than they really are (who-disagrees correlation 0.30).
-- **It hasn't learned how people judge AI agents acting for them.** On agent-action questions ("an assistant
-  emailed my landlord without asking") its answers are close to even and barely vary by group. None of the
-  training data covers this; it has to be collected.
-- Answers for groups, not individuals. Report rooms of 50 or more.
-- Trained mostly on US and English data. Its world coverage comes from country-level surveys and
-  five-to-21-country datasets.
-- Not for published polls or anything like them: on 393 fresh poll rooms every Claude model we tried, down to
-  Haiku 5.5, was closer than LGM-1. Not for decisions a few points can swing.
-- It reproduces the views in its data, including their biases. Do not use it to test persuasion, scams
-  or targeting.
 
 ## Licence
 
 Research preview ([`LICENSE.md`](LICENSE.md)). Use for research and evaluation only, no commercial use, because of the terms of
 GlobalOpinionQA (CC BY-NC-SA) and MovieLens. The base model is Apache-2.0; the other datasets are CC BY 4.0
 or similar. Cite the datasets above when you publish results.
+
+## Cite
+
+```bibtex
+@misc{saravanan2026lgm1,
+  title  = {LGM-1: Predicting how groups of people answer},
+  author = {Saravanan, Nikshep},
+  year   = {2026},
+  note   = {Research preview},
+  url    = {https://github.com/nikshepsvn/lgm-1}
+}
+```
+
+GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
