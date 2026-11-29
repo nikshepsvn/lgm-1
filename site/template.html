@@ -347,7 +347,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
       <div class="tw"><table class="top-rule">
         <thead><tr><th>Change</th><th>Effect on the held-out benchmark</th><th>Kept</th></tr></thead>
         <tbody>
-          <tr><td>9B base instead of 4B</td><td>3–10% lower miss on all eight domains; 16% on OpinionQA</td><td><span class="chip ok">yes</span></td></tr>
+          <tr><td>9B base instead of 4B</td><td>16% lower miss on OpinionQA; smaller gains on the benchmark, not on every domain</td><td><span class="chip ok">yes</span></td></tr>
           <tr><td>Warmup and cosine schedule</td><td>Removed a late-training decline in replies and norms</td><td><span class="chip ok">yes</span></td></tr>
           <tr><td>LoRA rank 64 instead of 16</td><td>Best taste (0.59) and decisions (1.13) in the method sweep</td><td><span class="chip ok">yes</span></td></tr>
           <tr><td>Checkpoint choice and averaging on validation</td><td>Up to 0.3 lower miss at no cost</td><td><span class="chip ok">yes</span></td></tr>

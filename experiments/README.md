@@ -44,7 +44,7 @@ between predicted and real differences across groups.
 | 18 | `modal_app.py::run_sweep` | Schedule, rank, rebalancing, checkpoint choice | Warmup + cosine, rank 64, best-of-checkpoints on a val split |
 | 19 | `t19_data.py` | Three new open datasets for the weak spots | Hate speech, offensiveness and reply preferences all help |
 | 20 | `modal_app.py::run_data_sweep` | Which data mix? | Mix B: US-only norms, the three new sets, opinions 2× |
-| 21 | `modal_app.py::run_final` | Mix B on 4B and 9B | **LGM-1** = the 9B. Beats the 4B by 3–10% |
+| 21 | `modal_app.py::run_final` | Mix B on 4B and 9B | **LGM-1** = the 9B. Lower miss than the 4B on most domains, not all; 16% lower on OpinionQA (test 22) |
 | 22 | `t22_opinionqa.py` | An outside benchmark: 11,090 Pew ATP rooms | Frontier models win (they've read Pew's crosstabs) |
 | 23 | `t23_private.py` | Frontier models on judgments nobody publishes | LGM-1 wins by 1.2–6× |
 | 24 | `t24_people.py` | Model people instead of rooms; also retrieval, full fine-tuning, JSD loss | From demographics: nothing. From 6 of a person's own past answers: best on offensiveness. Full fine-tuning lost 7 of 8 |

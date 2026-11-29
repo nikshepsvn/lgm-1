@@ -186,7 +186,9 @@ The full experiment log (29 tests, including what didn't work) is in [`experimen
 
 - **Data with big, labelled rooms moves it most.** 1,200 hate-speech rows, about 600 raters per comment,
   lifted every other domain.
-- **Size helps on new topics.** The 9B beats the 4B by 3–10% on our benchmark and 16% on fresh Pew questions.
+- **Size helps on new topics.** On OpinionQA's Pew questions, which neither was trained on, the 9B's miss is 16%
+  lower than the 4B's (`results/t22_opinionqa.json`). On our own benchmark the gain is smaller and not on every
+  domain (`experiments/results/t21_mix-b-9b.json` against `t21_mix-b-seed1.json`).
 - **A small adapter beats full fine-tuning,** which lost on 7 of 8 domains.
 - **People are their answers, not their demographics.** Describing raters by age, race and country added
   nothing. Describing them by six of their own past answers, then rebuilding each room from its members,
